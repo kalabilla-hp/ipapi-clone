@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/out data/ipdb.sqlite.gz site 2>/dev/null || true
+          git add data/out data/ipdb.sqlite.gz 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; else
             git commit -m "enrich: update feeds, benchmark and site data"
             git pull --rebase origin main || true
