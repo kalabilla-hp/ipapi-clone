@@ -75,13 +75,19 @@ def enrich_whois(con):
             break
     log(f"enrich: types+domains for {n_enriched} networks")
 
-    # ASNs
+    # ASNs (fall back to the organisation's domain from WHOIS when the ASN
+    # record itself has no email/domain)
+    org_domains = {}
+    for nm, dom in con.execute("SELECT name, domain FROM whois_v4 WHERE domain!='' AND name!=''"):
+        org_domains.setdefault(norm_name(nm), dom)
     asn_rows = con.execute("SELECT asn,org,descr,abuse,domain FROM asn").fetchall()
     upd = []
     for asn, org, descr, abuse, domain in asn_rows:
         text = org or descr or ""
         typ, _ = classify_org_type(text, domain or "", descr or "")
         dom = domain or pick_org_domain({"abuse_email": abuse or "", "raw": descr or ""})
+        if not dom and org:
+            dom = org_domains.get(norm_name(org), "")
         upd.append((typ, dom, asn))
     con.executemany("UPDATE asn SET type=?, domain=? WHERE asn=?", upd)
     con.commit()
