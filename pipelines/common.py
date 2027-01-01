@@ -413,6 +413,7 @@ URL_RE = re.compile(r"(?:https?://)?(?:www\.)?([a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-
 
 # Free-mail / infrastructure domains that never identify an organisation website.
 BAD_DOMAINS = {
+    # free-mail / consumer mailbox providers: never identify an organisation website
     "gmail.com", "googlemail.com", "yahoo.com", "yahoo.co.uk", "hotmail.com", "outlook.com",
     "live.com", "msn.com", "icloud.com", "me.com", "mac.com", "aol.com", "protonmail.com",
     "proton.me", "gmx.net", "gmx.de", "gmx.com", "web.de", "mail.com", "yandex.ru",
@@ -422,16 +423,15 @@ BAD_DOMAINS = {
     "btinternet.com", "sky.com", "virginmedia.com", "orange.fr", "free.fr", "wanadoo.fr",
     "laposte.net", "libero.it", "tiscali.it", "alice.it", "t-online.de", "freenet.de",
     "arcor.de", "bigpond.com", "optusnet.com.au", "telstra.com", "rogers.com", "shaw.ca",
-    "telus.net", "sympatico.ca", "videotron.ca", "bell.net", "noreply.net", "example.com",
-    "example.org", "example.net", "localhost", "ripe.net", "arin.net", "apnic.net",
-    "lacnic.net", "afrinic.net", "iana.org", "icann.org", "dnstap.net",
+    "telus.net", "sympatico.ca", "videotron.ca", "bell.net", "noreply.net", "invalid.com",
+    # registries / placeholders
+    "example.com", "example.org", "example.net", "localhost", "ripe.net", "arin.net",
+    "apnic.net", "lacnic.net", "afrinic.net", "iana.org", "icann.org", "dnstap.net",
+    # infrastructure / hosting-platform domains that are not the org's own website
     "amazonaws.com", "azure.com", "windows.net", "googleusercontent.com", "googlesource.com",
-    "cloudfront.net", "akamaiedge.net", "herokuapp.com", "netlify.app", "vercel.app", "pages.dev",
-    "wixsite.com", "squarespace.com",
-    "wordpress.com", "blogspot.com", "godaddy.com", "namecheap.com", "enom.com", "tucows.com",
-    "register.com", "networksolutions.com", "hover.com", "gandi.net", "ovh.net", "ovh.com",
-    "hetzner.com", "digitalocean.com", "linode.com", "vultr.com", "contabo.com", "leaseweb.com",
-    "no-reply.com", "noreply.com", "invalid.com", "localhost.com", "local",
+    "cloudfront.net", "akamaiedge.net", "herokuapp.com", "netlify.app", "vercel.app",
+    "pages.dev", "wixsite.com", "squarespace.com", "wordpress.com", "blogspot.com",
+    "no-reply.com", "noreply.com", "local",
 }
 
 # Domains that appear in WHOIS contact fields but are never the org website.
