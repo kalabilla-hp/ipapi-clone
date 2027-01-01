@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-01T13:10:21Z",
-  "whois_v4": 6477298,
-  "whois_v4_named": 5625960,
-  "whois_v6": 1775815,
+  "generated_at": "2027-01-01T14:28:00Z",
+  "whois_v4": 129418,
+  "whois_v4_named": 112679,
+  "whois_v6": 88955,
   "asn": 103822,
   "asn_active": 79540,
-  "bgp_v4_prefixes": 1091234,
-  "bgp_v6_prefixes": 257903,
+  "bgp_v4_prefixes": 273093,
+  "bgp_v6_prefixes": 51892,
   "cloud_ranges": 58220,
   "hosting_ranges": 184432,
   "abuse_intervals": 213433,
@@ -16,21 +16,20 @@
   "rdnz_rules": 0,
   "org_types": 0,
   "whois_by_rir": {
-    "APNIC": 1255753,
-    "JPNIC": 528458,
-    "KRNIC": 4787,
-    "LACNIC": 422272,
-    "RIPE": 4165090,
-    "TWNIC": 100938
+    "APNIC": 25288,
+    "JPNIC": 10657,
+    "KRNIC": 104,
+    "LACNIC": 8329,
+    "RIPE": 82976,
+    "TWNIC": 2064
   },
   "org_type_counts": {
-    "null": 3,
-    "banking": 47009,
-    "business": 4987873,
-    "education": 52764,
-    "government": 78849,
-    "hosting": 126294,
-    "isp": 333168
+    "banking": 1019,
+    "business": 99893,
+    "education": 1057,
+    "government": 1565,
+    "hosting": 2477,
+    "isp": 6668
   },
   "asn_type_counts": {
     "banking": 3260,

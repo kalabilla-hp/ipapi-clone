@@ -51,7 +51,7 @@ jobs:
         run: python3 pipelines/crawlers.py
 
       - name: WHOIS gap scraper (RDAP, uncovered address space)
-        run: python3 pipelines/whois_scraper.py --budget "${{ inputs.scrape_budget || 400 }}" --workers 4 --time-limit 1200
+        run: python3 pipelines/whois_scraper.py --budget "${{ inputs.scrape_budget || 400 }}" --workers 8 --time-limit 480
 
       - name: Abuser score (FireHOL feeds) + proxy feeds
         run: python3 pipelines/abuser_score.py --with-proxies
@@ -59,8 +59,22 @@ jobs:
       - name: VPN / Tor ground truth ingest
         run: python3 pipelines/vpn_tor.py --mode ingest
 
-      - name: Enrich + export + sample DB
-        run: python3 pipelines/build_db.py --sample-db data/ipdb.sqlite
+      - name: Enrich + export
+        run: python3 pipelines/build_db.py --db data/ipdb.sqlite
+
+      - name: Commit exports first (small, resilient)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/country_meta.json data/out
+          if git diff --cached --quiet; then echo "no export changes"; else
+            git commit -m "data: rebuild WHOIS/BGP/cloud/abuser exports"
+            git pull --rebase -X theirs origin main || git rebase --abort || true
+            git push || (sleep 5; git pull --rebase -X theirs origin main && git push)
+          fi
+
+      - name: Build compact sample database
+        run: python3 pipelines/build_db.py --db data/ipdb.sqlite --only-sample-db --sample-db data/ipdb.sqlite
 
       - name: Upload sample database + exports artifact
         uses: actions/upload-artifact@v4
@@ -71,13 +85,13 @@ jobs:
             data/out/
           retention-days: 30
 
-      - name: Commit generated data
+      - name: Commit sample database
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/country_meta.json data/out data/ipdb.sqlite.gz
-          if git diff --cached --quiet; then echo "no data changes"; else
-            git commit -m "data: rebuild WHOIS/BGP/cloud/abuser datasets"
+          git add data/ipdb.sqlite.gz
+          if git diff --cached --quiet; then echo "no db changes"; else
+            git commit -m "data: update compact sample database"
             git pull --rebase -X theirs origin main || git rebase --abort || true
             git push || (sleep 5; git pull --rebase -X theirs origin main && git push)
           fi

@@ -219,6 +219,8 @@ def make_sample_db(src_path: Path, dst_path: Path, seed: int = 7):
     if dst_path.exists():
         dst_path.unlink()
     dst = sqlite3.connect(str(dst_path))
+    dst.execute("PRAGMA journal_mode=OFF")
+    dst.execute("PRAGMA synchronous=OFF")
     dst.executescript("""
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
 CREATE TABLE whois_v4(start INTEGER, end INTEGER, rir TEXT, netname TEXT, name TEXT, domain TEXT, country TEXT,
@@ -296,7 +298,11 @@ CREATE TABLE abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
     if table_exists("proxy_ranges"):
         dst.execute("INSERT INTO proxy_ranges SELECT * FROM src.proxy_ranges WHERE abs(random()) % 200 = 0")
     dst.commit()
-    dst.execute("DETACH DATABASE src")
+    try:
+        dst.execute("DETACH DATABASE src")
+    except Exception:  # noqa: BLE001
+        pass
+    dst.execute("PRAGMA journal_mode=DELETE")
     dst.execute("VACUUM")
     dst.close()
     gz_path = dst_path.with_suffix(dst_path.suffix + ".gz")
@@ -312,7 +318,11 @@ def main():
     ap.add_argument("--sample-db", default="")
     ap.add_argument("--rdns-shards", nargs="*", default=[])
     ap.add_argument("--skip-enrich", action="store_true")
+    ap.add_argument("--only-sample-db", action="store_true")
     args = ap.parse_args()
+    if args.only_sample_db:
+        make_sample_db(Path(args.db) if args.db else DATA / "ipdb.sqlite", Path(args.sample_db))
+        return
     con = db_connect(args.db)
     if not args.skip_enrich:
         enrich_whois(con)
@@ -321,9 +331,9 @@ def main():
     export_stats(con)
     export_hosting_providers(con)
     export_vpn_nodes(con)
+    con.close()
     if args.sample_db:
         make_sample_db(Path(args.db) if args.db else DATA / "ipdb.sqlite", Path(args.sample_db))
-    con.close()
 
 
 if __name__ == "__main__":

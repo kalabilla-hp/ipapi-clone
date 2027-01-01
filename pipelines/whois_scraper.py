@@ -157,7 +157,7 @@ def run_scrape(con, budget: int = 500, workers: int = 4, time_limit: int = 0,
             url = rdap_url_for(ip_str) or ""
             if rir_filter.lower() not in url:
                 return ip_int, None, "filtered"
-        rec, err = rdap_lookup(ip_str)
+        rec, err = rdap_lookup(ip_str, timeout=12, retries=1)
         return ip_int, rec, err
 
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
