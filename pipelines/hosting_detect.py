@@ -350,7 +350,10 @@ def step5_url_candidates():
                                       "raw": r.get("raw", ""), "domain": r.get("domain", ""),
                                       "abuse_email": r.get("abuse_email", ""), "ips": [], "ranges": set()})
         ent["ips"].append(r["ip"])
-        ent["ranges"].add((r["start"], r["end"]))
+        try:
+            ent["ranges"].add((ip_to_int(r["start"]), ip_to_int(r["end"])))
+        except Exception:  # noqa: BLE001
+            pass
         if r.get("raw") and len(r["raw"]) > len(ent["raw"]):
             ent["raw"] = r["raw"]
         if not ent["domain"] and r.get("domain"):
@@ -445,9 +448,14 @@ def step6_crawl_classify(limit: int = 0, workers: int = 8, time_limit: int = 0):
                 rows = con.execute(
                     "SELECT start,end,rir FROM whois_v4 WHERE lower(name)=lower(?) OR lower(trim(name))=?",
                     (ent["org_name"], ent["org_name"].lower())).fetchall()
-                ranges = set(tuple(x) for x in ent.get("ranges", []))
+                ranges = set()
+                for x in ent.get("ranges", []):
+                    try:
+                        ranges.add((int(x[0]), int(x[1])))
+                    except Exception:  # noqa: BLE001
+                        pass
                 for s, e, _ in rows:
-                    ranges.add((s, e))
+                    ranges.add((int(s), int(e)))
                 seen_ranges = set()
                 for s, e in sorted(ranges):
                     if (s, e) in seen_ranges:
