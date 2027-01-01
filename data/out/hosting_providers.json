@@ -11,8 +11,8 @@
  {
   "provider": "Amazon AWS",
   "domain": "aws.amazon.com",
-  "ips": 102667683,
-  "ranges": 8083,
+  "ips": 102667939,
+  "ranges": 8084,
   "sources": [
    "cloud-published"
   ]
@@ -46,10 +46,28 @@
   ]
  },
  {
+  "provider": "Amazon Technologies Inc.",
+  "domain": "support.aws.com",
+  "ips": 16777216,
+  "ranges": 2,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
   "provider": "Alibaba Cloud (Singapore) Private Limited",
   "domain": "",
   "ips": 13831168,
   "ranges": 9,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Microsoft Corporation",
+  "domain": "microsoft.com",
+  "ips": 8389200,
+  "ranges": 16,
   "sources": [
    "whois-classified"
   ]
@@ -75,8 +93,8 @@
  {
   "provider": "Huawei Public Cloud Service (Huawei Software Technologies Ltd.Co)",
   "domain": "",
-  "ips": 4598272,
-  "ranges": 127,
+  "ips": 4663808,
+  "ranges": 128,
   "sources": [
    "whois-classified"
   ]
@@ -91,19 +109,19 @@
   ]
  },
  {
-  "provider": "Tencent cloud computing (Beijing) Co., Ltd.",
+  "provider": "Tencent Cloud Computing (Beijing) Co., Ltd",
   "domain": "",
-  "ips": 4155392,
-  "ranges": 64,
+  "ips": 4342784,
+  "ranges": 46,
   "sources": [
    "whois-classified"
   ]
  },
  {
-  "provider": "Tencent Cloud Computing (Beijing) Co., Ltd",
+  "provider": "Tencent cloud computing (Beijing) Co., Ltd.",
   "domain": "",
-  "ips": 3556352,
-  "ranges": 36,
+  "ips": 4155392,
+  "ranges": 64,
   "sources": [
    "whois-classified"
   ]
@@ -119,9 +137,9 @@
  },
  {
   "provider": "Amazon.com, Inc.",
-  "domain": "",
-  "ips": 2367528,
-  "ranges": 27,
+  "domain": "support.aws.com",
+  "ips": 2568232,
+  "ranges": 31,
   "sources": [
    "whois-classified"
   ]
@@ -141,6 +159,15 @@
   "domain": "",
   "ips": 1172736,
   "ranges": 38,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Amazon Data Services Northern Virginia",
+  "domain": "support.aws.com",
+  "ips": 1048576,
+  "ranges": 1,
   "sources": [
    "whois-classified"
   ]
@@ -166,8 +193,8 @@
  {
   "provider": "Microsoft Singapore Pte. Ltd.",
   "domain": "",
-  "ips": 881664,
-  "ranges": 23,
+  "ips": 881920,
+  "ranges": 24,
   "sources": [
    "whois-classified"
   ]
@@ -213,6 +240,15 @@
   "domain": "godaddy.com",
   "ips": 618824,
   "ranges": 257,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Amazon Data Services Ireland Limited",
+  "domain": "support.aws.com",
+  "ips": 524408,
+  "ranges": 7,
   "sources": [
    "whois-classified"
   ]
@@ -317,10 +353,28 @@
   ]
  },
  {
+  "provider": "Amazon Corporate Services Pty Ltd",
+  "domain": "support.aws.com",
+  "ips": 264192,
+  "ranges": 3,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
   "provider": "Microsoft Deutschland MCIO GmbH",
   "domain": "",
   "ips": 262168,
   "ranges": 6,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Amazon Data Services Canada",
+  "domain": "support.aws.com",
+  "ips": 262144,
+  "ranges": 2,
   "sources": [
    "whois-classified"
   ]
@@ -402,6 +456,15 @@
   "domain": "",
   "ips": 199936,
   "ranges": 96,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "AIPO Cloud (Guizhou) Technology Co., Ltd.",
+  "domain": "",
+  "ips": 197632,
+  "ranges": 4,
   "sources": [
    "whois-classified"
   ]
@@ -490,8 +553,8 @@
  {
   "provider": "OVH Sp. z o. o.",
   "domain": "",
-  "ips": 134660,
-  "ranges": 1393,
+  "ips": 134404,
+  "ranges": 1392,
   "sources": [
    "whois-classified"
   ]
@@ -510,6 +573,15 @@
   "domain": "",
   "ips": 132096,
   "ranges": 4,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Amazon Data Services New Zealand",
+  "domain": "support.aws.com",
+  "ips": 131072,
+  "ranges": 1,
   "sources": [
    "whois-classified"
   ]
@@ -807,15 +879,6 @@
   "domain": "lists.thecloud.net",
   "ips": 68416,
   "ranges": 13,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "AIPO Cloud (Guizhou) Technology Co., Ltd.",
-  "domain": "",
-  "ips": 66560,
-  "ranges": 3,
   "sources": [
    "whois-classified"
   ]
@@ -1649,6 +1712,15 @@
   ]
  },
  {
+  "provider": "FPT Smart Cloud Company Limited",
+  "domain": "",
+  "ips": 24064,
+  "ranges": 10,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
   "provider": "Vultr Holdings LLC Amsterdam",
   "domain": "",
   "ips": 23872,
@@ -1788,6 +1860,15 @@
   "domain": "",
   "ips": 21504,
   "ranges": 7,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Data Center Network Limited",
+  "domain": "",
+  "ips": 21504,
+  "ranges": 15,
   "sources": [
    "whois-classified"
   ]
@@ -2000,15 +2081,6 @@
   ]
  },
  {
-  "provider": "FPT Smart Cloud Company Limited",
-  "domain": "",
-  "ips": 17920,
-  "ranges": 8,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
   "provider": "Krystal Hosting Ltd",
   "domain": "krystal.io",
   "ips": 17920,
@@ -2031,15 +2103,6 @@
   "domain": "evolutio.com",
   "ips": 17664,
   "ranges": 4,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Data Center Network Limited",
-  "domain": "",
-  "ips": 17408,
-  "ranges": 12,
   "sources": [
    "whois-classified"
   ]
@@ -2387,6 +2450,15 @@
   ]
  },
  {
+  "provider": "Kaopu Cloud HK Limited",
+  "domain": "",
+  "ips": 13056,
+  "ranges": 19,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
   "provider": "WISDOM CLOUD INTERNET TECHNOLOGY PTE. LTD",
   "domain": "",
   "ips": 13056,
@@ -2643,15 +2715,6 @@
   "domain": "",
   "ips": 11264,
   "ranges": 4,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Kaopu Cloud HK Limited",
-  "domain": "",
-  "ips": 11008,
-  "ranges": 17,
   "sources": [
    "whois-classified"
   ]
@@ -3062,6 +3125,15 @@
   ]
  },
  {
+  "provider": "Contabo Asia Private Limited",
+  "domain": "",
+  "ips": 8704,
+  "ranges": 2,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
   "provider": "Aruba S.p.A. - Cloud Services Farm1",
   "domain": "",
   "ips": 8448,
@@ -3273,15 +3345,6 @@
   "domain": "",
   "ips": 8192,
   "ranges": 32,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Reserved for Dedicated Customer connectivity in Claranet UK",
-  "domain": "clara.net",
-  "ips": 8192,
-  "ranges": 1,
   "sources": [
    "whois-classified"
   ]
@@ -4844,6 +4907,15 @@
   ]
  },
  {
+  "provider": "Sovereign Cloud Australia Pty Ltd",
+  "domain": "",
+  "ips": 4096,
+  "ranges": 4,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
   "provider": "Servers.com Asia Administrator",
   "domain": "",
   "ips": 4096,
@@ -5223,15 +5295,6 @@
  },
  {
   "provider": "Equinix Japan Technology",
-  "domain": "",
-  "ips": 3840,
-  "ranges": 15,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "virtual hosting services run by SpaceNet AG, Munich",
   "domain": "",
   "ips": 3840,
   "ranges": 15,
@@ -5717,6 +5780,15 @@
   ]
  },
  {
+  "provider": "Cloud Hosting Co.,Ltd.",
+  "domain": "",
+  "ips": 3072,
+  "ranges": 3,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
   "provider": "[ Managed Hosting Shared Subnet ]",
   "domain": "netbenefit.co.uk",
   "ips": 3072,
@@ -5784,15 +5856,6 @@
   "domain": "ukrainianhosting.com",
   "ips": 3072,
   "ranges": 2,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Sovereign Cloud Australia Pty Ltd",
-  "domain": "",
-  "ips": 3072,
-  "ranges": 3,
   "sources": [
    "whois-classified"
   ]
@@ -6342,6 +6405,15 @@
   "domain": "",
   "ips": 2560,
   "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Hyve Managed Hosting Corp Inc",
+  "domain": "",
+  "ips": 2560,
+  "ranges": 2,
   "sources": [
    "whois-classified"
   ]
@@ -7139,15 +7211,6 @@
   ]
  },
  {
-  "provider": "Amazon Corporate Services Pty Ltd",
-  "domain": "",
-  "ips": 2048,
-  "ranges": 2,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
   "provider": "Amazon Connection Technology Services (Beijing) Co., LTD",
   "domain": "",
   "ips": 2048,
@@ -7215,6 +7278,15 @@
   "domain": "",
   "ips": 2048,
   "ranges": 2,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "AVM Cloud Sdn. Bhd.",
+  "domain": "",
+  "ips": 2048,
+  "ranges": 5,
   "sources": [
    "whois-classified"
   ]
@@ -7904,15 +7976,6 @@
   ]
  },
  {
-  "provider": "Cloud Hosting Co.,Ltd.",
-  "domain": "",
-  "ips": 2048,
-  "ranges": 2,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
   "provider": "CLOUD BUSINESS CO.,LTD.",
   "domain": "",
   "ips": 2048,
@@ -8034,6 +8097,15 @@
   "domain": "",
   "ips": 2048,
   "ranges": 8,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "DDoS Capsula Solution Limited",
+  "domain": "",
+  "ips": 2048,
+  "ranges": 2,
   "sources": [
    "whois-classified"
   ]
@@ -9069,15 +9141,6 @@
   "domain": "",
   "ips": 1792,
   "ranges": 7,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "AVM Cloud Sdn. Bhd.",
-  "domain": "",
-  "ips": 1792,
-  "ranges": 4,
   "sources": [
    "whois-classified"
   ]
@@ -11459,15 +11522,6 @@
   ]
  },
  {
-  "provider": "Fiducial Cloud",
-  "domain": "fiducialcloud.fr",
-  "ips": 1159,
-  "ranges": 63,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
   "provider": "Bredbandsfylket Troms Datacenter",
   "domain": "bbft.no",
   "ips": 1152,
@@ -13530,15 +13584,6 @@
  },
  {
   "provider": "Fujian Data Fujian Cloud Computing Operaing CO.LTD",
-  "domain": "",
-  "ips": 1024,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "DDoS Capsula Solution Limited",
   "domain": "",
   "ips": 1024,
   "ranges": 1,
@@ -15941,6 +15986,15 @@
   ]
  },
  {
+  "provider": "Fiducial Cloud",
+  "domain": "fiducialcloud.fr",
+  "ips": 903,
+  "ranges": 62,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
   "provider": "NTT Communications Corporation Cloud and Network Department",
   "domain": "",
   "ips": 896,
@@ -17750,15 +17804,6 @@
   ]
  },
  {
-  "provider": "This network is used for Varberg Energi's servers,",
-  "domain": "",
-  "ips": 768,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
   "provider": "DataCenter Vigo COMUNITEL Housing",
   "domain": "corp.vodafone.es",
   "ips": 768,
@@ -18375,15 +18420,6 @@
   "domain": "",
   "ips": 600,
   "ranges": 5,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Microsoft Corporation",
-  "domain": "",
-  "ips": 592,
-  "ranges": 8,
   "sources": [
    "whois-classified"
   ]
@@ -22322,15 +22358,6 @@
   ]
  },
  {
-  "provider": "Hyve Managed Hosting Corp Inc",
-  "domain": "",
-  "ips": 512,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
   "provider": "Shanxi Cloud Era Technology Company Ltd",
   "domain": "",
   "ips": 512,
@@ -22701,15 +22728,6 @@
  },
  {
   "provider": "Bangladesh Data Center Company Limited",
-  "domain": "",
-  "ips": 512,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Contabo Asia Private Limited",
   "domain": "",
   "ips": 512,
   "ranges": 1,
@@ -34823,15 +34841,6 @@
   ]
  },
  {
-  "provider": "(999999) OPSU-DDOS-GUARD,",
-  "domain": "",
-  "ips": 256,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
   "provider": "Shared Colo IP Block",
   "domain": "",
   "ips": 256,
@@ -36380,15 +36389,6 @@
   ]
  },
  {
-  "provider": "P2P-links,loopbacks,servers",
-  "domain": "",
-  "ips": 256,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
   "provider": "ELB Servers",
   "domain": "",
   "ips": 256,
@@ -36436,15 +36436,6 @@
  {
   "provider": "3S Data Center S.A.",
   "domain": "",
-  "ips": 256,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Broadband Access Servers Loopbacks in Moscow",
-  "domain": "corbina.net",
   "ips": 256,
   "ranges": 1,
   "sources": [
@@ -44994,6 +44985,15 @@
  },
  {
   "provider": "McHost shared virtual hosting in Moscow",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Simafelagid ehf - Server infrastructure",
   "domain": "",
   "ips": 256,
   "ranges": 1,

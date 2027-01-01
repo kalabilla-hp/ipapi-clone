@@ -1,28 +1,32 @@
 provider	domain	ip_count	range_count	sources
 Microsoft Azure	azure.microsoft.com	117895149	47736	cloud-published
-Amazon AWS	aws.amazon.com	102667683	8083	cloud-published
+Amazon AWS	aws.amazon.com	102667939	8084	cloud-published
 Microsoft Limited	uk.uu.net	38077209	220	whois-classified
 Google	google.com	24237696	171	cloud-published,whois-classified
 Google Cloud	cloud.google.com	19415680	1074	cloud-published
+Amazon Technologies Inc.	support.aws.com	16777216	2	whois-classified
 Alibaba Cloud (Singapore) Private Limited		13831168	9	whois-classified
+Microsoft Corporation	microsoft.com	8389200	16	whois-classified
 Hetzner Online GmbH	hetzner.de	5166733	27930	whois-classified
 Oracle Cloud	oracle.com	4914634	1180	cloud-published
-Huawei Public Cloud Service (Huawei Software Technologies Ltd.Co)		4598272	127	whois-classified
+Huawei Public Cloud Service (Huawei Software Technologies Ltd.Co)		4663808	128	whois-classified
 OVH SAS	ovh.net	4460508	7420	whois-classified
+Tencent Cloud Computing (Beijing) Co., Ltd		4342784	46	whois-classified
 Tencent cloud computing (Beijing) Co., Ltd.		4155392	64	whois-classified
-Tencent Cloud Computing (Beijing) Co., Ltd		3556352	36	whois-classified
 Scaleway SAS	as12876.net	2777600	19	whois-classified
-Amazon.com, Inc.		2367528	27	whois-classified
+Amazon.com, Inc.	support.aws.com	2568232	31	whois-classified
 Cloudflare	colt.net	1524812	25	cloud-published,whois-classified
 Ace Data Centers II, LLC		1172736	38	whois-classified
+Amazon Data Services Northern Virginia	support.aws.com	1048576	1	whois-classified
 Akamai International B.V.	akamai.com	934962	146	whois-classified
 Contabo GmbH	contabo.de	886032	522	whois-classified
-Microsoft Singapore Pte. Ltd.		881664	23	whois-classified
+Microsoft Singapore Pte. Ltd.		881920	24	whois-classified
 Akamai Technologies	akamai.com	842076	669	whois-classified
 Meta Platforms Ireland Limited	fb.com	809984	8	whois-classified
 Shanghai Blue Cloud Technology Co.,Ltd		771072	12	whois-classified
 Amazon Data Services European Sovereign Cloud GmbH		708608	9	whois-classified
 Host Europe GmbH	godaddy.com	618824	257	whois-classified
+Amazon Data Services Ireland Limited	support.aws.com	524408	7	whois-classified
 DigitalOcean, LLC	digitalocean.com	514304	18	whois-classified
 Ningxia West Cloud Data Technology Co.Ltd.		475136	9	whois-classified
 Scaleway		466944	22	whois-classified
@@ -34,7 +38,9 @@ CHINA UNICOM CLOUD DATA COMPANY LIMITED		307200	10	whois-classified
 Delos Cloud GmbH	emea.verizon.com	297228	10	whois-classified
 Akamai Technologies, Inc.		294752	32	whois-classified
 SERVERS TECH FZCO		267520	490	whois-classified
+Amazon Corporate Services Pty Ltd	support.aws.com	264192	3	whois-classified
 Microsoft Deutschland MCIO GmbH		262168	6	whois-classified
+Amazon Data Services Canada	support.aws.com	262144	2	whois-classified
 China Great Wall Internet Server Provider		262144	1	whois-classified
 Transferred to the RIPE region on 2026-12-23T19:32:55Z.		262144	1	whois-classified
 Yandex.Cloud LLC		260608	56	whois-classified
@@ -44,6 +50,7 @@ Equinix Japan Enterprise K.K.		226560	42	whois-classified
 Amazon Data Services Ireland Ltd	amazon.com	220160	8	whois-classified
 Japan Network Information Center		210944	42	whois-classified
 Colocation America Corporation		199936	96	whois-classified
+AIPO Cloud (Guizhou) Technology Co., Ltd.		197632	4	whois-classified
 Beijing Sankuai Cloud Computing Co.,Ltd.		194560	190	whois-classified
 OVH GmbH	nic.telekom.de	188088	1829	whois-classified
 Equinix (EMEA) Acquisition Enterprises B.V.	telecityredbus.com	181504	36	whois-classified
@@ -53,9 +60,10 @@ NHN Cloud Japan Corporation		153856	88	whois-classified
 Linode, LLC	linode.com	150528	25	whois-classified
 OVH Ltd	bonotour.com	140573	1535	whois-classified
 IPXO LIMITED administrator		138496	148	whois-classified
-OVH Sp. z o. o.		134660	1393	whois-classified
+OVH Sp. z o. o.		134404	1392	whois-classified
 Fastly, Inc.	fastly.com	133128	9	whois-classified
 Beijing Kingsoft Cloud Internet Technology Co., Ltd.		132096	4	whois-classified
+Amazon Data Services New Zealand	support.aws.com	131072	1	whois-classified
 IBM Cloud International B.V.		131072	9	whois-classified
 Transferred to the RIPE region on 2018-06-27T02:24:02Z.	hetzner.de	131072	1	whois-classified
 Transferred to the RIPE region on 2018-08-28T00:42:30Z.	hetzner.de	131072	1	whois-classified
@@ -89,7 +97,6 @@ webhosting servers		73217	45	whois-classified
 Fornex Hosting S.L.	fornex.com	70144	110	whois-classified
 UpCloud Cloud Servers		69632	65	whois-classified
 The Cloud Networks Limited	lists.thecloud.net	68416	13	whois-classified
-AIPO Cloud (Guizhou) Technology Co., Ltd.		66560	3	whois-classified
 Transferred to the RIPE region on 2023-10-31T09:53:32Z.		65536	1	whois-classified
 Iliad Italie Servers		65536	1	whois-classified
 Huawei Public Cloud Service (Huawei Software Technologies Co.,Ltd)		65536	2	whois-classified
@@ -182,6 +189,7 @@ Leaseweb Asia Pacific pte ltd administrator		24576	26	whois-classified
 Kaopu Cloud		24576	20	whois-classified
 Cegedim.Cloud SASU	cegedim.fr	24576	8	whois-classified
 TM VADS DC Hosting		24571	61	whois-classified
+FPT Smart Cloud Company Limited		24064	10	whois-classified
 Vultr Holdings LLC Amsterdam		23872	51	whois-classified
 Internet-Hosting Ltd	ihc.ru	23552	18	whois-classified
 Enterprise Cloud Ltd.		23552	14	whois-classified
@@ -198,6 +206,7 @@ SERVERS		21832	89	whois-classified
 Vultr Holdings LLC Frankfurt		21568	44	whois-classified
 Cloudflare Inc	cloudflare.com	21520	5	whois-classified
 Copaco Cloud B.V.		21504	7	whois-classified
+Data Center Network Limited		21504	15	whois-classified
 OVH US LLC	vmware.com	21504	4	whois-classified
 www.fornex.com, Fornex Hosting S.L.	fornex.com	20992	82	whois-classified
 SINET, Dedicated Fiber, Dedicated Speed, Dedicated Support, Dedicated Always.		20992	55	whois-classified
@@ -221,11 +230,9 @@ Packet Scale OOD	packetscale.com	18432	4	whois-classified
 Doctor Cloud Pty Ltd administrator		18432	3	whois-classified
 Reg.Ru Hosting		18176	23	whois-classified
 AIMS Data Centre Sdn. Bhd.		18176	4	whois-classified
-FPT Smart Cloud Company Limited		17920	8	whois-classified
 Krystal Hosting Ltd	krystal.io	17920	15	whois-classified
 Host-Telecom.com s.r.o.	host-telecom.com	17792	14	whois-classified
 Evolutio Cloud Enabler SA	evolutio.com	17664	4	whois-classified
-Data Center Network Limited		17408	12	whois-classified
 Chongqing Cloud Computing Investment&Operation Co.,Ltd		17408	2	whois-classified
 Shenzhen Qianhai bird cloud computing Co. Ltd.		17152	17	whois-classified
 Netcore Cloud Private Limited		16640	3	whois-classified
@@ -264,6 +271,7 @@ GIGAS HOSTING S.A.	gigas.com	13312	9	whois-classified
 DEDICATED SERVERS AUSTRALIA		13312	11	whois-classified
 Datanet Hosting and Connectivity Customers		13312	52	whois-classified
 Ready Server Pte Ltd administrator		13056	51	whois-classified
+Kaopu Cloud HK Limited		13056	19	whois-classified
 WISDOM CLOUD INTERNET TECHNOLOGY PTE. LTD		13056	54	whois-classified
 Server Hosting Service		12608	53	whois-classified
 FIDUCIAL CLOUD SASU	fiducialcloud.fr	12560	13	whois-classified
@@ -293,7 +301,6 @@ Host Wagon LLC		11264	11	whois-classified
 Web Host Ltd		11264	4	whois-classified
 Equinix France SAS	eu.equinix.com	11264	7	whois-classified
 Kingsoft cloud corporation limited		11264	4	whois-classified
-Kaopu Cloud HK Limited		11008	17	whois-classified
 Akamai International BV	sunrise.net	10916	64	whois-classified
 Secura Hosting Ltd	securahosting.com	10880	3	whois-classified
 Fiberax Networking&Cloud Ltd	fiberax.com	10752	4	whois-classified
@@ -339,6 +346,7 @@ LEASEWEB HONG KONG LIMITED		8704	7	whois-classified
 FIRST SERVER LIMITED		8704	19	whois-classified
 Big Data Center Of Shandong Province		8704	3	whois-classified
 Contabo Asia Private Limited Administrator		8704	10	whois-classified
+Contabo Asia Private Limited		8704	2	whois-classified
 Aruba S.p.A. - Cloud Services Farm1		8448	23	whois-classified
 Izitell Cloud - FZCO		8448	24	whois-classified
 Host SpA	dnshosting.it	8448	5	whois-classified
@@ -363,7 +371,6 @@ Equinix Customers permitted to advertise to Third-Parties	equinix.com	8192	1	who
 Microsoft Mobile Oy		8192	1	whois-classified
 Additional Web Servers		8192	2	whois-classified
 Bechtle Hosting & Operations GmbH & Co. KG		8192	32	whois-classified
-Reserved for Dedicated Customer connectivity in Claranet UK	clara.net	8192	1	whois-classified
 Microsoft Internet Data Center		8192	1	whois-classified
 KAOPU CLOUD HK LIMITED		7972	25	whois-classified
 NexGen Cloud Ltd		7936	6	whois-classified
@@ -537,6 +544,7 @@ Data Center KRAKOW		4096	1	whois-classified
 Hosting & Cloud		4096	4	whois-classified
 IServer Hosting		4096	1	whois-classified
 Sovereign Cloud Australia Pty Ltd administrator		4096	11	whois-classified
+Sovereign Cloud Australia Pty Ltd		4096	4	whois-classified
 Servers.com Asia Administrator		4096	14	whois-classified
 Guang Ming Cloud Computing Co.,Ltd		4096	4	whois-classified
 HOSTING-CHODOV Project	iol.cz	4096	16	whois-classified
@@ -580,7 +588,6 @@ CARDOCK HOSTING LIMITED		3840	9	whois-classified
 Aruba GmbH Cloud Network		3840	10	whois-classified
 HOSTING-NAGANO Project	iol.cz	3840	15	whois-classified
 Equinix Japan Technology		3840	15	whois-classified
-virtual hosting services run by SpaceNet AG, Munich		3840	15	whois-classified
 Iomart Managed Hosting		3728	15	whois-classified
 Aruba S.p.A. - Cloud Services IT1	staff.aruba.it	3664	22	whois-classified
 Avguro Technologies Ltd. Hosting service provider	jino.ru	3616	14	whois-classified
@@ -634,6 +641,7 @@ mijn.host B.V.		3072	10	whois-classified
 HEG MASS Hosting	hosteurope.de	3072	12	whois-classified
 MnogoByte cloud computing service		3072	5	whois-classified
 Cloud Hosting CoLtd administrator		3072	7	whois-classified
+Cloud Hosting Co.,Ltd.		3072	3	whois-classified
 [ Managed Hosting Shared Subnet ]	netbenefit.co.uk	3072	13	whois-classified
 UAB Host Baltic		3072	10	whois-classified
 Cloud 8 Cloud Computing Ltd.		3072	5	whois-classified
@@ -642,7 +650,6 @@ Atlantic.Net UK Cloud Ltd.		3072	4	whois-classified
 Walhalla Data Center Services SL		3072	10	whois-classified
 Detecon Al Saudia (Detasad) Data Center Riyadh	detasad.com.sa	3072	12	whois-classified
 Private company "Ukrainian hosting"	ukrainianhosting.com	3072	2	whois-classified
-Sovereign Cloud Australia Pty Ltd		3072	3	whois-classified
 Cloudflare Technical Contact		3072	12	whois-classified
 HONGKONG CLOUD NETWORK TECHNOLOGY CO., LIMITED		3072	4	whois-classified
 Superspace Hosting B.V.	superspace.nl	3072	2	whois-classified
@@ -704,6 +711,7 @@ Cloud Computing HK Limited		2560	3	whois-classified
 Host Universal Pty Ltd		2560	3	whois-classified
 VPS-123		2560	4	whois-classified
 Reserver for Zucchetti cloud and 2 external data centers (ITnet - Roma Tor Cervara and Supernap Siziano)		2560	1	whois-classified
+Hyve Managed Hosting Corp Inc		2560	2	whois-classified
 Sleepless Server Solutions Ltd.	sleepless.ie	2560	3	whois-classified
 DediPower Managed Hosting Limited	dedipower.com	2560	2	whois-classified
 Internet Service Europe BV is providing dedicated,	i-s-e.nl	2560	7	whois-classified
@@ -792,7 +800,6 @@ Leaseweb Deutschland GmbH Cloudstack Express	de.leaseweb.com	2048	1	whois-classi
 Leaseweb Deutschland GmbH Cloudstack Premium	de.leaseweb.com	2048	1	whois-classified
 BGO Cloud OOD		2048	9	whois-classified
 Turhost.com Internal Servers Network 1	aerotek.com.tr	2048	5	whois-classified
-Amazon Corporate Services Pty Ltd		2048	2	whois-classified
 Amazon Connection Technology Services (Beijing) Co., LTD		2048	2	whois-classified
 Better Cloud Limited		2048	2	whois-classified
 Goto Cloud Limited		2048	2	whois-classified
@@ -801,6 +808,7 @@ Suria Data Centre Sdn. Bhd.		2048	2	whois-classified
 PT Indonesian Cloud		2048	5	whois-classified
 GLOBAL CLOUD EXCHANGE Co., Ltd.		2048	2	whois-classified
 First Cagayan Converge Data Center Inc.		2048	2	whois-classified
+AVM Cloud Sdn. Bhd.		2048	5	whois-classified
 Speedy Group Cloud Limited		2048	2	whois-classified
 Cloud Rely Limited administrator		2048	8	whois-classified
 Jiangsu Smart Cloud Co.,Ltd		2048	2	whois-classified
@@ -877,7 +885,6 @@ Hosting Systems Ltd	hostingsystems.co.uk	2048	1	whois-classified
 IGN pVirt-Server		2048	2	whois-classified
 Cloud Group NV		2048	2	whois-classified
 Shanghai Zople Cloud Computing Technology Co.,Ltd.		2048	2	whois-classified
-Cloud Hosting Co.,Ltd.		2048	2	whois-classified
 CLOUD BUSINESS CO.,LTD.		2048	6	whois-classified
 Fast Distributed Cloud Computing-Technology Co., Ltd.		2048	2	whois-classified
 Shenzhen Hosting Blog Technology Limited		2048	2	whois-classified
@@ -892,6 +899,7 @@ EG Cloud Enterprise		2048	2	whois-classified
 Cloud Servers Pvt Ltd		2048	2	whois-classified
 Virtustream Cloud Services Australia Pty Limited		2048	2	whois-classified
 edge administrator		2048	8	whois-classified
+DDoS Capsula Solution Limited		2048	2	whois-classified
 DREAM CLOUD INNOVATION PTE LTD administrator		2048	4	whois-classified
 Equinix Korea LLC		2048	2	whois-classified
 HK Mainstream Cloud Network Technology Limited		2048	2	whois-classified
@@ -1007,7 +1015,6 @@ Core hosting net for vhosts		1792	1	whois-classified
 PBAS hosting system LAN	hostex.lt	1792	6	whois-classified
 VPS Servers		1792	8	whois-classified
 DUCADU-CLOUD		1792	7	whois-classified
-AVM Cloud Sdn. Bhd.		1792	4	whois-classified
 Equinix (Portugal) Data Centers SA		1792	3	whois-classified
 .au Domain Administration Limted		1792	7	whois-classified
 Defense Datacenter SAS		1792	1	whois-classified
@@ -1272,7 +1279,6 @@ W HOSTING, s.r.o.	master.cz	1184	4	whois-classified
 BK cloud services		1176	3	whois-classified
 Colotion and hosting services		1168	6	whois-classified
 Shared Hosting	as8758.net	1160	13	whois-classified
-Fiducial Cloud	fiducialcloud.fr	1159	63	whois-classified
 Bredbandsfylket Troms Datacenter	bbft.no	1152	2	whois-classified
 ADMINOR HOSTED VIRTUAL PRIVATE SERVERS	adminor.net	1152	5	whois-classified
 Datacenter stuff	ip.tele.dk	1152	3	whois-classified
@@ -1503,7 +1509,6 @@ Transferred to the RIPE region on 2024-08-13T04:25:55Z.		1024	1	whois-classified
 Vietnix cloud company limited		1024	1	whois-classified
 Viet solutions servers trading company limited - hanoi branch		1024	1	whois-classified
 Fujian Data Fujian Cloud Computing Operaing CO.LTD		1024	1	whois-classified
-DDoS Capsula Solution Limited		1024	1	whois-classified
 Hunan Broadcasting & Network Cloud Data CO., LTD.		1024	1	whois-classified
 Transferred to the RIPE region on 2024-10-31T09:29:43Z.		1024	1	whois-classified
 Cloud Himalaya Pvt. Ltd		1024	2	whois-classified
@@ -1770,6 +1775,7 @@ PCC OVH		920	13	whois-classified
 Private Cloud & Outsourcing -  customer services	lutech.it	920	14	whois-classified
 M247 Ltd Dedicated Servers	m247.ro	920	5	whois-classified
 Server Lan	meierpollard.com	913	22	whois-classified
+Fiducial Cloud	fiducialcloud.fr	903	62	whois-classified
 NTT Communications Corporation Cloud and Network Department		896	3	whois-classified
 JP-Hosting Co.,Ltd.		896	7	whois-classified
 Servers hosted by Enternet - Proserver	enternet.hu	896	3	whois-classified
@@ -1971,7 +1977,6 @@ Pipe 10 Hosting Range	pipeten.com	768	3	whois-classified
 Server located at TSA for TMA		768	3	whois-classified
 Namesco BMK Dedicated Hosting		768	3	whois-classified
 E.ON Application Hosting		768	1	whois-classified
-This network is used for Varberg Energi's servers,		768	1	whois-classified
 DataCenter Vigo COMUNITEL Housing	corp.vodafone.es	768	1	whois-classified
 GPRS/EDGE mobile network customerinternet access		768	1	whois-classified
 Courbevoie datacenter's IPs - Alfa-Safety		768	3	whois-classified
@@ -2041,7 +2046,6 @@ Netbenefit Dedicated Servers LDN5		608	4	whois-classified
 Safe Host Network Geneva		608	10	whois-classified
 Caveo - Shared Colocation		608	5	whois-classified
 IPv4 space for CommerceSystems Colo		600	5	whois-classified
-Microsoft Corporation		592	8	whois-classified
 BLOCK EDGE TECHNOLOGIES PRIVATE LIMITED		592	12	whois-classified
 Smile Internet Gold Hosting	zahav.net.il	584	7	whois-classified
 ASUS Cloud Corporation.		580	4	whois-classified
@@ -2479,7 +2483,6 @@ Data Edge Limited		512	1	whois-classified
 Beijing Shenzhou Cloud Communication Technology Co., Ltd.		512	1	whois-classified
 Transferred to the RIPE region on 2025-07-01T12:48:18Z.		512	1	whois-classified
 Cloud Torque Global Limited		512	1	whois-classified
-Hyve Managed Hosting Corp Inc		512	1	whois-classified
 Shanxi Cloud Era Technology Company Ltd		512	1	whois-classified
 Hebei Sende Star Alliance Cloud Computing Co., Ltd.		512	1	whois-classified
 Free Range Cloud Hosting Inc administrator		512	2	whois-classified
@@ -2522,7 +2525,6 @@ Huawei Cloud Computing Technologies Co., Ltd.		512	1	whois-classified
 EastLink Cloud Private Limited		512	1	whois-classified
 PC Cloud		512	1	whois-classified
 Bangladesh Data Center Company Limited		512	1	whois-classified
-Contabo Asia Private Limited		512	1	whois-classified
 Hong Kong Cloud Times Network Technology Co.,Limited		512	1	whois-classified
 PT Loveika Host Nusantara		512	1	whois-classified
 Haining Sihe Cloud Computing Technology Co., Ltd.		512	1	whois-classified
@@ -3868,7 +3870,6 @@ CLOUD.GAL, S.L.		256	1	whois-classified
 SENTA CLOUD - FZCO		256	1	whois-classified
 AKAMAI INTERNATIONAL B.V.::736948		256	1	whois-classified
 LATTELECOM KKD HOSTING	lattelecom.lv	256	1	whois-classified
-(999999) OPSU-DDOS-GUARD,		256	1	whois-classified
 Shared Colo IP Block		256	1	whois-classified
 TechNet, Administrative, Servers		256	1	whois-classified
 DiV.PL Hosting services		256	1	whois-classified
@@ -4041,14 +4042,12 @@ Kormanyzati Adatkozpont hosting		256	1	whois-classified
 Transparent Edge Services S.L.		256	1	whois-classified
 Assigned  for GOOGLE caches Riydh IGW & Jedah IGW		256	1	whois-classified
 DNS, Mail, Web & another servers		256	1	whois-classified
-P2P-links,loopbacks,servers		256	1	whois-classified
 ELB Servers		256	1	whois-classified
 GTS Telecom Romania - Datacenter		256	1	whois-classified
 GTS Telecom Romania - Servers		256	1	whois-classified
 Routers and Servers		256	1	whois-classified
 COLO SERVERS		256	1	whois-classified
 3S Data Center S.A.		256	1	whois-classified
-Broadband Access Servers Loopbacks in Moscow	corbina.net	256	1	whois-classified
 Corbina's Servers (mail etc)	corbina.net	256	1	whois-classified
 Corbina's Game Servers	corbina.net	256	1	whois-classified
 Snoke Connect, CP Cloud		256	2	whois-classified
@@ -5022,7 +5021,6 @@ Cloud Unboxed Limited - Anycast & unicast mix, infrastructure and VMs in US		256
 Cloud Unboxed Limited - Anycast & unicast mix, infrastructure and VMs in DE		256	1	whois-classified
 server network for cows online		256	1	whois-classified
 H2NEXUS CLOUD SERVICES - FZCO		256	1	whois-classified
-This network includes a Tor servers and we are sorry for any inconvenience, handled by DOTSRC	dotsrc.org	256	1	whois-classified
 Various servers including Tor servers	zencurity.dk	256	1	whois-classified
 Internet CLOUD Services SL		256	1	whois-classified
 Tcsa Internet hosting services		256	1	whois-classified
@@ -5150,7 +5148,6 @@ EPFL-LRE Apollo/Domain network		256	1	whois-classified
 EPFL-LEME Apollo/Domain network		256	1	whois-classified
 EPFL-LSL Apollo/Domain network		256	1	whois-classified
 EPFL-GASOV Apollo/Domain network		256	1	whois-classified
-Prefix reserved for DNS root name server i.root-servers.net.		256	1	whois-classified
 Special net for DNS i.root-servers.net.		256	1	whois-classified
 Local LAN and servers at KTHNOC	e4.org	256	1	whois-classified
 Ecole Normale Superieure de Fontenay/Saint-Cloud		256	1	whois-classified
@@ -5313,7 +5310,6 @@ Kocnet Antalya Access Servers 2 (dial-up pool)		256	1	whois-classified
 IP Pool for cloud		256	1	whois-classified
 Onyx Cloud infrastructure equipment		256	1	whois-classified
 Register.it hosting OPUS VIPs		256	1	whois-classified
-Reserved for shared hosting services	dada.it	256	1	whois-classified
 End user of e-shelter colocation	level3.com	256	1	whois-classified
 INTERNAL - Artera Server addresses		256	1	whois-classified
 Virtual Web Hosting for the Web Factory Limited		256	2	whois-classified
@@ -5727,7 +5723,6 @@ fast IT Colocation / Amber Line	myloc.de	256	1	whois-classified
 Equinix Customer - JTL-Software-GmbH	eu.equinix.com	256	1	whois-classified
 RTComm-Yug web hosting network	rtcomm-yug.ru	256	1	whois-classified
 CDN Tbilisi, Vake POP	rt.ru	256	1	whois-classified
-RTComm.RU will use this network for colocation servers,	rtcomm.ru	256	1	whois-classified
 Backbone routers, servers, switches and the MSI office LAN		256	1	whois-classified
 AIS-Hosting and DynAccess		256	1	whois-classified
 Equinix Customer - ICON Clinical Research Ltd	eu.equinix.com	256	1	whois-classified
@@ -6317,7 +6312,6 @@ TransIP BV Colocation VLAN 255	transip.nl	128	1	whois-classified
 Transip BV Colocation VLAN 159	transip.nl	128	1	whois-classified
 PRQ Server network		128	2	whois-classified
 Equinix Customer - Cerner Sverige AB	eu.equinix.com	128	1	whois-classified
-Ip space reserved for westnet servers and routers		128	2	whois-classified
 Equinix Customer - DEPREA Service	eu.equinix.com	128	1	whois-classified
 Cheap Windows VPS	cheapwindowsvps.com	128	1	whois-classified
 Hqhost shared hosting block		128	1	whois-classified
@@ -6485,11 +6479,9 @@ Lancom Athens Cloud Network		128	1	whois-classified
 Sungard AS Cloud Services	nilings.se	128	2	whois-classified
 Switch IT Azure Hosted		128	1	whois-classified
 SKSGroup Web Hosting		128	1	whois-classified
-Subnet reserved for hosted dedicated services		128	1	whois-classified
 Managed servers		128	1	whois-classified
 Core network for webhosting and email services - shc3 datacenter		128	1	whois-classified
 Linesight shared hosting services		128	1	whois-classified
-Space reserved for Dedicated Servers at Volta		128	1	whois-classified
 HOSTING-PUB-FS		128	1	whois-classified
 NetONE net for Collocation servers		128	1	whois-classified
 Verzekeringen internet servers		128	3	whois-classified
@@ -6693,7 +6685,6 @@ Fabric Nominalia Servers	as29550.net	122	82	whois-classified
 Equinix-SVC	eu.equinix.com	120	6	whois-classified
 Equinix Customer - A100 ROW GMBH	eu.equinix.com	120	19	whois-classified
 Taiwan Amazon R&D Center Co., Ltd.		120	8	whois-classified
-Amazon Data Services Ireland Limited	ip.tiscali.net	120	6	whois-classified
 [Product]:  CoLocation/Housing	colobase.net	120	8	whois-classified
 Coreix Limited - Dedicated Server IP Allocation	coreix.net	120	15	whois-classified
 Server-Housing	rockenstein.de	120	11	whois-classified
@@ -7508,7 +7499,6 @@ Google Poznan	netia.pl	64	1	whois-classified
 Google Warszawa	netia.pl	64	1	whois-classified
 BlueBerry Server Lan	as29550.net	64	1	whois-classified
 ThirdLight Server network	thirdlight.com	64	1	whois-classified
-This network is used for Allweb Sweden AB's servers	allweb.se	64	1	whois-classified
 Your IT AB server network	allweb.se	64	1	whois-classified
 CJ2 Hosting Dedigo block #2		64	1	whois-classified
 CJ2 Hosting OpenVZ block #1		64	1	whois-classified
@@ -8065,7 +8055,6 @@ Namesco Hosting WP	names.co.uk	48	3	whois-classified
 LCN Hosting WP	lcn.com	48	3	whois-classified
 Register365 Hosting WP	register365.com	48	3	whois-classified
 ACE Informatique FastMag servers		48	3	whois-classified
-Solido Hosting AS		48	2	whois-classified
 Acknowledge Business Cloud Core Services 002		48	2	whois-classified
 (999999) VK-SERVERS,	ttk.ru	48	2	whois-classified
 Virtual Datacenter Management project		48	2	whois-classified
@@ -9276,6 +9265,7 @@ Beijing Lok cloud Network Technology Co., Ltd.		32	1	whois-classified
 The provincial government affairs cloud project		32	1	whois-classified
 Equinix Customer - ARDIAN_FRANCE	eu.equinix.com	32	1	whois-classified
 Equinix Customer - ARDIAN FRANCE	eu.equinix.com	32	1	whois-classified
+Solido Hosting AS		32	1	whois-classified
 NEWAY SOLUTIONS S.R.L. - colocation		32	1	whois-classified
 TMS Hosting network	root.nl	32	2	whois-classified
 CIV_SERVERS Servers		32	1	whois-classified
@@ -9463,7 +9453,6 @@ beijing compute center		32	1	whois-classified
 Microsoft MCIO	colt.net	32	4	whois-classified
 COLOCATION-SERVERS	leissner.se	32	1	whois-classified
 MOBILE-SERVERS	leissner.se	32	1	whois-classified
-Brussels Server loopbacks	leve3.com	32	1	whois-classified
 Shared hosting subnet		32	1	whois-classified
 WEB-Servers		32	1	whois-classified
 various servers (colocation)	infonet.ee	32	1	whois-classified
@@ -9511,7 +9500,6 @@ Morgan Sindall Servers	as8419.net	32	1	whois-classified
 BIYER COLOCATION NETWORK, TURKEY	borusantelekom.net	32	2	whois-classified
 Tibus Belfast Hosting 3		32	1	whois-classified
 Tibus Anycast Hosting 1		32	1	whois-classified
-London1 server loopbacks		32	1	whois-classified
 Mishkei Hosting Network	mishkei.org.il	32	1	whois-classified
 Kogutenko's Hosting		32	1	whois-classified
 YellowStone Hosting	colt.net	32	1	whois-classified
@@ -9645,7 +9633,6 @@ JST Solutions dedicated servers	as8419.net	32	2	whois-classified
 Cloud Shared Firewall External IPs	as8419.net	32	1	whois-classified
 Hotchilli Shared Hosting Server NT11	as8419.net	32	1	whois-classified
 Hotchilli Internet - Totalcontrol server	as8419.net	32	1	whois-classified
-This network is used for Allweb Sweden AB's servers,		32	1	whois-classified
 PATHE_GAUMONT Servers		32	1	whois-classified
 NAVAHO_WEB Servers		32	1	whois-classified
 BCK_AVENUE Servers		32	1	whois-classified
@@ -11340,7 +11327,6 @@ Equinix Customer - CoreWeave	eu.equinix.com	16	1	whois-classified
 Equinix Customer - Yango Technology	eu.equinix.com	16	2	whois-classified
 Equinix Customer - Check Point Software	eu.equinix.com	16	4	whois-classified
 Equinix Customer - InfraCom Communications AB	eu.equinix.com	16	2	whois-classified
-Ip space reserved for DNS server 2 and routers		16	1	whois-classified
 Equinix Customer - NTT DATA	eu.equinix.com	16	3	whois-classified
 Equinix Customer - Asoc Para	eu.equinix.com	16	1	whois-classified
 Equinix Customer - Mutualidad General	eu.equinix.com	16	2	whois-classified
@@ -11799,7 +11785,6 @@ Sun Data Center Co,Ltd.		16	2	whois-classified
 MICROSOFT OPERATIONS PTE LTD::1011568		16	1	whois-classified
 SVW DNS Server		16	1	whois-classified
 MICROSOFT OPERATIONS PTE LTD::1011520		16	1	whois-classified
-DDoS Solution (Loopback interface)		16	2	whois-classified
 Equinix Customer - Sentient Vision Systems Pty Ltd		16	2	whois-classified
 Equinix Customer - Megazone Cloud corporation		16	1	whois-classified
 Zhejiang cloud open the Asian America big pharmacy co., LTD		16	1	whois-classified
@@ -11859,7 +11844,6 @@ Equinix Customer - CLOUDNEXXT	eu.equinix.com	16	4	whois-classified
 Datapacket Los Angeles - Bunny CDN	bunnycdn.com	16	1	whois-classified
 Hosting Customer 00107		16	1	whois-classified
 perFact IP datacenter network		16	1	whois-classified
-Glutec Edge Network: Loopback		16	1	whois-classified
 Vusam Colocation		16	1	whois-classified
 COLO Customer 1073364		16	1	whois-classified
 COLO Customer 1086547		16	1	whois-classified
@@ -11938,7 +11922,6 @@ Hewlett Packard etc. servers at FEL CVUT		16	1	whois-classified
 T&M Direct servers at FEL CVUT		16	1	whois-classified
 JUST-IT Office/Hosting/Servernet.		16	1	whois-classified
 EXE Cloud Company		16	1	whois-classified
-Terminal Server Loopback Network		16	1	whois-classified
 Data Edge Ltd	eircom.net	16	1	whois-classified
 Client Server Labs (UK) Ltd		16	1	whois-classified
 shared_servers		16	1	whois-classified
@@ -12147,7 +12130,6 @@ Equinix Customer - ATT Global Network Services - Branch_AMEX GBT	eu.equinix.com	
 Equinix Customer - GE Healthcare	eu.equinix.com	16	1	whois-classified
 Equinix Customer - Nv5 Global	eu.equinix.com	16	2	whois-classified
 Equinix Customer - John Lewis Partnership plc	eu.equinix.com	16	2	whois-classified
-Sexy server addresses		16	1	whois-classified
 PACKET EXCHANGE	level3.com	16	1	whois-classified
 Mishkei Ha'Kibbutzim Domestic Servers	noc.mishkei.org.il	16	1	whois-classified
 Public network for The Mill services and servers	wam.net	16	1	whois-classified
@@ -16100,7 +16082,6 @@ Uphill Oy servers		8	1	whois-classified
 SiteScanner Europe AB, Colo Oslo	dataguard.no	8	1	whois-classified
 Ziggo Server Network Infrastructure		8	1	whois-classified
 KHEOPS Organisation Radius Servers		8	1	whois-classified
-KHEOPS Organisation Loopback Radius Servers		8	1	whois-classified
 Onwave UK Limited Microsoft		8	1	whois-classified
 Customer EDGE-SERVICE		8	1	whois-classified
 Foreshore Virtual Hosting		8	1	whois-classified
@@ -16194,7 +16175,6 @@ Datacenter Euclyde - GIEPS		8	1	whois-classified
 Datacenter Euclyde - AGORA-LABS		8	1	whois-classified
 Box Data Center Madrid-2		8	1	whois-classified
 Network ISP ICC "SERVER" Ltd.	gascom.ru	8	1	whois-classified
-Cloud Hosted services for public and private use.		8	1	whois-classified
 Equinix Customer - T-SYSTEMS	eu.equinix.com	8	2	whois-classified
 Equinix Customer - A100 Row, Inc	eu.equinix.com	8	1	whois-classified
 Equinix Customer - Personal Audit Systems Limited	eu.equinix.com	8	1	whois-classified
@@ -17572,7 +17552,6 @@ Equinix Customer - Itris BV	eu.equinix.com	4	1	whois-classified
 Equinix Customer - SoundCloud Global Limited & Co. KG	eu.equinix.com	4	1	whois-classified
 Skaner_Server_SIZ		4	1	whois-classified
 Anglicko-ceske gymnazium AMAZON s.r.o.		4	1	whois-classified
-Akamai Port80 Loopback	port80.se	4	1	whois-classified
 Warp & Weft Srl, Via E. Boni 19, Prato 59100		4	1	whois-classified
 mail server for guests of Marriot's Hotels		4	1	whois-classified
 OnStrada virtual dedicated server		4	1	whois-classified
@@ -18555,7 +18534,6 @@ Iceland - Getronics Data Centre		4	1	whois-classified
 Equinix Customer -Epic Games International	eu.equinix.com	4	1	whois-classified
 Equinix Customer - Expereo UK Ltd.	eu.equinix.com	4	1	whois-classified
 Equinix Customer -BEEKS FINANCIAL CLOUD LIMITED	eu.equinix.com	4	1	whois-classified
-Easynet Cloud Platform Loopbacks		4	1	whois-classified
 Redirection Servers	as8419.net	4	1	whois-classified
 DXI "Big Sister" Server		4	1	whois-classified
 Supertel / Microsoft Conference Room		4	1	whois-classified
@@ -18959,7 +18937,6 @@ hicloud cloud_dep		3	3	whois-classified
 SAP Hosting AG&KO Co. KG	sap.com	3	3	whois-classified
 JUMP-HOST DEV COMPANY		3	2	whois-classified
 Colo II Rack C11		3	1	whois-classified
-fangchenggang node broadband access server loopback (3)		3	1	whois-classified
 HEG MASS [Cloud - Technical Service]	heg.com	2	1	whois-classified
 SMEQCY2014030631075_EDGE OF LIGHT INC.		2	2	whois-classified
 Guangdong south tenology server Co.Ltd		2	2	whois-classified
@@ -19048,7 +19025,6 @@ v3Servers customer server	v3servers.net	2	1	whois-classified
 SOLID Cloud		2	2	whois-classified
 AKS-25J-CDN		2	2	whois-classified
 AKS-21J-CDN		2	2	whois-classified
-fangchenggang node broadband access server loopback (1)		2	1	whois-classified
 Equinix Customer -Medianova	eu.equinix.com	1	1	whois-classified
 Equinix Customer - MARSHALL WACE	eu.equinix.com	1	1	whois-classified
 HMS Host Sweden AB	tele2.com	1	1	whois-classified
