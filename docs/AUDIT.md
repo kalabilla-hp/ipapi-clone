@@ -406,6 +406,40 @@ Generated from `pipelines/audit_map.py`. Each entry names the code that implemen
 **Audit notes:**
 - TLS ClientHello fingerprinting is a server-side capture (JA3-style fields: ciphers, extensions, supported groups); the client test surface exposes the server verdict.
 
+### [Behavioral Analysis for Bot Detection / Recording Mouse Movements](https://incolumitas.com/2021/04/11/bot-detection-with-behavioral-analysis/)
+*Published: 2021-04-11*
+
+**Implementation:**
+- `web/botdetect.js (startBehaviorCollector: mouse/keyboard events, interval distribution, coefficient of variation, trajectory points)`
+
+**Workflow:** `.github/workflows/ci.yml`
+
+**Audit notes:**
+- Collects interaction timing statistics used to separate scripted, uniform input from human input.
+
+### [Detecting Brightdata's (formerly Luminati Networks) Data Collector as a Bot](https://incolumitas.com/2021/06/05/detecting-brightdata-data-collector-as-bot/)
+*Published: 2021-06-05*
+
+**Implementation:**
+- `web/botdetect.js (fingerprint consistency: platform vs UA, plugins, media devices, WebGL renderer, timezone, screen, languages)`
+
+**Workflow:** `.github/workflows/ci.yml`
+
+**Audit notes:**
+- Implements the fingerprint-consistency checks used to unmask scraping-service data collectors.
+
+### [On the Architecture of Bot Detection Services](https://incolumitas.com/2021/07/18/on-the-architecture-of-bot-detection-services/)
+*Published: 2021-07-18*
+
+**Implementation:**
+- `web/botdetect.js (layered signal collection: automation, headless, hardware timing, behavioural)`
+- `cmd/ipapi/main.go (IP reputation layer: datacenter/VPN/Tor/proxy/abuser/crawler)`
+
+**Workflow:** `.github/workflows/ci.yml`
+
+**Audit notes:**
+- The architecture's layers (IP reputation + browser signals + behavioural analysis) are implemented across the API server and botdetect.js.
+
 ### [botstop.io / The Machine Behind the Browser (Chrome automation signals and timing side channels)](https://incolumitas.com/2026/11/10/the-machine-behind-the-browser/)
 *Published: 2026-11-10*
 

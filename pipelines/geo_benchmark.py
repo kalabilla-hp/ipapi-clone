@@ -421,6 +421,35 @@ def lookup_all_providers(ip: str, timeout: int = 12):
     return answers
 
 
+_GEOCODE_CACHE = {}
+
+
+def reverse_geocode_osm(lat: float, lon: float, timeout: int = 15) -> str:
+    """Reverse-geocode a position with OpenStreetMap data to obtain its country.
+
+    Privacy: the position is rounded to about 100 m (3 decimal places) before
+    it is sent to the OpenStreetMap geocoder, exactly as described in the
+    benchmark post's privacy section.
+    """
+    key = (round(lat, 3), round(lon, 3))
+    if key in _GEOCODE_CACHE:
+        return _GEOCODE_CACHE[key]
+    import urllib.parse
+    import urllib.request
+    url = ("https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=3&addressdetails=1&lat="
+           + f"{key[0]}&lon={key[1]}")
+    cc = ""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            d = json.loads(resp.read().decode("utf-8", "replace"))
+            cc = ((d.get("address") or {}).get("country_code") or "").upper()
+    except Exception:  # noqa: BLE001
+        cc = ""
+    _GEOCODE_CACHE[key] = cc
+    return cc
+
+
 def load_samples(path: str):
     p = Path(path)
     if p.suffix == ".jsonl":

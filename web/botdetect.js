@@ -229,6 +229,44 @@
   }
 
   // -------------------------------------------------------------------------
+  // Behavioral signals (incolumitas: "Behavioral Analysis for Bot Detection",
+  // "Recording Mouse Movements and other User Interactions with JavaScript")
+  // -------------------------------------------------------------------------
+  function startBehaviorCollector() {
+    var b = { moves: 0, clicks: 0, keys: 0, lastT: 0, intervals: [], points: [], started: now() };
+    function onMove(e) {
+      var t = now();
+      if (b.lastT) b.intervals.push(t - b.lastT);
+      b.lastT = t;
+      b.moves++;
+      if (b.points.length < 64) b.points.push([e.clientX, e.clientY, Math.round(t)]);
+    }
+    function onClick() { b.clicks++; }
+    function onKey() { b.keys++; }
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('mousemove', onMove, { passive: true });
+      window.addEventListener('click', onClick, { passive: true });
+      window.addEventListener('keydown', onKey, { passive: true });
+    }
+    return {
+      stop: function () {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('click', onClick);
+        window.removeEventListener('keydown', onKey);
+        var iv = b.intervals.slice().sort(function (x, y) { return x - y; });
+        var mean = iv.length ? iv.reduce(function (a, c) { return a + c; }, 0) / iv.length : 0;
+        var variance = iv.length ? iv.reduce(function (a, c) { return a + (c - mean) * (c - mean); }, 0) / iv.length : 0;
+        return {
+          moves: b.moves, clicks: b.clicks, keys: b.keys, duration_ms: Math.round(now() - b.started),
+          median_interval_ms: iv.length ? Math.round(iv[Math.floor(iv.length / 2)] * 100) / 100 : null,
+          interval_cv: mean > 0 ? Math.round(Math.sqrt(variance) / mean * 1000) / 1000 : null,
+          points: b.points,
+        };
+      },
+    };
+  }
+
+  // -------------------------------------------------------------------------
   // Scoring
   // -------------------------------------------------------------------------
   function score(signals) {
@@ -264,6 +302,7 @@
     };
   }
 
-  global.BotDetect = { detect: detect, timingProbes: timingProbes, automationSignals: automationSignals };
+  global.BotDetect = { detect: detect, timingProbes: timingProbes, automationSignals: automationSignals,
+                       startBehaviorCollector: startBehaviorCollector };
   if (typeof module !== 'undefined' && module.exports) module.exports = global.BotDetect;
 })(typeof window !== 'undefined' ? window : globalThis);
