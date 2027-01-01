@@ -8,7 +8,7 @@ Amazon Technologies Inc.	support.aws.com	16777216	2	whois-classified
 Alibaba Cloud (Singapore) Private Limited		13831168	9	whois-classified
 Microsoft Corporation	microsoft.com	8389200	16	whois-classified
 Hetzner Online GmbH	hetzner.de	5166733	27930	whois-classified
-Oracle Cloud	oracle.com	4916426	1187	cloud-published,rdns
+Oracle Cloud	oracle.com	4914634	1180	cloud-published
 Huawei Public Cloud Service (Huawei Software Technologies Ltd.Co)		4663808	128	whois-classified
 OVH SAS	ovh.net	4460508	7420	whois-classified
 Tencent Cloud Computing (Beijing) Co., Ltd		4342784	46	whois-classified
@@ -26,7 +26,6 @@ Meta Platforms Ireland Limited	fb.com	809984	8	whois-classified
 Shanghai Blue Cloud Technology Co.,Ltd		771072	12	whois-classified
 Amazon Data Services European Sovereign Cloud GmbH		708608	9	whois-classified
 Host Europe GmbH	godaddy.com	618824	257	whois-classified
-rDNS detected hosting		521472	2037	rdns
 DigitalOcean, LLC	digitalocean.com	514304	18	whois-classified
 Ningxia West Cloud Data Technology Co.Ltd.		475136	9	whois-classified
 Scaleway		466944	22	whois-classified
@@ -73,7 +72,6 @@ WHG Hosting Services Ltd		113812	176	whois-classified
 Equinix Services, Inc.		112640	12	whois-classified
 UpCloud Ltd	upcloud.com	104616	33	whois-classified
 JSC Datacenter		100866	72	whois-classified
-Akamai	us.ntt.net	100677	409	rdns,whois-classified
 Shandong Cloud Comb Culture CO.LTD		100352	4	whois-classified
 Servers Australia Pty. Ltd		99584	45	whois-classified
 Customer of IPXO	turkbil.com.tr	99328	51	whois-classified
@@ -780,7 +778,6 @@ Neutrix Cloud Japan Inc.		2184	11	whois-classified
 Akamai International, BV		2176	8	whois-classified
 myLoc Colocation / Enterprise Line	myloc.de	2156	270	whois-classified
 York UK Hosting Ltd	yorkukhosting.com	2142	7	whois-classified
-OVH		2128	35	rdns,whois-classified
 PIRONET Datacenter AG & Co. KG	pironet.com	2080	2	whois-classified
 BT Hosting	fluxus.net	2064	10	whois-classified
 Cloud Servers SYD2 IP Space		2052	3	whois-classified
@@ -998,6 +995,7 @@ VEBER-HOSTING	acora.com	1920	6	whois-classified
 Poundhost Server	names.co.uk	1912	637	whois-classified
 Hainan SanYa DIA Dedicated Internet Access		1892	311	whois-classified
 Signetique IT Pte Ltd Cloud Hosting Company For spam/abuse issues, please e-mail ********		1888	9	whois-classified
+OVH		1872	34	whois-classified
 VPS Hosting		1864	19	whois-classified
 Managed Cloud VPS and Dedicated server hosting		1856	4	whois-classified
 Unlimited Web Hosting UK LTD (Cloud Hosting Services)		1856	8	whois-classified
@@ -1166,6 +1164,7 @@ Maxnet Dedicated Bandwidths Network (Tabriz)	maxnet.ir	1408	6	whois-classified
 INTERNET CONNECTIVITY PLATEFORM - DEDICATED FOR SFR GPRS USERS		1408	4	whois-classified
 Colocation Customers	dotsi.pt	1392	13	whois-classified
 active-servers.com		1384	13	whois-classified
+Akamai	us.ntt.net	1349	21	whois-classified
 Shared Hosting Servers		1344	6	whois-classified
 Dominios.pt Dedicated Servers	dominios.pt	1344	6	whois-classified
 Domain Holders Ltd	port80.se	1326	117	whois-classified
@@ -1384,10 +1383,8 @@ Dedicated servers and hosting.		1024	1	whois-classified
 Liara Cloud	liara.ir	1024	4	whois-classified
 Dedicated Server Range (Leeds DONHOST)		1024	4	whois-classified
 DC2 Managed Hosting Direct Internet		1024	4	whois-classified
-Telecom Italia		1024	4	rdns
 POSTEMOBILE DATA CENTER		1024	1	whois-classified
 eww ITandTEL Cloud Services RZ-M1		1024	1	whois-classified
-ColoCrossing		1024	4	rdns
 Orion Telekom Tim Hosting pool	oriontelekom.rs	1024	1	whois-classified
 Edge ADSL customers		1024	4	whois-classified
 NAT Servers for Broadband Service		1024	1	whois-classified
@@ -1855,7 +1852,6 @@ Tiscom Hosting B.V.	above.net	768	2	whois-classified
 Infra Cloud		768	3	whois-classified
 [ Netbenefit Dedicated Servers ]	netbenefit.co.uk	768	3	whois-classified
 MadWeb Hosting		768	3	whois-classified
-Vultr		768	3	rdns
 Infrastructure addresses for Netnod colocation		768	3	whois-classified
 Shiftek Hosting		768	3	whois-classified
 vCloud Director VPS		768	3	whois-classified
@@ -2077,7 +2073,6 @@ Alpha Domain Development Ltd	port80.se	540	13	whois-classified
 COLO Customer	tet.lv	536	13	whois-classified
 Equinix Customer - Generali Operations Service Platform S.r.l. Zweigniederlassung Deutschland	eu.equinix.com	536	7	whois-classified
 Koc Sistem Hosting Services		529	5	whois-classified
-Alibaba Cloud		528	3	rdns,whois-classified
 Internet-Server		528	6	whois-classified
 Server housing	elisa.ee	528	3	whois-classified
 Webagentur Speed-Server.de		528	3	whois-classified
@@ -3286,6 +3281,7 @@ Akamai International B.V		280	3	whois-classified
 Hosting Profs		272	14	whois-classified
 Equinix Customer - Deloitte CE Business Services Sp. z o.o.	eu.equinix.com	272	3	whois-classified
 E-Pixler Hosting GmbH	herbst.de	272	4	whois-classified
+Alibaba Cloud		272	2	whois-classified
 BT_Germany_DataCenter		272	3	whois-classified
 Equinix Customer - Wuerth IT GmbH	eu.equinix.com	272	5	whois-classified
 Bogons Colo: BBC Spirent	bogons.net	272	3	whois-classified
@@ -4097,7 +4093,6 @@ DDOS ARMOR TEKNOLOJI VE DIS TICARET LIMITED SIRKETI		256	1	whois-classified
 DMZ at Bacton Data Centre		256	1	whois-classified
 COLO_DALLAS_USA		256	1	whois-classified
 SWAN Virtual Server Hosting		256	1	whois-classified
-Virgin Media		256	1	rdns
 CYBERHOST HOSTING DATACENTER		256	1	whois-classified
 Data Centre		256	1	whois-classified
 Hermes Telecom Belgium Colo subnets		256	1	whois-classified
@@ -4542,7 +4537,6 @@ NIMBLO CLOUD SG		256	1	whois-classified
 Han Hosting Bilisim Teknolojileri		256	1	whois-classified
 Mayo Host LLC		256	1	whois-classified
 VUNIFY CDN		256	1	whois-classified
-Hetzner		256	1	rdns
 TIETOEVRY hosting for Bankgirot		256	1	whois-classified
 Nublue Shared Hosting		256	1	whois-classified
 FR-FULLSAVE-HOSTING-BLM01-TLS00		256	1	whois-classified

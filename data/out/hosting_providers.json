@@ -84,11 +84,10 @@
  {
   "provider": "Oracle Cloud",
   "domain": "oracle.com",
-  "ips": 4916426,
-  "ranges": 1187,
+  "ips": 4914634,
+  "ranges": 1180,
   "sources": [
-   "cloud-published",
-   "rdns"
+   "cloud-published"
   ]
  },
  {
@@ -243,15 +242,6 @@
   "ranges": 257,
   "sources": [
    "whois-classified"
-  ]
- },
- {
-  "provider": "rDNS detected hosting",
-  "domain": "",
-  "ips": 521472,
-  "ranges": 2037,
-  "sources": [
-   "rdns"
   ]
  },
  {
@@ -665,16 +655,6 @@
   "ips": 100866,
   "ranges": 72,
   "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Akamai",
-  "domain": "us.ntt.net",
-  "ips": 100677,
-  "ranges": 409,
-  "sources": [
-   "rdns",
    "whois-classified"
   ]
  },
@@ -7033,16 +7013,6 @@
   ]
  },
  {
-  "provider": "OVH",
-  "domain": "",
-  "ips": 2128,
-  "ranges": 35,
-  "sources": [
-   "rdns",
-   "whois-classified"
-  ]
- },
- {
   "provider": "PIRONET Datacenter AG & Co. KG",
   "domain": "pironet.com",
   "ips": 2080,
@@ -8996,6 +8966,15 @@
   ]
  },
  {
+  "provider": "OVH",
+  "domain": "",
+  "ips": 1872,
+  "ranges": 34,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
   "provider": "VPS Hosting",
   "domain": "",
   "ips": 1864,
@@ -10503,6 +10482,15 @@
   "domain": "",
   "ips": 1384,
   "ranges": 13,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Akamai",
+  "domain": "us.ntt.net",
+  "ips": 1349,
+  "ranges": 21,
   "sources": [
    "whois-classified"
   ]
@@ -12470,15 +12458,6 @@
   ]
  },
  {
-  "provider": "Telecom Italia",
-  "domain": "",
-  "ips": 1024,
-  "ranges": 4,
-  "sources": [
-   "rdns"
-  ]
- },
- {
   "provider": "POSTEMOBILE DATA CENTER",
   "domain": "",
   "ips": 1024,
@@ -12494,15 +12473,6 @@
   "ranges": 1,
   "sources": [
    "whois-classified"
-  ]
- },
- {
-  "provider": "ColoCrossing",
-  "domain": "",
-  "ips": 1024,
-  "ranges": 4,
-  "sources": [
-   "rdns"
   ]
  },
  {
@@ -16709,15 +16679,6 @@
   ]
  },
  {
-  "provider": "Vultr",
-  "domain": "",
-  "ips": 768,
-  "ranges": 3,
-  "sources": [
-   "rdns"
-  ]
- },
- {
   "provider": "Infrastructure addresses for Netnod colocation",
   "domain": "",
   "ips": 768,
@@ -18703,16 +18664,6 @@
   "ips": 529,
   "ranges": 5,
   "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Alibaba Cloud",
-  "domain": "",
-  "ips": 528,
-  "ranges": 3,
-  "sources": [
-   "rdns",
    "whois-classified"
   ]
  },
@@ -29589,6 +29540,15 @@
   ]
  },
  {
+  "provider": "Alibaba Cloud",
+  "domain": "",
+  "ips": 272,
+  "ranges": 2,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
   "provider": "BT_Germany_DataCenter",
   "domain": "",
   "ips": 272,
@@ -36888,15 +36848,6 @@
   ]
  },
  {
-  "provider": "Virgin Media",
-  "domain": "",
-  "ips": 256,
-  "ranges": 1,
-  "sources": [
-   "rdns"
-  ]
- },
- {
   "provider": "CYBERHOST HOSTING DATACENTER",
   "domain": "",
   "ips": 256,
@@ -40890,15 +40841,6 @@
   "ranges": 1,
   "sources": [
    "whois-classified"
-  ]
- },
- {
-  "provider": "Hetzner",
-  "domain": "",
-  "ips": 256,
-  "ranges": 1,
-  "sources": [
-   "rdns"
   ]
  },
  {
@@ -44998,6 +44940,60 @@
  },
  {
   "provider": "IPs for K2 data center's customers",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "O2BS Public server segments",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Ablative Hosting Ltd",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "McHost shared virtual hosting in Moscow",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Simafelagid ehf - Server infrastructure",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Upheads AS - Datacenter Services",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "UoKashan-servers",
   "domain": "",
   "ips": 256,
   "ranges": 1,

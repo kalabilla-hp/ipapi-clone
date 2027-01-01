@@ -188,7 +188,7 @@ jobs:
       - name: Geolocation convention mining
         run: python3 pipelines/geo_mine.py shards/ --max-records 1500000 --min-suffix-ips 5
       - name: Enrich DB + exports
-        run: python3 pipelines/build_db.py --rdns-shards shards/ --sample-db data/ipdb.sqlite.gz
+        run: python3 pipelines/build_db.py --rdns-shards shards/ --skip-exports --sample-db data/ipdb.sqlite.gz
       - name: Upload enrichment outputs
         uses: actions/upload-artifact@v4
         with:
@@ -201,11 +201,7 @@ jobs:
             data/out/rdns_purity.json
             data/out/rdns_geo_networks.csv
             data/out/rdns_geo_mining.json
-            data/out/stats.json
-            data/out/hosting_providers.tsv
-            data/out/hosting_providers.json
-            data/out/vpn_exit_nodes.json
-            data/out/tor_exits.json
+            data/out/rdns_sample_hosts.json
             data/ipdb.sqlite.gz
           retention-days: 30
 

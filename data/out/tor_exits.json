@@ -19074,12 +19074,6 @@
   "is_exit": false
  },
  {
-  "ip": "87.229.115.23",
-  "nickname": "Assange017hu",
-  "country": "hu",
-  "is_exit": false
- },
- {
   "ip": "87.236.194.23",
   "nickname": "khao",
   "country": "cz",
@@ -20688,12 +20682,6 @@
   "is_exit": false
  },
  {
-  "ip": "91.229.62.14",
-  "nickname": "Unnamed",
-  "country": "nl",
-  "is_exit": false
- },
- {
   "ip": "91.231.182.2",
   "nickname": "zgato",
   "country": "pl",
@@ -20750,12 +20738,6 @@
  {
   "ip": "92.5.155.8",
   "nickname": "undefinedN",
-  "country": "de",
-  "is_exit": false
- },
- {
-  "ip": "92.5.159.62",
-  "nickname": "Unnamed",
   "country": "de",
   "is_exit": false
  },
@@ -24678,12 +24660,6 @@
   "is_exit": false
  },
  {
-  "ip": "103.212.223.2",
-  "nickname": "ggoboogie",
-  "country": "kr",
-  "is_exit": false
- },
- {
   "ip": "103.219.153.27",
   "nickname": "FlashApe2",
   "country": "nl",
@@ -25944,12 +25920,6 @@
   "is_exit": false
  },
  {
-  "ip": "109.92.177.220",
-  "nickname": "Unnamed",
-  "country": "rs",
-  "is_exit": false
- },
- {
   "ip": "109.104.152.12",
   "nickname": "Bosazi",
   "country": "us",
@@ -26079,12 +26049,6 @@
   "ip": "109.205.195.251",
   "nickname": "bluecool6899",
   "country": "de",
-  "is_exit": false
- },
- {
-  "ip": "109.210.11.4",
-  "nickname": "PeyreRelay",
-  "country": "fr",
   "is_exit": false
  },
  {
@@ -29505,12 +29469,6 @@
   "ip": "149.202.190.14",
   "nickname": "Unnamed",
   "country": "fr",
-  "is_exit": false
- },
- {
-  "ip": "149.210.164.228",
-  "nickname": "Nobby",
-  "country": "nl",
   "is_exit": false
  },
  {
@@ -34138,12 +34096,6 @@
   "nickname": "",
   "country": "",
   "is_exit": true
- },
- {
-  "ip": "178.222.250.92",
-  "nickname": "Unnamed",
-  "country": "rs",
-  "is_exit": false
  },
  {
   "ip": "178.235.205.202",
@@ -41412,12 +41364,6 @@
   "is_exit": true
  },
  {
-  "ip": "198.167.206.200",
-  "nickname": "",
-  "country": "",
-  "is_exit": true
- },
- {
   "ip": "198.167.206.222",
   "nickname": "mnlth",
   "country": "se",
@@ -43274,12 +43220,6 @@
  {
   "ip": "212.227.65.42",
   "nickname": "v205",
-  "country": "de",
-  "is_exit": false
- },
- {
-  "ip": "212.227.65.91",
-  "nickname": "Awooo",
   "country": "de",
   "is_exit": false
  },

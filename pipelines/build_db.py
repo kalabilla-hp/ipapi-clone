@@ -373,6 +373,7 @@ def main():
     ap.add_argument("--rdns-shards", nargs="*", default=[])
     ap.add_argument("--skip-enrich", action="store_true")
     ap.add_argument("--only-sample-db", action="store_true")
+    ap.add_argument("--skip-exports", action="store_true", help="load rdns sample + build sample DB without overwriting full-DB exports")
     args = ap.parse_args()
     if args.only_sample_db:
         make_sample_db(Path(args.db) if args.db else DATA / "ipdb.sqlite", Path(args.sample_db))
@@ -382,9 +383,10 @@ def main():
         enrich_whois(con)
     if args.rdns_shards:
         export_rdns_sample(con, args.rdns_shards)
-    export_stats(con)
-    export_hosting_providers(con)
-    export_vpn_nodes(con)
+    if not args.skip_exports:
+        export_stats(con)
+        export_hosting_providers(con)
+        export_vpn_nodes(con)
     con.close()
     if args.sample_db:
         make_sample_db(Path(args.db) if args.db else DATA / "ipdb.sqlite", Path(args.sample_db))
