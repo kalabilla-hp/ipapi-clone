@@ -1,78 +1,159 @@
 {
   "synthetic": true,
-  "attempts": 2000,
-  "unique_emails": 849,
-  "unique_ips": 552,
-  "ips_used_with_2plus_mailboxes": 243,
-  "attempts_from_those_ips": 1691,
-  "share_attempts_multi_mailbox_ip": 0.8455,
+  "attempts": 4000,
+  "unique_emails": 1052,
+  "unique_ips": 729,
+  "ips_used_with_2plus_mailboxes": 516,
+  "attempts_from_those_ips": 3787,
+  "share_attempts_multi_mailbox_ip": 0.9467,
   "mailboxes_per_ip_buckets": [
     {
       "mailboxes_per_ip": "1",
-      "ip_addresses": 309,
-      "attempts": 309
+      "ip_addresses": 213,
+      "attempts": 213
     },
     {
       "mailboxes_per_ip": "2 - 4",
-      "ip_addresses": 203,
-      "attempts": 472
+      "ip_addresses": 444,
+      "attempts": 1159
     },
     {
       "mailboxes_per_ip": "5 - 9",
-      "ip_addresses": 0,
-      "attempts": 0
+      "ip_addresses": 32,
+      "attempts": 172
     },
     {
       "mailboxes_per_ip": "10 - 19",
-      "ip_addresses": 1,
-      "attempts": 19
+      "ip_addresses": 0,
+      "attempts": 0
     },
     {
       "mailboxes_per_ip": "20 - 49",
-      "ip_addresses": 39,
-      "attempts": 1200
+      "ip_addresses": 8,
+      "attempts": 382
     },
     {
       "mailboxes_per_ip": "50 +",
-      "ip_addresses": 0,
-      "attempts": 0
+      "ip_addresses": 32,
+      "attempts": 2074
     }
   ],
-  "emails_used_from_2plus_ips": 509,
-  "same_email_same_ip_pairs": 2000,
-  "median_tries_per_mailbox": 2,
-  "max_tries_per_mailbox": 9,
-  "accounts_created": 7,
-  "created_share": 0.0035,
+  "emails_used_from_2plus_ips": 798,
+  "same_email_same_ip_pairs": 4000,
+  "median_tries_per_mailbox": 3.0,
+  "max_tries_per_mailbox": 15,
+  "accounts_created": 12,
+  "created_share": 0.003,
   "max_attempts_single_ip": {
     "ip": "73.214.159.243",
-    "attempts": 43
+    "attempts": 80
   },
   "attempts_per_day": {
-    "2026-10-16": 64,
-    "2026-10-17": 250,
-    "2026-10-18": 250,
-    "2026-10-19": 250,
-    "2026-10-20": 250,
-    "2026-10-21": 250,
-    "2026-10-22": 250,
-    "2026-10-23": 250,
-    "2026-10-24": 186
+    "2026-10-16": 127,
+    "2026-10-17": 500,
+    "2026-10-18": 500,
+    "2026-10-19": 500,
+    "2026-10-20": 500,
+    "2026-10-21": 500,
+    "2026-10-22": 500,
+    "2026-10-23": 500,
+    "2026-10-24": 373
   },
-  "max_attempts_per_day": 250,
+  "max_attempts_per_day": 500,
   "attacks": {
     "2": {
-      "attempts": 2000,
-      "emails": 849,
-      "ips": 552,
+      "attempts": 4000,
+      "emails": 1052,
+      "ips": 729,
       "countries": 0,
-      "asns": 0,
-      "accounts_created": 7,
+      "asns": 21,
+      "accounts_created": 12,
       "days": 9
     }
   },
   "top_countries": [],
-  "top_asns": [],
+  "top_asns": [
+    [
+      "AS7018 AT&T Enterprises, LLC",
+      24
+    ],
+    [
+      "AS7922 Comcast Cable Communications, LLC",
+      22
+    ],
+    [
+      "AS16591 Google Fiber Inc.",
+      13
+    ],
+    [
+      "AS16509 Amazon.com, Inc.",
+      5
+    ],
+    [
+      "AS72 Schlumberger Limited",
+      4
+    ],
+    [
+      "AS812 Rogers Communications Canada Inc.",
+      4
+    ],
+    [
+      "AS209 CenturyLink Communications, LLC",
+      3
+    ],
+    [
+      "AS749 United States Department of Defense (DoD)",
+      2
+    ],
+    [
+      "AS1563 United States Department of Defense (DoD)",
+      2
+    ],
+    [
+      "AS701 Verizon Business",
+      2
+    ],
+    [
+      "AS6128 Cablevision Systems Corp.",
+      1
+    ],
+    [
+      "AS7029 Windstream Communications LLC",
+      1
+    ],
+    [
+      "AS22284 U.S. Department of the Interior",
+      1
+    ],
+    [
+      "AS13445 Cisco Webex LLC",
+      1
+    ],
+    [
+      "AS43375 European Parliament",
+      1
+    ],
+    [
+      "AS6327 Shaw Communications",
+      1
+    ],
+    [
+      "AS19165 Webpass Inc.",
+      1
+    ],
+    [
+      "AS396982 Google LLC",
+      1
+    ],
+    [
+      "AS5650 Verizon Business",
+      1
+    ],
+    [
+      "AS11404 Wave Broadband",
+      1
+    ]
+  ],
   "browser_configs": [
     {
       "config": [
@@ -83,7 +164,7 @@
         "en-US",
         "1"
       ],
-      "attempts": 1900
+      "attempts": 3800
     },
     {
       "config": [
@@ -94,7 +175,7 @@
         "en-US",
         "1"
       ],
-      "attempts": 100
+      "attempts": 200
     }
   ],
   "created_accounts": [
@@ -106,44 +187,79 @@
       "browser": "Chrome 146 / Windows 10 / CDP"
     },
     {
-      "date_utc": "2026-10-17 22:45:00",
+      "date_utc": "2026-10-17 08:21:00",
       "ip": "68.161.202.7",
       "email": "john.moore35644@outlook.com",
       "attack": "2",
       "browser": "Chrome 146 / Windows 10 / CDP"
     },
     {
-      "date_utc": "2026-10-19 03:33:00",
+      "date_utc": "2026-10-17 22:45:00",
       "ip": "136.35.129.146",
       "email": "linda.smith45422@hotmail.com",
       "attack": "2",
       "browser": "Chrome 146 / Windows 10 / CDP"
     },
     {
-      "date_utc": "2026-10-20 08:21:00",
+      "date_utc": "2026-10-18 13:09:00",
       "ip": "76.245.95.130",
       "email": "linda.brown28557@hotmail.com",
       "attack": "2",
       "browser": "Chrome 146 / Windows 10 / CDP"
     },
     {
-      "date_utc": "2026-10-21 13:09:00",
+      "date_utc": "2026-10-19 03:33:00",
       "ip": "96.31.79.152",
       "email": "jennifer.jones54760@outlook.com",
       "attack": "2",
       "browser": "Chrome 146 / Windows 10 / CDP"
     },
     {
-      "date_utc": "2026-10-22 17:57:00",
+      "date_utc": "2026-10-19 17:57:00",
       "ip": "98.212.56.150",
       "email": "jennifer.williams19565@outlook.com",
       "attack": "2",
       "browser": "Chrome 146 / Windows 10 / CDP"
     },
     {
-      "date_utc": "2026-10-23 22:45:00",
+      "date_utc": "2026-10-20 08:21:00",
       "ip": "136.213.175.197",
       "email": "john.davis36470@outlook.com",
+      "attack": "2",
+      "browser": "Chrome 146 / Windows 10 / CDP"
+    },
+    {
+      "date_utc": "2026-10-20 22:45:00",
+      "ip": "69.242.77.4",
+      "email": "emma.jones8625@outlook.com",
+      "attack": "2",
+      "browser": "Chrome 146 / Windows 10 / CDP"
+    },
+    {
+      "date_utc": "2026-10-21 13:09:00",
+      "ip": "98.79.164.35",
+      "email": "mary.williams97498@outlook.com",
+      "attack": "2",
+      "browser": "Chrome 146 / Windows 10 / CDP"
+    },
+    {
+      "date_utc": "2026-10-22 03:33:00",
+      "ip": "174.238.138.89",
+      "email": "linda.moore64158@hotmail.com",
+      "attack": "2",
+      "browser": "Chrome 146 / Windows 10 / CDP"
+    },
+    {
+      "date_utc": "2026-10-22 17:57:00",
+      "ip": "174.145.207.189",
+      "email": "jennifer.brown65934@outlook.com",
+      "attack": "2",
+      "browser": "Chrome 146 / Windows 10 / CDP"
+    },
+    {
+      "date_utc": "2026-10-23 08:21:00",
+      "ip": "99.123.126.14",
+      "email": "linda.davis65138@outlook.com",
       "attack": "2",
       "browser": "Chrome 146 / Windows 10 / CDP"
     }
