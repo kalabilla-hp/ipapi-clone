@@ -288,6 +288,33 @@ def learn_purity(con, shards: list[str], min_purity: float = 0.9, min_confirmed:
         if max_records and records >= max_records:
             break
 
+    # "The learner resolves the PTR records of those confirmed IPs": for
+    # confirmed exit IPs that are not covered by the bounded crawl shards, ask
+    # DNS directly (bounded concurrency) so the ground-truth PTR coverage and
+    # candidate patterns are measured on the full ground-truth set.
+    missing_gt = [ip for ip in gt if ip not in gt_hosts]
+    if missing_gt:
+        import socket
+        from concurrent.futures import ThreadPoolExecutor
+
+        def _ptr(ip_int):
+            try:
+                h = socket.gethostbyaddr(int_to_ip(ip_int))[0].rstrip(".")
+                return ip_int, h
+            except Exception:  # noqa: BLE001
+                return ip_int, ""
+
+        socket.setdefaulttimeout(3.0)
+        log(f"purity: resolving PTR live for {len(missing_gt)} ground-truth IPs not in crawl shards")
+        with ThreadPoolExecutor(max_workers=128) as pool:
+            for ip_int, h in pool.map(_ptr, missing_gt):
+                if h:
+                    gt_hosts[ip_int] = h
+                    gt_with_ptr += 1
+                    for p in pattern_of(h):
+                        pattern_gt[p].add(ip_int)
+        socket.setdefaulttimeout(None)
+
     # Evaluate candidate patterns
     promoted, rejected = [], []
     for pat, confirmed in pattern_gt.items():
@@ -295,7 +322,7 @@ def learn_purity(con, shards: list[str], min_purity: float = 0.9, min_confirmed:
         total = pattern_total.get(pat, 0)
         if total == 0:
             continue
-        purity = n_conf / total
+        purity = min(1.0, n_conf / total)
         entry = {"rule": pat, "confirmed": n_conf, "total": total, "purity": round(purity, 4)}
         if n_conf >= min_confirmed and purity >= min_purity:
             promoted.append(entry)
@@ -340,6 +367,8 @@ def learn_purity(con, shards: list[str], min_purity: float = 0.9, min_confirmed:
         "vpn_gt_ptr_pct": round(100.0 * sum(1 for ip in gt_hosts if gt.get(ip) == "vpn") / gt_vpn_total, 2) if gt_vpn_total else 0,
         "tor_gt_ptr_pct": round(100.0 * sum(1 for ip in gt_hosts if gt.get(ip) == "tor") / gt_tor_total, 2) if gt_tor_total else 0,
         "candidate_patterns": len(pattern_gt),
+        "top_candidate_patterns": [{"pattern": p, "confirmed": len(v), "crawl_total": pattern_total.get(p, 0)}
+                                   for p, v in sorted(pattern_gt.items(), key=lambda kv: -len(kv[1]))[:20]],
         "promoted_rules": len(promoted),
         "rejected_rules": len(rejected),
         "discovered_anonymizer_ips": len(discovered),

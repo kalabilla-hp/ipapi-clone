@@ -115,6 +115,7 @@ func main() {
 	fcrdnsEnabled := flag.Bool("fcrdns", true, "perform forward-confirmed reverse DNS check")
 	statsPath := flag.String("stats", "", "write JSON stats to this path")
 	zoneProbe := flag.Bool("zone-probe", false, "probe /24 zones (SOA/NS) instead of per-IP PTR lookups")
+	stride := flag.Uint64("stride", 1, "sample every Nth address within each shard (spreads a bounded run across the whole space)")
 	startIP := flag.String("start", "", "optional first IPv4 address (inclusive)")
 	endIP := flag.String("end", "", "optional last IPv4 address (inclusive)")
 	flag.Parse()
@@ -336,6 +337,10 @@ feedLoop:
 				break feedLoop
 			}
 			u := uint32(ip)
+			if *stride > 1 && (uint64(u)/uint64(*shards))%*stride != 0 {
+				ip += uint64(*shards)
+				continue
+			}
 			if targets != nil && !containsSorted(targets.ips, u) {
 				ip += uint64(*shards)
 				continue

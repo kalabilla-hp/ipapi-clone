@@ -15,6 +15,9 @@ on:
       update_seconds:
         description: "Seconds for the incremental update pass (5s timeout, 3 attempts)"
         default: "120"
+      stride:
+        description: "Sample every Nth address per shard (spreads a bounded run over the whole IPv4 space)"
+        default: "1000"
   schedule:
     # weekly on Sunday 02:11 UTC
     - cron: "11 2 * * 0"
@@ -73,7 +76,7 @@ jobs:
         run: go build -o /tmp/rdnscrawl ./cmd/rdnscrawl
       - name: Crawl shard ${{ matrix.shard }} (ip % 20 == ${{ matrix.shard }})
         run: |
-          ARGS="-shard ${{ matrix.shard }} -shards $SHARDS -resolvers 127.0.0.1:53 -concurrency 800 -timeout 2s -retries 1 -max-seconds ${{ inputs.seconds || 420 }} -out shard_${{ matrix.shard }}.rdnsz -stats shard_${{ matrix.shard }}.stats.json"
+          ARGS="-shard ${{ matrix.shard }} -shards $SHARDS -stride ${{ inputs.stride || 1000 }} -resolvers 127.0.0.1:53 -concurrency 800 -timeout 2s -retries 1 -max-seconds ${{ inputs.seconds || 420 }} -out shard_${{ matrix.shard }}.rdnsz -stats shard_${{ matrix.shard }}.stats.json"
           if [ -n "${{ inputs.start }}" ]; then ARGS="$ARGS -start ${{ inputs.start }}"; fi
           if [ -n "${{ inputs.end }}" ]; then ARGS="$ARGS -end ${{ inputs.end }}"; fi
           /tmp/rdnscrawl $ARGS

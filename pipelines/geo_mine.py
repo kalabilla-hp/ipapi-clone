@@ -353,7 +353,12 @@ def mine(shards: list[str], max_records: int = 0, min_suffix_ips: int = 10):
         pr, rej = extract_rules_for_suffix(suffix, suffix_tokens[suffix], wc, geo, n)
         rejected_total += rej
         for r in pr:
-            r["ip_count"] = n
+            if r["kind"] == "cctld":
+                r["ip_count"] = n
+            else:
+                tok = r["rule"].split("|", 1)[1]
+                r["ip_count"] = suffix_tokens[suffix].get(tok, 0)
+            r["suffix_ips"] = n
             r["whois_country"] = wc
             rules.append(r)
 
@@ -365,8 +370,12 @@ def mine(shards: list[str], max_records: int = 0, min_suffix_ips: int = 10):
     located_ips = 0
     conflicts = 0
     total_ptr = sum(suffix_ips.values())
+    pass3_records = 0
     for path in shards:
         for ip, status, host, fcr in rdnsz.iter_records(path):
+            pass3_records += 1
+            if max_records and pass3_records > max_records:
+                break
             if status != "has_ptr" or not host:
                 continue
             h = host.lower().strip(".")
@@ -394,6 +403,8 @@ def mine(shards: list[str], max_records: int = 0, min_suffix_ips: int = 10):
                 "ip_count": 0, "whois_country": best["whois_country"],
             })
             ent["ip_count"] += 1
+        if max_records and pass3_records > max_records:
+            break
     # Conflicts: hostname country differs from WHOIS country of the network.
     for v in net_verdicts.values():
         if v["country"] and v["whois_country"] and v["country"] != v["whois_country"]:

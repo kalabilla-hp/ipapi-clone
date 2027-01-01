@@ -39,8 +39,6 @@ jobs:
         run: |
           python3 pipelines/geo_benchmark.py --demo --study benchmark
           python3 pipelines/geo_benchmark.py --demo --study first
-      - name: Rebuild exports + sample DB
-        run: python3 pipelines/build_db.py --sample-db data/ipdb.sqlite.gz
       - name: Build site
         run: python3 pipelines/build_site.py
       - name: Upload outputs
@@ -55,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/out data/ipdb.sqlite.gz 2>/dev/null || true
+          git add data/out 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; else
             git commit -m "enrich: update feeds, benchmark and site data"
             git pull --rebase -X theirs origin main || git rebase --abort || true
