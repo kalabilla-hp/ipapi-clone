@@ -49,23 +49,31 @@ def enrich_whois(con):
             typ, score = classify_org_type(nm)
             type_by_name[nm] = (typ, "")
     log(f"enrich: classified {len(names)} distinct WHOIS org names")
-    rows = con.execute("SELECT start,end,name,domain,abuse_email,raw FROM whois_v4").fetchall()
-    upd = []
-    for s, e, name, domain, abuse, raw in rows:
-        if not name:
-            typ = "business"
-            dom = domain or pick_org_domain({"abuse_email": abuse, "raw": raw})
-        else:
-            typ, dom = type_by_name.get(name, ("business", ""))
-            if not dom:
+    n_enriched = 0
+    cur_start = -1
+    while True:
+        chunk = con.execute(
+            "SELECT start,end,name,domain,abuse_email,raw FROM whois_v4 WHERE start>? ORDER BY start LIMIT 50000",
+            (cur_start,)).fetchall()
+        if not chunk:
+            break
+        cur_start = chunk[-1][0]
+        upd = []
+        for s, e, name, domain, abuse, raw in chunk:
+            if not name:
+                typ = "business"
                 dom = domain or pick_org_domain({"abuse_email": abuse, "raw": raw})
-        upd.append((typ, dom, s, e))
-        if len(upd) >= 50000:
-            con.executemany("UPDATE whois_v4 SET type=?, domain=? WHERE start=? AND end=?", upd)
-            upd = []
-    if upd:
+            else:
+                typ, dom = type_by_name.get(name, ("business", ""))
+                if not dom:
+                    dom = domain or pick_org_domain({"abuse_email": abuse, "raw": raw})
+            upd.append((typ, dom, s, e))
+            n_enriched += 1
         con.executemany("UPDATE whois_v4 SET type=?, domain=? WHERE start=? AND end=?", upd)
-    con.commit()
+        con.commit()
+        if len(chunk) < 50000:
+            break
+    log(f"enrich: types+domains for {n_enriched} networks")
 
     # ASNs
     asn_rows = con.execute("SELECT asn,org,descr,abuse,domain FROM asn").fetchall()
@@ -205,7 +213,7 @@ def make_sample_db(src_path: Path, dst_path: Path, seed: int = 7):
     for start, end, rir, name in src.execute("SELECT start,end,rir,name FROM whois_v4"):
         if rir in ("AFRINIC", "LACNIC") and name:
             keep.append((start, end, rir))
-        elif rng.random() < 0.04:
+        elif rng.random() < 0.02:
             keep.append((start, end, rir))
     log(f"sample db: keeping {len(keep)} whois_v4 rows")
     dst.execute("CREATE TEMP TABLE keep_whois(start INTEGER, end INTEGER, rir TEXT)")
@@ -218,6 +226,9 @@ def make_sample_db(src_path: Path, dst_path: Path, seed: int = 7):
         dst.execute("CREATE TEMP TABLE keep_bgp AS SELECT start,end FROM bgp_v4 ORDER BY RANDOM() LIMIT 250000")
         dst.execute("DELETE FROM bgp_v4 WHERE (start,end) NOT IN (SELECT start,end FROM keep_bgp)")
         dst.commit()
+    dst.execute("UPDATE whois_v4 SET raw=substr(raw,1,240)")
+    dst.execute("UPDATE whois_v6 SET raw=substr(raw,1,240)")
+    dst.commit()
     dst.execute("VACUUM")
     dst.close(); src.close()
     # gzip

@@ -172,19 +172,26 @@ def compute_scores(con):
     # ---- company (WHOIS network) abuser scores
     log("computing company abuser scores")
     upd = []
-    rows = con.execute("SELECT start,end FROM whois_v4").fetchall()
-    for s, e in rows:
-        ab, _ = overlap_total(starts, ends, srcs, s, e)
-        size = e - s + 1
-        score = ab / size if size > 0 else 0.0
-        upd.append((round(score, 6), label_abuser_score(score), s, e))
-        if len(upd) >= 50000:
-            con.executemany("UPDATE whois_v4 SET abuser_score=?, abuser_label=? WHERE start=? AND end=?", upd)
-            upd = []
-    if upd:
+    n_scored = 0
+    cur_start = -1
+    while True:
+        chunk = con.execute(
+            "SELECT start,end FROM whois_v4 WHERE start>? ORDER BY start LIMIT 50000", (cur_start,)).fetchall()
+        if not chunk:
+            break
+        cur_start = chunk[-1][0]
+        for s, e in chunk:
+            ab, _ = overlap_total(starts, ends, srcs, s, e)
+            size = e - s + 1
+            score = ab / size if size > 0 else 0.0
+            upd.append((round(score, 6), label_abuser_score(score), s, e))
+            n_scored += 1
         con.executemany("UPDATE whois_v4 SET abuser_score=?, abuser_label=? WHERE start=? AND end=?", upd)
+        upd = []
+        if len(chunk) < 50000:
+            break
     con.commit()
-    log(f"  company scores for {len(rows)} networks in {time.time()-t0:.1f}s")
+    log(f"  company scores for {n_scored} networks in {time.time()-t0:.1f}s")
 
     # ---- ASN abuser scores over all IPv4 routes of the ASN
     log("computing ASN abuser scores")
@@ -222,7 +229,7 @@ def compute_scores(con):
             f.write(f"AS{asn}\t{org or ''}\t{domain or ''}\t{country or ''}\t{typ or ''}\t{score:.4f}\t{label}\t{n}\n")
     total_feeds = len(ABUSE_FEEDS)
     meta_set(con, "abuser_total_sources", total_feeds)
-    stats = {"company_networks": len(rows), "asns": len(asn_upd), "abuse_intervals": len(intervals),
+    stats = {"company_networks": n_scored, "asns": len(asn_upd), "abuse_intervals": len(intervals),
              "total_sources": total_feeds, "seconds": round(time.time() - t0, 1)}
     meta_set(con, "abuser_stats", stats)
     log("done", stats)
