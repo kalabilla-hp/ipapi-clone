@@ -23,6 +23,7 @@ import argparse
 import io
 import ipaddress
 import json
+import os
 import re
 import socket
 import sys
@@ -61,55 +62,108 @@ TRANCO_URL = "https://tranco-list.eu/top-1m.csv.zip"
 
 
 # ---------------------------------------------------------------- step 1
-def step1_domains(limit: int = 0):
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    if TOP1M.exists() and TOP1M.stat().st_size > 0:
-        n = sum(1 for _ in open(TOP1M))
-        if not limit or n >= min(limit, 1000000):
-            log(f"step1: using cached {TOP1M} ({n} domains)")
-            return n
-    domains = []
-    source = ""
-    for url in RADAR_URLS:
-        try:
-            raw = http_get(url, timeout=60, cache=False)
-            txt = raw.decode("utf-8", "replace")
-            if txt.lstrip().startswith("<"):
-                raise ValueError("html response")
-            for line in txt.splitlines():
-                parts = [p.strip() for p in line.split(",")]
-                if not parts:
-                    continue
-                cand = parts[-1] if len(parts) > 1 and parts[0].isdigit() else parts[0]
-                if "." in cand and " " not in cand:
-                    domains.append(cand.lower())
-            if domains:
-                source = url
+TOP1M_SRC = WORK / "top1m.source"
+SOURCE_TAG = "tranco+umbrella+majestic+v1"
+UMBRELLA_URL = "http://s3-us-west-1.amazonaws.com/umbrella-static/top-1m.csv.zip"
+MAJESTIC_URL = "https://downloads.majestic.com/majestic_million.csv"
+
+
+def _read_rank_csv_zip(url: str, col_domain: int = 1, limit: int = 1_000_000):
+    import zipfile
+    raw = http_get(url, timeout=300, cache=False)
+    zf = zipfile.ZipFile(io.BytesIO(raw))
+    name = zf.namelist()[0]
+    out = []
+    with zf.open(name) as fh:
+        for line in io.TextIOWrapper(fh, encoding="utf-8", errors="replace"):
+            parts = line.strip().split(",")
+            if len(parts) > col_domain and "." in parts[col_domain]:
+                out.append(parts[col_domain].lower())
+                if len(out) >= limit:
+                    break
+    return out
+
+
+def _read_majestic(limit: int = 1_000_000):
+    raw = http_get(MAJESTIC_URL, timeout=300, cache=False).decode("utf-8", "replace")
+    out = []
+    for line in raw.splitlines()[1:]:
+        parts = line.split(",")
+        if len(parts) > 2 and "." in parts[2]:
+            out.append(parts[2].lower())
+            if len(out) >= limit:
                 break
+    return out
+
+
+def step1_domains(limit: int = 0):
+    """Download the top-1M domain ranking.
+
+    Cloudflare Radar's public CSV is behind a bot challenge and its API needs a
+    token, so unless RADAR_TOP_DOMAINS_URL is configured we merge the three
+    major public top-1M rankings: Tranco, Cisco Umbrella and Majestic Million.
+    A domain's merged rank is the mean of the normalised ranks it appears in.
+    """
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    target = limit or 1_000_000
+    if TOP1M.exists() and TOP1M_SRC.exists() and TOP1M_SRC.read_text().strip() == SOURCE_TAG:
+        n = sum(1 for _ in open(TOP1M))
+        if n >= target:
+            log(f"step1: using cached {TOP1M} ({n} domains, {SOURCE_TAG})")
+            return n
+    sources = {}
+    source_desc = []
+    radar_url = os.environ.get("RADAR_TOP_DOMAINS_URL", "").strip()
+    if radar_url:
+        try:
+            raw = http_get(radar_url, timeout=180, cache=False)
+            txt = raw.decode("utf-8", "replace")
+            if not txt.lstrip().startswith("<"):
+                doms = []
+                for line in txt.splitlines():
+                    parts = [p.strip() for p in line.split(",")]
+                    if not parts:
+                        continue
+                    cand = parts[-1] if len(parts) > 1 and parts[0].isdigit() else parts[0]
+                    if "." in cand and " " not in cand:
+                        doms.append(cand.lower())
+                if doms:
+                    sources["radar"] = doms
+                    source_desc.append("cloudflare-radar")
         except Exception as exc:  # noqa: BLE001
-            log(f"step1: Cloudflare Radar source unavailable ({url}: {exc})")
-    if not domains:
-        log(f"step1: falling back to Tranco top-1M ({TRANCO_URL})")
-        raw = http_get(TRANCO_URL, timeout=180, cache=False)
-        zf = zipfile.ZipFile(io.BytesIO(raw))
-        name = zf.namelist()[0]
-        with zf.open(name) as fh:
-            for line in io.TextIOWrapper(fh, encoding="utf-8", errors="replace"):
-                parts = line.strip().split(",")
-                if len(parts) >= 2 and "." in parts[1]:
-                    domains.append(parts[1].lower())
-        source = TRANCO_URL
-    seen = set()
-    uniq = []
-    for d in domains:
-        if d not in seen:
-            seen.add(d)
-            uniq.append(d)
-    if limit:
-        uniq = uniq[:limit]
+            log(f"step1: RADAR_TOP_DOMAINS_URL failed: {exc}")
+    if not sources:
+        for name, fn in (("tranco", lambda: _read_rank_csv_zip(TRANCO_URL)),
+                         ("umbrella", lambda: _read_rank_csv_zip(UMBRELLA_URL)),
+                         ("majestic", _read_majestic)):
+            try:
+                doms = fn()
+                if doms:
+                    sources[name] = doms
+                    source_desc.append(name)
+                    log(f"step1: {name} list: {len(doms)} domains")
+            except Exception as exc:  # noqa: BLE001
+                log(f"step1: source {name} failed: {exc}")
+    if not sources:
+        raise RuntimeError("no top-domain source available")
+    # merge by mean normalised rank
+    score = {}
+    for name, doms in sources.items():
+        m = max(1, len(doms))
+        for i, d in enumerate(doms):
+            r = i / m
+            if d in score:
+                s0, c0 = score[d]
+                score[d] = (s0 + r, c0 + 1)
+            else:
+                score[d] = (r, 1)
+    ranked = sorted(score.items(), key=lambda kv: (kv[1][0] / kv[1][1], kv[0]))
+    uniq = [d for d, _ in ranked[:min(target, 1_000_000)]]
     TOP1M.write_text("\n".join(uniq) + "\n")
-    meta_set(db_connect(), "hosting_top1m_source", source)
-    log(f"step1: wrote {len(uniq)} domains from {source}")
+    src_tag = "+".join(source_desc) + "+v1"
+    TOP1M_SRC.write_text(src_tag)
+    meta_set(db_connect(), "hosting_top1m_source", src_tag)
+    log(f"step1: wrote {len(uniq)} merged domains from {src_tag}")
     return len(uniq)
 
 
@@ -224,10 +278,15 @@ def store_rdap(con, ip_str: str, rec: dict):
     except Exception:  # noqa: BLE001
         pass
     s, e = ip_to_int(rec["start"]), ip_to_int(rec["end"])
+    if rec.get("geofeed"):
+        for u in str(rec["geofeed"]).split(","):
+            u = u.strip()
+            if u.startswith("http"):
+                con.execute("INSERT OR IGNORE INTO geofeeds VALUES(?,?,?,?)", (u, s, e, rir))
     con.execute(
-        """INSERT INTO whois_v4(start,end,rir,netname,name,domain,country,org_handle,
+        """INSERT INTO whois_v4(start,end,rir,netname,name,domain,country,city,org_handle,
            abuse_email,abuse_name,abuse_address,abuse_phone,created,updated,raw,source,fetched_at)
-           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
            ON CONFLICT(start,end,rir) DO UPDATE SET
              netname=excluded.netname, name=excluded.name, domain=excluded.domain,
              country=excluded.country, org_handle=excluded.org_handle,
@@ -236,7 +295,7 @@ def store_rdap(con, ip_str: str, rec: dict):
              created=excluded.created, updated=excluded.updated, raw=excluded.raw,
              source=excluded.source, fetched_at=excluded.fetched_at""",
         (s, e, rir, rec.get("netname", ""), rec.get("name", ""), rec.get("domain", ""),
-         (rec.get("country") or "")[:2], rec.get("org_handle", ""), rec.get("abuse_email", ""),
+         (rec.get("country") or "")[:2], rec.get("city", ""), rec.get("org_handle", ""), rec.get("abuse_email", ""),
          rec.get("abuse_name", ""), rec.get("abuse_address", ""), rec.get("abuse_phone", ""),
          rec.get("created", ""), rec.get("updated", ""), rec.get("raw", "")[:400], "rdap", now))
     return s, e

@@ -50,6 +50,8 @@ VPN_PROVIDER_META = {
     "ExpressVPN": {"url": "https://expressvpn.com"},
     "IPVanish": {"url": "https://www.ipvanish.com"},
     "Surfshark": {"url": "https://surfshark.com"},
+    "PIA": {"url": "https://www.privateinternetaccess.com"},
+    "Windscribe": {"url": "https://windscribe.com"},
 }
 
 
@@ -196,6 +198,109 @@ def ingest_nordvpn(con):
              hostname=excluded.hostname""", rows)
     con.commit()
     log(f"vpn: NordVPN {len(rows)} servers")
+    return len(rows)
+
+
+def ingest_pia(con):
+    """PIA publishes its full server list (IP + region + country)."""
+    from common import http_get
+    now_ms = int(time.time() * 1000)
+    raw = http_get("https://serverlist.piaservers.net/vpninfo/servers/v6", cache=False, timeout=60).decode("utf-8", "replace")
+    first_line = raw.split("\n", 1)[0].strip()
+    d = json.loads(first_line)
+    rows = []
+    for region in d.get("regions", []):
+        cc = (region.get("country") or "").upper()
+        name = region.get("name", "")
+        servers = region.get("servers") or {}
+        seen_ips = set()
+        for proto, lst in servers.items():
+            if not isinstance(lst, list):
+                continue
+            for srv in lst:
+                ip = srv.get("ip")
+                if not ip or ip in seen_ips:
+                    continue
+                seen_ips.add(ip)
+                try:
+                    n = ip_to_int(ip)
+                except Exception:  # noqa: BLE001
+                    continue
+                rows.append((n, n, "PIA", VPN_PROVIDER_META["PIA"]["url"], "vpn_server", now_ms,
+                             name, cc, "", None, None, srv.get("cn", "")))
+    con.executemany(
+        """INSERT INTO vpn_exits(start,end,service,url,type,last_seen,region,country_code,city,lat,lon,hostname)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+           ON CONFLICT(start,end,service) DO UPDATE SET last_seen=excluded.last_seen, region=excluded.region,
+             country_code=excluded.country_code, hostname=excluded.hostname""", rows)
+    con.commit()
+    log(f"vpn: PIA {len(rows)} servers")
+    return len(rows)
+
+
+def ingest_windscribe(con):
+    now_ms = int(time.time() * 1000)
+    d = http_json("https://assets.windscribe.com/serverlist/openvpn/1/1", timeout=60, cache=False)
+    rows = []
+    for loc in d.get("data", []):
+        cc = (loc.get("country_code") or "").upper()
+        for node in loc.get("nodes", []):
+            lat = lon = None
+            gps = node.get("gps") or ""
+            if "," in gps:
+                try:
+                    lat, lon = [float(x) for x in gps.split(",", 1)]
+                except ValueError:
+                    lat = lon = None
+            for ipkey in ("ip", "ip2", "ip3"):
+                ip = node.get(ipkey)
+                if not ip:
+                    continue
+                try:
+                    n = ip_to_int(ip)
+                except Exception:  # noqa: BLE001
+                    continue
+                rows.append((n, n, "Windscribe", VPN_PROVIDER_META["Windscribe"]["url"], "vpn_server", now_ms,
+                             loc.get("name", ""), cc, node.get("group", ""), lat, lon, node.get("hostname", "")))
+    con.executemany(
+        """INSERT INTO vpn_exits(start,end,service,url,type,last_seen,region,country_code,city,lat,lon,hostname)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+           ON CONFLICT(start,end,service) DO UPDATE SET last_seen=excluded.last_seen, region=excluded.region,
+             country_code=excluded.country_code, city=excluded.city, lat=excluded.lat, lon=excluded.lon,
+             hostname=excluded.hostname""", rows)
+    con.commit()
+    log(f"vpn: Windscribe {len(rows)} servers")
+    return len(rows)
+
+
+def ingest_surfshark(con):
+    import socket
+    now_ms = int(time.time() * 1000)
+    d = http_json("https://api.surfshark.com/v4/server/clusters", timeout=60, cache=False)
+    rows = []
+    for cl in d:
+        host = cl.get("connectionName") or ""
+        if not host:
+            continue
+        try:
+            infos = socket.getaddrinfo(host, None, socket.AF_INET)
+            ips = sorted({i[4][0] for i in infos})
+        except Exception:  # noqa: BLE001
+            continue
+        for ip in ips:
+            try:
+                n = ip_to_int(ip)
+            except Exception:  # noqa: BLE001
+                continue
+            rows.append((n, n, "Surfshark", VPN_PROVIDER_META["Surfshark"]["url"], "vpn_server", now_ms,
+                         cl.get("country", ""), (cl.get("countryCode") or "").upper(),
+                         cl.get("location", ""), None, None, host))
+    con.executemany(
+        """INSERT INTO vpn_exits(start,end,service,url,type,last_seen,region,country_code,city,lat,lon,hostname)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+           ON CONFLICT(start,end,service) DO UPDATE SET last_seen=excluded.last_seen, hostname=excluded.hostname""", rows)
+    con.commit()
+    log(f"vpn: Surfshark {len(rows)} server IPs from {len(d)} clusters")
     return len(rows)
 
 
@@ -416,10 +521,12 @@ def main():
             ingest_mullvad(con)
         except Exception as exc:  # noqa: BLE001
             log(f"mullvad failed: {exc}")
-        try:
-            ingest_nordvpn(con)
-        except Exception as exc:  # noqa: BLE001
-            log(f"nordvpn failed: {exc}")
+        for name, fn in (("nordvpn", ingest_nordvpn), ("pia", ingest_pia),
+                         ("windscribe", ingest_windscribe), ("surfshark", ingest_surfshark)):
+            try:
+                fn(con)
+            except Exception as exc:  # noqa: BLE001
+                log(f"{name} failed: {exc}")
         if args.import_json:
             ingest_import_csv(con, args.import_json, args.import_service)
     if args.mode in ("learn", "all"):

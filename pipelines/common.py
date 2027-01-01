@@ -183,10 +183,13 @@ def download_to_cache(url: str, *, timeout: int = 120, retries: int = 3, log_pro
         # (-C -) much better than urllib for multi-hundred-MB RIR dumps.
         for attempt in range(retries):
             try:
-                cmd = [curl, "-sSL", "--fail", "--retry", "3", "--retry-all-errors", "--retry-delay", "2",
-                       "--connect-timeout", "20", "--max-time", "300", "--speed-limit", "2000", "--speed-time", "30",
-                       "-C", "-", "-A", UA, "-o", str(tmp), url]
-                subprocess.run(cmd, check=True, timeout=330)
+                base = [curl, "-sSL", "--fail", "--retry", "3", "--retry-all-errors", "--retry-delay", "2",
+                        "--connect-timeout", "20", "--max-time", "300", "--speed-limit", "2000", "--speed-time", "30",
+                        "-C", "-", "-A", UA, "-o", str(tmp)]
+                try:
+                    subprocess.run(base + ["--http1.1", "-4", url], check=True, timeout=330)
+                except Exception:  # noqa: BLE001
+                    subprocess.run(base + [url], check=True, timeout=330)
                 if not tmp.exists() or tmp.stat().st_size == 0:
                     raise RuntimeError("empty download")
                 tmp.replace(final)
@@ -271,7 +274,7 @@ CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
 
 CREATE TABLE IF NOT EXISTS whois_v4(
   start INTEGER, end INTEGER, rir TEXT,
-  netname TEXT, name TEXT, domain TEXT, country TEXT,
+  netname TEXT, name TEXT, domain TEXT, country TEXT, city TEXT,
   org_handle TEXT, abuse_email TEXT, abuse_name TEXT, abuse_address TEXT, abuse_phone TEXT,
   created TEXT, updated TEXT, raw TEXT, source TEXT, fetched_at INTEGER,
   type TEXT, abuser_score REAL, abuser_label TEXT,
@@ -286,7 +289,7 @@ CREATE INDEX IF NOT EXISTS idx_whois_country_start ON whois_country(start);
 
 CREATE TABLE IF NOT EXISTS whois_v6(
   start TEXT, end TEXT, rir TEXT,
-  netname TEXT, name TEXT, domain TEXT, country TEXT,
+  netname TEXT, name TEXT, domain TEXT, country TEXT, city TEXT,
   org_handle TEXT, abuse_email TEXT, abuse_name TEXT, abuse_address TEXT, abuse_phone TEXT,
   created TEXT, updated TEXT, raw TEXT, source TEXT, fetched_at INTEGER,
   type TEXT, abuser_score REAL, abuser_label TEXT,
@@ -374,6 +377,10 @@ CREATE TABLE IF NOT EXISTS rdnz_rules(
   created INTEGER
 );
 
+CREATE TABLE IF NOT EXISTS geofeeds(
+  url TEXT, start INTEGER, end INTEGER, rir TEXT, PRIMARY KEY(url, start, end)
+) WITHOUT ROWID;
+
 CREATE TABLE IF NOT EXISTS org_types(
   name_norm TEXT PRIMARY KEY, type TEXT, domain TEXT, source TEXT, score REAL
 );
@@ -385,6 +392,14 @@ def db_connect(path: Path | str | None = None) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(str(path), timeout=120)
     con.executescript(SCHEMA)
+    for table in ("whois_v4", "whois_v6"):
+        cols = {r[1] for r in con.execute(f"PRAGMA table_info({table})")}
+        if "city" not in cols:
+            try:
+                con.execute(f"ALTER TABLE {table} ADD COLUMN city TEXT")
+            except Exception:  # noqa: BLE001
+                pass
+    con.commit()
     return con
 
 
@@ -517,6 +532,20 @@ def domain_similarity(domain: str, org_name: str) -> float:
     if label and (label in joined or joined in label):
         best = max(best, 0.8)
     return round(best, 3)
+
+
+GEOFEED_RE = re.compile(r"geofeed\s*[:=]?\s*(https?://[^\s,;\"']+)", re.I)
+
+
+def extract_geofeed_urls(texts) -> list[str]:
+    """Extract RFC 8805 geofeed URLs from WHOIS remarks/description lines."""
+    out = []
+    for t in texts or []:
+        for m in GEOFEED_RE.finditer(t or ""):
+            u = m.group(1).rstrip(".)>]")
+            if u not in out:
+                out.append(u)
+    return out
 
 
 # --------------------------------------------------------------------------

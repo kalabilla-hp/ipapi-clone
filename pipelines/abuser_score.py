@@ -39,9 +39,13 @@ BASE = "https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/"
 ABUSE_FEEDS = [
     "firehol_level1", "firehol_level2", "firehol_level3",
     "firehol_abusers_1d", "firehol_abusers_30d",
-    "dshield", "dshield_1d", "dshield_7d",
-    "spamhaus_drop", "et_dshield", "et_spamhaus", "et_block",
-    "iblocklist_ciarmy_malicious",
+    "dshield", "dshield_1d", "dshield_7d", "dshield_30d",
+    "spamhaus_drop", "spamhaus_edrop", "iblocklist_spamhaus_drop",
+    "et_dshield", "et_spamhaus", "et_block",
+    "iblocklist_ciarmy_malicious", "iblocklist_abuse_palevo", "iblocklist_abuse_spyeye",
+    "iblocklist_abuse_zeus", "iblocklist_cruzit_web_attacks", "iblocklist_malc0de",
+    "iblocklist_onion_router", "iblocklist_pedophiles", "iblocklist_yoyo_adservers",
+    "stopforumspam_toxic",
 ]
 # Public open-proxy lists used for is_proxy.
 PROXY_FEEDS = ["firehol_proxies", "firehol_anonymous"]

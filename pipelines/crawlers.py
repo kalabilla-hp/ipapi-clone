@@ -21,6 +21,9 @@ SOURCES = [
     ("GoogleSpecialCrawler", "https://developers.google.com/static/search/apis/ipranges/special-crawlers.json"),
     ("GoogleUserTriggeredFetcher", "https://developers.google.com/static/search/apis/ipranges/user-triggered-fetchers.json"),
     ("BingBot", "https://www.bing.com/toolbox/bingbot.json"),
+    ("GPTBot", "https://openai.com/gptbot.json"),
+    ("OAI-SearchBot", "https://openai.com/searchbot.json"),
+    ("ChatGPT-User", "https://openai.com/chatgpt-user.json"),
 ]
 
 

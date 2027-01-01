@@ -5,13 +5,13 @@ on:
     inputs:
       domains:
         description: "Domains to resolve in this run"
-        default: "20000"
+        default: "100000"
       whois_limit:
         description: "Candidate IPs to query via WHOIS/RDAP"
-        default: "300"
+        default: "1500"
       crawl_limit:
         description: "Organisations to crawl/classify"
-        default: "120"
+        default: "800"
   schedule:
     - cron: "41 5 * * *"
 
@@ -25,7 +25,7 @@ concurrency:
 jobs:
   detect:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,15 +40,15 @@ jobs:
       - name: Step 1 - top 1M domain list
         run: python3 pipelines/hosting_detect.py --step 1 --limit "${{ inputs.domains || 20000 }}"
       - name: Step 2 - resolve domains to IPv4
-        run: python3 pipelines/hosting_detect.py --step 2 --limit "${{ inputs.domains || 20000 }}" --workers 64 --time-limit 2400
+        run: python3 pipelines/hosting_detect.py --step 2 --limit "${{ inputs.domains || 20000 }}" --workers 64 --time-limit 3600
       - name: Step 3 - remove already-known hosting IPs and dedupe
         run: python3 pipelines/hosting_detect.py --step 3
       - name: Step 4 - WHOIS/RDAP for candidate IPs
-        run: python3 pipelines/hosting_detect.py --step 4 --limit "${{ inputs.whois_limit || 300 }}" --workers 4 --time-limit 1800
+        run: python3 pipelines/hosting_detect.py --step 4 --limit "${{ inputs.whois_limit || 1500 }}" --workers 8 --time-limit 3000
       - name: Step 5 - extract organisation names, domains and URL candidates
         run: python3 pipelines/hosting_detect.py --step 5
       - name: Step 6 - crawl websites and classify text
-        run: python3 pipelines/hosting_detect.py --step 6 --limit "${{ inputs.crawl_limit || 120 }}" --workers 8 --time-limit 1500
+        run: python3 pipelines/hosting_detect.py --step 6 --limit "${{ inputs.crawl_limit || 800 }}" --workers 16 --time-limit 3600
       - name: Summarise
         run: |
           python3 - <<'PY'

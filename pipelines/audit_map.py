@@ -20,7 +20,7 @@ IPAPI_POSTS = [
         ],
         "workflow": ".github/workflows/hosting-detection.yml",
         "notes": [
-            "Step 1 uses Cloudflare Radar's public top-domains CSV when reachable and falls back to the Tranco top-1M list (Radar's CSV endpoint returns 403 to automated clients without an API token; the fallback is logged in meta hosting_top1m_source).",
+            "Step 1 uses Cloudflare Radar when RADAR_TOP_DOMAINS_URL is configured; Radar's public CSV is behind a bot challenge and its API needs a token, so the default merges Tranco + Cisco Umbrella + Majestic Million by mean normalised rank and records the source in meta hosting_top1m_source.",
             "Step 2 resolves in parallel (64 workers by default); step 4 uses RDAP with a configurable budget because WHOIS servers rate-limit (~20k/day per the post). Actions runs a bounded batch per scheduled run; state is appended to data/work/*.jsonl and resumed.",
             "Step 5 falls back to org-name search only when a SEARCH_API key is configured; otherwise it aborts as the post's limitations section prescribes ('name cannot be found -> abort').",
             "Step 6 auto-promotes only confident hosting scores; indecisive scores go to data/out/hosting_review.tsv for human verification, exactly as the post requires.",
@@ -36,6 +36,7 @@ IPAPI_POSTS = [
         "implementation": [
             "pipelines/whois_bulk.py (RIPE/APNIC/AFRINIC/LACNIC bulk dumps + ARIN delegated network inventory)",
             "pipelines/whois_scraper.py (Coverage interval table, uncovered range computation, random IP per range, success covers the whole network, failure blacklist, resumable)",
+            "pipelines/rdap_enumerate.py + .github/workflows/rdap-enumerate.yml (complete RDAP enumeration of all ARIN/LACNIC/AFRINIC networks, incl. random-IP probes for ARIN customer delegations)",
             "pipelines/rdap.py (IANA RDAP bootstrap + response normaliser)",
         ],
         "workflow": ".github/workflows/data-build.yml",
@@ -76,7 +77,7 @@ IPAPI_POSTS = [
         ],
         "workflow": ".github/workflows/enrich.yml",
         "notes": [
-            "GitHub Actions runners cannot install the NordVPN/ExpressVPN clients or hold paid subscriptions, so the scheduled workflow ingests provider-published server lists (Mullvad public relay API, NordVPN public server API) as confirmed VPN ground truth; vpn_enumerate.py is the production enumerator for a host with subscriptions and its JSON output imports directly (vpn_tor.py --import-json).",
+            "GitHub Actions runners cannot install the NordVPN/ExpressVPN clients or hold paid subscriptions, so the scheduled workflow ingests provider-published server lists (Mullvad, NordVPN, PIA, Windscribe, Surfshark public APIs) plus the Tor consensus as confirmed VPN ground truth; vpn_enumerate.py is the production enumerator for a host with subscriptions and its JSON output imports directly (vpn_tor.py --import-json).",
             "Methods 2-4 are analysed in docs and their client-side parts are implemented in web/proxy-tests.js; DPI and flow-ML need live traffic visibility and are out of scope for an offline pipeline (as the post itself concludes).",
         ],
     },
@@ -120,6 +121,7 @@ IPAPI_POSTS = [
             "Full 3.7B sweep needs ~20 runners x 3 days; GitHub-hosted runners have a 6h job limit, so rdns.yml runs a 20-way sharded matrix over bounded slices per run (-max-seconds / -limit) and can be scaled by running the same command with -max-seconds 0 on the full fleet. The crawler's design and flags are identical to the production design; only the time budget is capped per workflow run.",
             "The self-audit, purity learner and geo miner run on the crawled shards produced by the workflow and write data/out/rdns_*.json + TSVs.",
             "The post mentions 'eight DNS statuses' while its table lists six; the format records eight: has_ptr, nxdomain, timeout, servfail, noerror_empty, net_error, refused, other.",
+            "Bounded Actions runs use -stride N to sample evenly across the whole IPv4 space instead of only the start of the address space; the production full sweep uses -stride 1.",
             "IPv6: the post describes why a linear sweep is impossible and the ip6.arpa NXDOMAIN tree-walk + dual-stack bridging approach; the API returns is_bogon/location null for IPv6, and the tree-walk is documented as roadmap (not shipped in the post either: 'What We Have Not Built Yet').",
         ],
     },

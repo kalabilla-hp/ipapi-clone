@@ -109,10 +109,15 @@ def store_record(con, rec: dict, ip_str: str, rir_hint: str = ""):
         except Exception:  # noqa: BLE001
             rir = "RDAP"
     now = int(time.time())
+    if rec.get("geofeed"):
+        for u in str(rec["geofeed"]).split(","):
+            u = u.strip()
+            if u.startswith("http"):
+                con.execute("INSERT OR IGNORE INTO geofeeds VALUES(?,?,?,?)", (u, rec["start_int"], rec["end_int"], rir))
     con.execute(
-        """INSERT INTO whois_v4(start,end,rir,netname,name,domain,country,org_handle,
+        """INSERT INTO whois_v4(start,end,rir,netname,name,domain,country,city,org_handle,
            abuse_email,abuse_name,abuse_address,abuse_phone,created,updated,raw,source,fetched_at)
-           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
            ON CONFLICT(start,end,rir) DO UPDATE SET
              netname=excluded.netname, name=excluded.name, domain=excluded.domain,
              country=excluded.country, org_handle=excluded.org_handle,
@@ -121,7 +126,7 @@ def store_record(con, rec: dict, ip_str: str, rir_hint: str = ""):
              created=excluded.created, updated=excluded.updated, raw=excluded.raw,
              source=excluded.source, fetched_at=excluded.fetched_at""",
         (rec["start_int"], rec["end_int"], rir, rec.get("netname", ""), rec.get("name", ""),
-         rec.get("domain", ""), (rec.get("country") or "")[:2], rec.get("org_handle", ""),
+         rec.get("domain", ""), (rec.get("country") or "")[:2], rec.get("city", ""), rec.get("org_handle", ""),
          rec.get("abuse_email", ""), rec.get("abuse_name", ""), rec.get("abuse_address", ""),
          rec.get("abuse_phone", ""), rec.get("created", ""), rec.get("updated", ""),
          rec.get("raw", "")[:400], "rdap", now),

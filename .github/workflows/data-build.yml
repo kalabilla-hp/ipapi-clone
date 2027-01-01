@@ -40,6 +40,9 @@ jobs:
           RIRS="apnic,apnic-national,afrinic,lacnic,arin-delegated,apnic-asnames"
           if [ "${{ inputs.skip_ripe }}" != "true" ]; then RIRS="ripe,$RIRS"; fi
           python3 pipelines/whois_bulk.py --rirs "$RIRS"
+          if [ -f data/rdap_whois.jsonl.gz ]; then
+            python3 pipelines/whois_bulk.py --rirs "" --rdap-file data/rdap_whois.jsonl.gz
+          fi
 
       - name: BGP routing tables (APNIC thyme)
         run: python3 pipelines/bgp.py
@@ -52,6 +55,9 @@ jobs:
 
       - name: WHOIS gap scraper (RDAP, uncovered address space)
         run: python3 pipelines/whois_scraper.py --budget "${{ inputs.scrape_budget || 400 }}" --workers 8 --time-limit 480
+
+      - name: Geolocation enrichment (RFC 8805 geofeeds + WHOIS cities)
+        run: python3 pipelines/geo_enrich.py
 
       - name: Abuser score (FireHOL feeds) + proxy feeds
         run: python3 pipelines/abuser_score.py --with-proxies

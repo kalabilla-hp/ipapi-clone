@@ -14,6 +14,8 @@ It implements, post by post, the methods published on the ipapi.is blog and on t
 | BGP → ASN mapping | `pipelines/bgp.py` | incolumitas: How to find the ASN for any IP Address? |
 | Published cloud ranges | `pipelines/cloud_ranges.py` | incolumitas: How to find out if an IP address belongs to a Hosting / Cloud Provider? |
 | Hosting provider detection algorithm (6 steps) | `pipelines/hosting_detect.py`, `pipelines/textclass.py` | An Algorithm to Detect Hosting Providers and their IP Ranges |
+| Full RDAP enumeration of ARIN/LACNIC/AFRINIC | `pipelines/rdap_enumerate.py` | Scraping the complete IPv4 WHOIS Address Space; WHOIS accuracy benchmark |
+| Geofeed + WHOIS-city geolocation | `pipelines/geo_enrich.py` | IP Geolocation Accuracy Benchmark; Crawling the Complete IPv4 Reverse DNS Space |
 | IPv4 reverse DNS crawler (Go, 20 shards, 800 concurrency, 8 statuses, FCrDNS) | `cmd/rdnscrawl`, `internal/dnsq`, `internal/bogon` | Crawling the Complete IPv4 Reverse DNS Space; Enrich IP Data with Reverse DNS Lookups |
 | `.rdnsz` format (delta varints, 4 IP templates, 64K zstd blocks) | `internal/rdnsz`, `tools/rdnsz_query.js`, `pipelines/rdnsz.py` | Crawling the Complete IPv4 Reverse DNS Space |
 | Incremental update pass + merge with grace policy | `cmd/rdnscrawl -targets`, `cmd/rdnsmerge` | Update: Second IPv4 Reverse DNS Crawl |
@@ -36,7 +38,8 @@ runners, is in **[docs/AUDIT.md](docs/AUDIT.md)** (generated from `pipelines/aud
 | Workflow | Schedule | What it does |
 |---|---|---|
 | `ci.yml` | push / PR | Go vet+build+tests, Python unit tests, signup analysis, benchmark demo, site build, JS syntax check, API smoke test |
-| `data-build.yml` | daily 03:17 UTC | RIR WHOIS dumps, BGP, cloud ranges, crawlers, RDAP gap scraper, FireHOL abuser feeds, VPN/Tor ground truth, enrich, export, sample DB |
+| `rdap-enumerate.yml` | monthly (1st, 04:37 UTC) | Enumerates all ARIN/LACNIC/AFRINIC IPv4 networks via RDAP (incl. ARIN customer delegation probes), merges into `data/rdap_whois.jsonl.gz` |
+| `data-build.yml` | daily 03:17 UTC | RIR WHOIS dumps + RDAP snapshot ingestion, BGP, cloud ranges, crawlers, RDAP gap scraper, geofeed + WHOIS-city geolocation, FireHOL abuser feeds, VPN/Tor ground truth, enrich, export, sample DB |
 | `hosting-detection.yml` | daily 05:41 UTC | Six-step hosting detection algorithm on the top domain list |
 | `rdns.yml` | weekly Sun 02:11 UTC | 20-shard rDNS crawl matrix, zone probe, incremental update + merge, classification / purity / geo mining, commit |
 | `enrich.yml` | daily 06:29 UTC | VPN/Tor, abuser feeds, signup analysis, geolocation benchmark demo, site build |
@@ -100,5 +103,6 @@ docs/AUDIT.md       post-by-post audit map
   server lists (Mullvad, NordVPN public APIs) and the Tor consensus as confirmed ground truth.
 - **Visitor GPS data** (geolocation studies, signup attack logs) is not available to this repository. The
   harnesses are fully implemented and tested; CI runs them on clearly-labelled synthetic demonstration data.
-- **Cloudflare Radar top domains** returns 403 to automated clients without an API token, so the hosting
-  detection pipeline falls back to the Tranco top-1M list and records the source used.
+- **Cloudflare Radar top domains** sits behind a bot challenge and its API needs a token; the pipeline merges
+  Tranco + Cisco Umbrella + Majestic Million (mean normalised rank) as the top-domain list, and uses Radar
+  instead when `RADAR_TOP_DOMAINS_URL` is configured. The source used is recorded in `meta.hosting_top1m_source`.

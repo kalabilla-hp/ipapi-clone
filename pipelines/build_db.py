@@ -182,7 +182,7 @@ def export_vpn_nodes(con):
     return len(rows)
 
 
-def export_rdns_sample(con, rdns_paths: list[str], max_rows: int = 50000):
+def export_rdns_sample(con, rdns_paths: list[str], max_rows: int = 200000):
     """Load a sample of crawled PTR records into the rdns table for the API."""
     import rdnsz
     con.execute("DELETE FROM rdns")
@@ -231,19 +231,30 @@ def make_sample_db(src_path: Path, dst_path: Path, seed: int = 7):
         tmp_db = dst_path.with_name(dst_path.name + ".sample.tmp")
     if tmp_db.exists():
         tmp_db.unlink()
+    # migrate older source databases that lack the city column
+    try:
+        _src = sqlite3.connect(str(src_path))
+        for _t in ("whois_v4", "whois_v6"):
+            _cols = {r[1] for r in _src.execute(f"PRAGMA table_info({_t})")}
+            if _cols and "city" not in _cols:
+                _src.execute(f"ALTER TABLE {_t} ADD COLUMN city TEXT")
+        _src.commit()
+        _src.close()
+    except Exception:  # noqa: BLE001
+        pass
     dst = sqlite3.connect(str(tmp_db))
     dst.execute("PRAGMA journal_mode=OFF")
     dst.execute("PRAGMA synchronous=OFF")
     dst.executescript("""
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
-CREATE TABLE whois_v4(start INTEGER, end INTEGER, rir TEXT, netname TEXT, name TEXT, domain TEXT, country TEXT,
+CREATE TABLE whois_v4(start INTEGER, end INTEGER, rir TEXT, netname TEXT, name TEXT, domain TEXT, country TEXT, city TEXT,
   org_handle TEXT, abuse_email TEXT, abuse_name TEXT, abuse_address TEXT, abuse_phone TEXT, created TEXT,
   updated TEXT, raw TEXT, source TEXT, fetched_at INTEGER, type TEXT, abuser_score REAL, abuser_label TEXT,
   PRIMARY KEY(start, end, rir)) WITHOUT ROWID;
 CREATE INDEX idx_whois_v4_start ON whois_v4(start);
 CREATE TABLE whois_country(start INTEGER, end INTEGER, country TEXT, PRIMARY KEY(start, end)) WITHOUT ROWID;
 CREATE INDEX idx_whois_country_start ON whois_country(start);
-CREATE TABLE whois_v6(start TEXT, end TEXT, rir TEXT, netname TEXT, name TEXT, domain TEXT, country TEXT,
+CREATE TABLE whois_v6(start TEXT, end TEXT, rir TEXT, netname TEXT, name TEXT, domain TEXT, country TEXT, city TEXT,
   org_handle TEXT, abuse_email TEXT, abuse_name TEXT, abuse_address TEXT, abuse_phone TEXT, created TEXT,
   updated TEXT, raw TEXT, source TEXT, fetched_at INTEGER, type TEXT, abuser_score REAL, abuser_label TEXT,
   PRIMARY KEY(start, end, rir)) WITHOUT ROWID;
@@ -274,6 +285,7 @@ CREATE TABLE org_types(name_norm TEXT PRIMARY KEY, type TEXT, domain TEXT, sourc
 CREATE TABLE rdns_anonymizer_ips(ip INTEGER PRIMARY KEY, rule TEXT, kind TEXT, ts INTEGER);
 CREATE TABLE proxy_ranges(start INTEGER, end INTEGER, feed TEXT, PRIMARY KEY(start, end, feed)) WITHOUT ROWID;
 CREATE TABLE abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
+CREATE TABLE geofeeds(url TEXT, start INTEGER, end INTEGER, rir TEXT, PRIMARY KEY(url, start, end)) WITHOUT ROWID;
 """)
     dst.execute("ATTACH DATABASE ? AS src", (str(src_path),))
     def table_exists(name):
@@ -283,11 +295,11 @@ CREATE TABLE abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
     src_whois_n = dst.execute("SELECT COUNT(*) FROM src.whois_v4").fetchone()[0] if table_exists("whois_v4") else 0
     if src_whois_n <= 200000:
         # source is already a compact sample: keep all of its WHOIS rows
-        dst.execute("""INSERT INTO whois_v4 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
+        dst.execute("""INSERT INTO whois_v4 SELECT start,end,rir,netname,name,domain,country,COALESCE(city,''),org_handle,abuse_email,
             abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
             FROM src.whois_v4""")
     else:
-        dst.execute("""INSERT INTO whois_v4 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
+        dst.execute("""INSERT INTO whois_v4 SELECT start,end,rir,netname,name,domain,country,COALESCE(city,''),org_handle,abuse_email,
             abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
             FROM src.whois_v4 WHERE (rir IN ('AFRINIC','LACNIC') AND name!='' AND abs(random()) % 5 = 0) OR (abs(random()) % 100 = 0)""")
     if dst.execute("SELECT COUNT(*) FROM whois_v4").fetchone()[0] < 100:
@@ -297,7 +309,7 @@ CREATE TABLE abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
     if table_exists("whois_v6"):
         src_v6_n = dst.execute("SELECT COUNT(*) FROM src.whois_v6").fetchone()[0]
         where_v6 = "" if src_v6_n <= 100000 else " WHERE abs(random()) % 50 = 0"
-        dst.execute("""INSERT INTO whois_v6 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
+        dst.execute("""INSERT INTO whois_v6 SELECT start,end,rir,netname,name,domain,country,COALESCE(city,''),org_handle,abuse_email,
             abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
             FROM src.whois_v6""" + where_v6)
     if table_exists("asn"):
@@ -311,7 +323,8 @@ CREATE TABLE abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
     if table_exists("bgp_v6"):
         dst.execute("INSERT INTO bgp_v6 SELECT * FROM src.bgp_v6 WHERE abs(random()) % 20 = 0")
     for t in ("cloud_ranges", "cloud_ranges_v6", "abuse_intervals", "tor_exits", "vpn_exits",
-              "geo_networks", "crawlers", "rdns", "rdnz_rules", "org_types", "rdns_anonymizer_ips", "abuse_feeds"):
+              "geo_networks", "crawlers", "rdns", "rdnz_rules", "org_types", "rdns_anonymizer_ips", "abuse_feeds",
+              "geofeeds"):
         if table_exists(t):
             dst.execute(f"INSERT INTO {t} SELECT * FROM src.{t}")
     if table_exists("hosting_ranges"):

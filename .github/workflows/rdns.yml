@@ -35,7 +35,7 @@ env:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -163,7 +163,7 @@ jobs:
   enrich:
     needs: crawl
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -182,11 +182,11 @@ jobs:
           if [ -f data/ipdb.sqlite.gz ]; then gzip -dc data/ipdb.sqlite.gz > data/ipdb.sqlite; fi
           python3 pipelines/geo_meta.py
       - name: Classify hostnames, aggregate /24s, self-audit against WHOIS hosting
-        run: python3 pipelines/rdns_classify.py shards/ --max-records 4000000
+        run: python3 pipelines/rdns_classify.py shards/ --max-records 100000000
       - name: VPN/Tor ground truth + rDNS purity learner
-        run: python3 pipelines/vpn_tor.py --mode all --shards shards/ --max-records 3000000
+        run: python3 pipelines/vpn_tor.py --mode all --shards shards/ --max-records 100000000
       - name: Geolocation convention mining
-        run: python3 pipelines/geo_mine.py shards/ --max-records 1500000 --min-suffix-ips 5
+        run: python3 pipelines/geo_mine.py shards/ --max-records 20000000 --min-suffix-ips 20
       - name: Enrich DB + exports
         run: python3 pipelines/build_db.py --rdns-shards shards/ --skip-exports --sample-db data/ipdb.sqlite.gz
       - name: Upload enrichment outputs

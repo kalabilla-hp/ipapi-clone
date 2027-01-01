@@ -19,7 +19,7 @@ from pathlib import Path
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import UA, http_get, log, pick_org_domain  # noqa: E402
+from common import UA, extract_geofeed_urls, http_get, log, pick_org_domain  # noqa: E402
 
 IANA_V4 = "https://data.iana.org/rdap/ipv4.json"
 IANA_V6 = "https://data.iana.org/rdap/ipv6.json"
@@ -138,7 +138,18 @@ def parse_rdap(d: dict) -> dict:
         "abuse_email": "", "abuse_name": "", "abuse_address": "", "abuse_phone": "",
         "created": "", "updated": "", "raw": json.dumps(d)[:400],
         "handle": d.get("handle") or "",
+        "geofeed": "", "city": "",
     }
+    remarks = []
+    for rm in d.get("remarks", []) or []:
+        desc = rm.get("description")
+        if isinstance(desc, list):
+            remarks.extend(str(x) for x in desc)
+        elif desc:
+            remarks.append(str(desc))
+    gfs = extract_geofeed_urls(remarks)
+    if gfs:
+        out["geofeed"] = ",".join(gfs)
     for ev in d.get("events", []):
         action = (ev.get("eventAction") or "").lower()
         date = (ev.get("eventDate") or "")[:10]

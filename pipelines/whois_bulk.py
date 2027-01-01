@@ -26,7 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (  # noqa: E402
-    CACHE, DATA, UA, WORK, db_connect, int_to_ip, ip_to_int, iter_gz_url, log,
+    CACHE, DATA, UA, WORK, db_connect, extract_geofeed_urls, int_to_ip, ip_to_int, iter_gz_url, log,
     meta_set, pick_org_domain,
 )
 
@@ -151,12 +151,13 @@ def store_inet(con, rows: list[tuple]):
     if not rows:
         return
     con.executemany(
-        """INSERT INTO whois_v4(start,end,rir,netname,name,domain,country,org_handle,
+        """INSERT INTO whois_v4(start,end,rir,netname,name,domain,country,city,org_handle,
            abuse_email,abuse_name,abuse_address,abuse_phone,created,updated,raw,source,fetched_at)
-           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
            ON CONFLICT(start,end,rir) DO UPDATE SET
              netname=excluded.netname, name=excluded.name, domain=excluded.domain,
-             country=excluded.country, org_handle=excluded.org_handle,
+             country=excluded.country, city=COALESCE(NULLIF(excluded.city,''),whois_v4.city),
+             org_handle=excluded.org_handle,
              abuse_email=excluded.abuse_email, abuse_name=excluded.abuse_name,
              abuse_address=excluded.abuse_address, abuse_phone=excluded.abuse_phone,
              created=excluded.created, updated=excluded.updated, raw=excluded.raw,
@@ -169,12 +170,13 @@ def store_inet6(con, rows: list[tuple]):
     if not rows:
         return
     con.executemany(
-        """INSERT INTO whois_v6(start,end,rir,netname,name,domain,country,org_handle,
+        """INSERT INTO whois_v6(start,end,rir,netname,name,domain,country,city,org_handle,
            abuse_email,abuse_name,abuse_address,abuse_phone,created,updated,raw,source,fetched_at)
-           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
            ON CONFLICT(start,end,rir) DO UPDATE SET
              netname=excluded.netname, name=excluded.name, domain=excluded.domain,
-             country=excluded.country, org_handle=excluded.org_handle,
+             country=excluded.country, city=COALESCE(NULLIF(excluded.city,''),whois_v6.city),
+             org_handle=excluded.org_handle,
              abuse_email=excluded.abuse_email, abuse_name=excluded.abuse_name,
              abuse_address=excluded.abuse_address, abuse_phone=excluded.abuse_phone,
              created=excluded.created, updated=excluded.updated, raw=excluded.raw,
@@ -255,7 +257,7 @@ def ingest_rpsl_rir(rir: str, con, limit_nets: int = 0, nets_only: bool = False)
     counts = {"inetnum": 0, "inet6num": 0, "aut-num": 0}
     for kind, url in files:
         log(f"streaming {rir} {kind} from {url}")
-        batch_v4, batch_v6, batch_asn = [], [], []
+        batch_v4, batch_v6, batch_asn, geofeed_rows = [], [], [], []
         n = 0
         for obj in parse_rpsl(iter_gz_url(url)):
             if kind == "all":
@@ -315,8 +317,10 @@ def ingest_rpsl_rir(rir: str, con, limit_nets: int = 0, nets_only: bool = False)
                     "raw": " ".join(f"{k}: {v}" for k, v in obj.items())[:400],
                 }
                 domain = pick_org_domain(rec)
+                for u in extract_geofeed_urls(obj.get("remarks", []) + descrs):
+                    geofeed_rows.append((u, start, end, rir.upper()))
                 batch_v4.append((
-                    start, end, rir.upper(), netname, name[:200], domain, country[:2].upper(),
+                    start, end, rir.upper(), netname, name[:200], domain, country[:2].upper(), "",
                     handle, abuse_email[:200],
                     (h_abuse.get("name") or h.get("name", ""))[:200],
                     (h_abuse.get("address") or h.get("address", ""))[:250],
@@ -340,7 +344,7 @@ def ingest_rpsl_rir(rir: str, con, limit_nets: int = 0, nets_only: bool = False)
                 batch_v6.append((
                     start, end, rir.upper(), first(obj, "netname"), name[:200],
                     pick_org_domain({"abuse_email": h.get("abuse_email", ""), "raw": ""}),
-                    (first(obj, "country") or h.get("country", ""))[:2].upper(), handle,
+                    (first(obj, "country") or h.get("country", ""))[:2].upper(), "", handle,
                     h.get("abuse_email", "")[:200], h.get("name", "")[:200],
                     h.get("address", "")[:250], h.get("phone", "")[:60],
                     parse_date(first(obj, "created")),
@@ -373,9 +377,13 @@ def ingest_rpsl_rir(rir: str, con, limit_nets: int = 0, nets_only: bool = False)
                 store_inet6(con, batch_v6); batch_v6 = []
             if len(batch_asn) >= 2000:
                 store_asn(con, batch_asn); batch_asn = []
+            if len(geofeed_rows) >= 2000:
+                con.executemany("INSERT OR IGNORE INTO geofeeds VALUES(?,?,?,?)", geofeed_rows); geofeed_rows = []
             if limit_nets and n >= limit_nets:
                 break
         store_inet(con, batch_v4); store_inet6(con, batch_v6); store_asn(con, batch_asn)
+        if geofeed_rows:
+            con.executemany("INSERT OR IGNORE INTO geofeeds VALUES(?,?,?,?)", geofeed_rows)
         con.commit()
         log(f"  {rir} {kind}: cumulative {counts}")
     meta_set(con, f"whois_bulk_{rir}_at", int(time.time()))
@@ -386,7 +394,7 @@ def ingest_lacnic(con, limit_nets: int = 0):
     """LACNIC uses its own object format (owner/ownerid instead of RPSL orgs)."""
     log("streaming lacnic full database")
     now = int(time.time())
-    batch_v4, batch_v6, batch_asn = [], [], []
+    batch_v4, batch_v6, batch_asn, geofeed_rows = [], [], [], []
     counts = {"inetnum": 0, "inet6num": 0, "aut-num": 0}
     n = 0
     for obj in parse_rpsl(iter_gz_url(LACNIC)):
@@ -403,9 +411,12 @@ def ingest_lacnic(con, limit_nets: int = 0):
                 continue
             abuse = first(obj, "abuse-mailbox", "e-mail")
             raw = " ".join(f"{k}: {v}" for k, v in obj.items())[:400]
+            for u in extract_geofeed_urls(obj.get("remarks", [])):
+                geofeed_rows.append((u, start, end, "LACNIC"))
             batch_v4.append((
                 start, end, "LACNIC", "", owner[:200],
                 pick_org_domain({"abuse_email": abuse, "raw": raw}), first(obj, "country")[:2].upper(),
+                first(obj, "city")[:100],
                 first(obj, "ownerid").upper(), abuse[:200], owner[:200], first(obj, "address")[:250],
                 first(obj, "phone")[:60], parse_date(first(obj, "created")),
                 parse_date(first(obj, "changed")), raw, "lacnic", now,
@@ -421,7 +432,7 @@ def ingest_lacnic(con, limit_nets: int = 0):
             batch_v6.append((
                 start, end, "LACNIC", "", owner[:200],
                 pick_org_domain({"abuse_email": first(obj, "e-mail"), "raw": ""}),
-                first(obj, "country")[:2].upper(), first(obj, "ownerid").upper(),
+                first(obj, "country")[:2].upper(), first(obj, "city")[:100], first(obj, "ownerid").upper(),
                 first(obj, "e-mail")[:200], owner[:200], "", "", parse_date(first(obj, "created")),
                 parse_date(first(obj, "changed")), json.dumps(obj)[:400], "lacnic", now,
             ))
@@ -445,9 +456,13 @@ def ingest_lacnic(con, limit_nets: int = 0):
             store_inet6(con, batch_v6); batch_v6 = []
         if len(batch_asn) >= 2000:
             store_asn(con, batch_asn); batch_asn = []
+        if len(geofeed_rows) >= 2000:
+            con.executemany("INSERT OR IGNORE INTO geofeeds VALUES(?,?,?,?)", geofeed_rows); geofeed_rows = []
         if limit_nets and n >= limit_nets:
             break
     store_inet(con, batch_v4); store_inet6(con, batch_v6); store_asn(con, batch_asn)
+    if geofeed_rows:
+        con.executemany("INSERT OR IGNORE INTO geofeeds VALUES(?,?,?,?)", geofeed_rows)
     con.commit()
     meta_set(con, "whois_bulk_lacnic_at", int(time.time()))
     log(f"  lacnic: {counts}")
@@ -503,7 +518,7 @@ def ingest_apnic_national(con):
     total = 0
     for rir, url in APNIC_NATIONAL.items():
         log(f"streaming {rir} national dump from {url}")
-        batch = []
+        batch, geofeed_rows = [], []
         n = 0
         for obj in parse_rpsl(iter_gz_url(url)):
             if "inetnum" not in obj:
@@ -527,9 +542,11 @@ def ingest_apnic_national(con):
                     if m:
                         abuse = m.group(0)
                         break
+            for u in extract_geofeed_urls(obj.get("remarks", [])):
+                geofeed_rows.append((u, start, end, rir))
             batch.append((
                 start, end, rir, first(obj, "netname"), name[:200],
-                pick_org_domain({"abuse_email": abuse, "raw": raw}), first(obj, "country")[:2].upper(),
+                pick_org_domain({"abuse_email": abuse, "raw": raw}), first(obj, "country")[:2].upper(), "",
                 first(obj, "admin-c").upper(), abuse[:200], name[:200], "", "",
                 parse_date(first(obj, "created")), parse_date(first(obj, "last-modified")),
                 raw, "apnic-national", now,
@@ -537,7 +554,11 @@ def ingest_apnic_national(con):
             n += 1
             if len(batch) >= 5000:
                 store_inet(con, batch); batch = []
+            if len(geofeed_rows) >= 2000:
+                con.executemany("INSERT OR IGNORE INTO geofeeds VALUES(?,?,?,?)", geofeed_rows); geofeed_rows = []
         store_inet(con, batch)
+        if geofeed_rows:
+            con.executemany("INSERT OR IGNORE INTO geofeeds VALUES(?,?,?,?)", geofeed_rows)
         con.commit()
         total += n
         log(f"  {rir}: {n} inetnum objects")
@@ -584,15 +605,62 @@ def ingest_apnic_asnames(con):
     log(f"  ASN rows: {con.execute('SELECT COUNT(*) FROM asn').fetchone()[0]}")
 
 
+def ingest_rdap_file(con, path: str):
+    """Ingest RDAP enumeration records (JSONL.gz) produced by rdap_enumerate.py."""
+    import gzip as _gzip
+    import json as _json
+    log(f"ingesting RDAP enumeration records from {path}")
+    now = int(time.time())
+    n = 0
+    batch = []
+    geo = []
+    with _gzip.open(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            try:
+                r = _json.loads(line)
+            except Exception:  # noqa: BLE001
+                continue
+            try:
+                start = ip_to_int(r["start"]); end = ip_to_int(r["end"])
+            except Exception:  # noqa: BLE001
+                continue
+            batch.append((
+                start, end, (r.get("rir") or "RDAP").upper(), r.get("netname", ""), r.get("name", ""),
+                r.get("domain", ""), (r.get("country") or "")[:2].upper(), r.get("city", ""),
+                r.get("org_handle", ""), r.get("abuse_email", ""), r.get("abuse_name", ""),
+                r.get("abuse_address", ""), r.get("abuse_phone", ""), r.get("created", ""),
+                r.get("updated", ""), (r.get("raw") or "")[:400], "rdap-enum", now,
+            ))
+            if r.get("geofeed"):
+                for u in str(r["geofeed"]).split(","):
+                    u = u.strip()
+                    if u.startswith("http"):
+                        geo.append((u, start, end, (r.get("rir") or "RDAP").upper()))
+            n += 1
+            if len(batch) >= 5000:
+                store_inet(con, batch); batch = []
+            if len(geo) >= 2000:
+                con.executemany("INSERT OR IGNORE INTO geofeeds VALUES(?,?,?,?)", geo); geo = []
+    store_inet(con, batch)
+    if geo:
+        con.executemany("INSERT OR IGNORE INTO geofeeds VALUES(?,?,?,?)", geo)
+    con.commit()
+    log(f"  ingested {n} RDAP enumeration records")
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rirs", default="ripe,apnic,afrinic,lacnic,apnic-national,arin-delegated,apnic-asnames")
     ap.add_argument("--limit-nets", type=int, default=0)
     ap.add_argument("--asn-only", action="store_true")
+    ap.add_argument("--rdap-file", default="", help="JSONL.gz from rdap_enumerate.py to ingest")
     ap.add_argument("--db", default=None)
     args = ap.parse_args()
     con = db_connect(args.db)
     t0 = time.time()
+    if args.rdap_file:
+        ingest_rdap_file(con, args.rdap_file)
     failed = []
     for rir in args.rirs.split(","):
         rir = rir.strip()
