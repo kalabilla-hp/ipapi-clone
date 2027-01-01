@@ -216,15 +216,17 @@ def make_sample_db(src_path: Path, dst_path: Path, seed: int = 7):
         elif rng.random() < 0.02:
             keep.append((start, end, rir))
     log(f"sample db: keeping {len(keep)} whois_v4 rows")
-    dst.execute("CREATE TEMP TABLE keep_whois(start INTEGER, end INTEGER, rir TEXT)")
-    dst.executemany("INSERT INTO keep_whois VALUES(?,?,?)", keep)
+    dst.execute("CREATE TEMP TABLE keep_whois(start INTEGER, end INTEGER, rir TEXT, PRIMARY KEY(start,end,rir)) WITHOUT ROWID")
+    dst.executemany("INSERT OR IGNORE INTO keep_whois VALUES(?,?,?)", keep)
+    dst.execute("CREATE INDEX IF NOT EXISTS temp.idx_keep_whois ON keep_whois(start,end,rir)")
     dst.execute("DELETE FROM whois_v4 WHERE NOT EXISTS (SELECT 1 FROM keep_whois k WHERE k.start=whois_v4.start AND k.end=whois_v4.end AND k.rir=whois_v4.rir)")
     dst.commit()
     # Keep BGP full only if not too large; sample otherwise.
     bgp_n = dst.execute("SELECT COUNT(*) FROM bgp_v4").fetchone()[0]
     if bgp_n > 250000:
-        dst.execute("CREATE TEMP TABLE keep_bgp AS SELECT start,end FROM bgp_v4 ORDER BY RANDOM() LIMIT 250000")
-        dst.execute("DELETE FROM bgp_v4 WHERE (start,end) NOT IN (SELECT start,end FROM keep_bgp)")
+        dst.execute("CREATE TEMP TABLE keep_bgp(start INTEGER, end INTEGER, PRIMARY KEY(start,end)) WITHOUT ROWID")
+        dst.execute("INSERT OR IGNORE INTO keep_bgp SELECT start,end FROM bgp_v4 ORDER BY RANDOM() LIMIT 250000")
+        dst.execute("DELETE FROM bgp_v4 WHERE NOT EXISTS (SELECT 1 FROM keep_bgp k WHERE k.start=bgp_v4.start AND k.end=bgp_v4.end)")
         dst.commit()
     dst.execute("UPDATE whois_v4 SET raw=substr(raw,1,240)")
     dst.execute("UPDATE whois_v6 SET raw=substr(raw,1,240)")
