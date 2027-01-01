@@ -8,10 +8,10 @@
   },
   "hosting_step6_stats": {
     "orgs": 120,
-    "hosting": 8,
-    "review": 90,
+    "hosting": 23,
+    "review": 4,
     "not_hosting": 22,
-    "failed": 0,
-    "promoted_ranges": 297
+    "failed": 71,
+    "promoted_ranges": 29
   }
 }
