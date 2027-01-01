@@ -515,24 +515,27 @@ def main():
     args = ap.parse_args()
     con = db_connect(args.db)
     t0 = time.time()
+    failed = []
     for rir in args.rirs.split(","):
         rir = rir.strip()
         if not rir:
             continue
-        if rir == "arin-delegated":
-            ingest_arin_delegated(con)
-        elif rir == "apnic-asnames":
-            ingest_apnic_asnames(con)
-        elif rir == "lacnic":
-            ingest_lacnic(con, limit_nets=args.limit_nets)
-        elif rir in ("ripe", "apnic", "afrinic"):
-            if args.asn_only:
-                # Only aut-num objects: reuse the parser with nets filtered out.
-                ingest_rpsl_rir(rir, con, limit_nets=args.limit_nets, nets_only=False)
-            else:
+        try:
+            if rir == "arin-delegated":
+                ingest_arin_delegated(con)
+            elif rir == "apnic-asnames":
+                ingest_apnic_asnames(con)
+            elif rir == "lacnic":
+                ingest_lacnic(con, limit_nets=args.limit_nets)
+            elif rir in ("ripe", "apnic", "afrinic"):
                 ingest_rpsl_rir(rir, con, limit_nets=args.limit_nets)
-        else:
-            log(f"unknown rir {rir}")
+            else:
+                log(f"unknown rir {rir}")
+        except Exception as exc:  # noqa: BLE001
+            log(f"ERROR ingesting {rir}: {exc}")
+            failed.append(rir)
+    if failed:
+        log(f"failed RIRs: {failed}")
     stats = {
         "whois_v4": con.execute("SELECT COUNT(*) FROM whois_v4").fetchone()[0],
         "whois_v6": con.execute("SELECT COUNT(*) FROM whois_v6").fetchone()[0],

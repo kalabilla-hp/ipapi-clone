@@ -173,13 +173,36 @@ def download_to_cache(url: str, *, timeout: int = 120, retries: int = 5, log_pro
     final = dl_dir / f"{key}.bin"
     if final.exists() and final.stat().st_size > 0:
         return final
+    import shutil as _shutil
+    import subprocess
     last = None
+    tmp = dl_dir / f"{key}.part"
+    curl = _shutil.which("curl")
+    if curl:
+        # curl handles TLS reconnects, HTTP/1.1 fallback and Range resume
+        # (-C -) much better than urllib for multi-hundred-MB RIR dumps.
+        for attempt in range(retries):
+            try:
+                cmd = [curl, "-sSL", "--fail", "--retry", "8", "--retry-all-errors", "--retry-delay", "2",
+                       "--connect-timeout", "30", "--max-time", "1800", "-C", "-", "-A", UA, "-o", str(tmp), url]
+                subprocess.run(cmd, check=True, timeout=1900)
+                if not tmp.exists() or tmp.stat().st_size == 0:
+                    raise RuntimeError("empty download")
+                tmp.replace(final)
+                return final
+            except Exception as exc:  # noqa: BLE001
+                last = exc
+                time.sleep(2.0 * (attempt + 1))
+        raise RuntimeError(f"download {url} failed: {last}")
     for attempt in range(retries):
-        tmp = dl_dir / f"{key}.part"
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             total = 0
-            with urllib.request.urlopen(req, timeout=timeout) as resp, open(tmp, "wb") as out:
+            mode = "ab" if tmp.exists() else "wb"
+            offset = tmp.stat().st_size if tmp.exists() else 0
+            if offset:
+                req.add_header("Range", f"bytes={offset}-")
+            with urllib.request.urlopen(req, timeout=timeout) as resp, open(tmp, mode) as out:
                 while True:
                     chunk = resp.read(1 << 20)
                     if not chunk:
@@ -188,16 +211,12 @@ def download_to_cache(url: str, *, timeout: int = 120, retries: int = 5, log_pro
                     total += len(chunk)
                     if log_progress and total % (64 << 20) < (1 << 20):
                         log(f"  downloaded {total/1e6:.0f} MB of {url}")
-            if total == 0:
+            if total == 0 and offset == 0:
                 raise RuntimeError("empty download")
             tmp.replace(final)
             return final
         except Exception as exc:  # noqa: BLE001
             last = exc
-            try:
-                tmp.unlink()
-            except OSError:
-                pass
             time.sleep(2.0 * (attempt + 1))
     raise RuntimeError(f"download {url} failed: {last}")
 
