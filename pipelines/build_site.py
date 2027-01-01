@@ -151,11 +151,25 @@ def build_datasets():
 
     parts.append("<h2>VPN exit nodes</h2>")
     parts.append(f"<p>{len(vpn):,} records (sample of 20,000 published).</p>")
+    vrows = "".join(f"<tr><td>{esc(v.get('ip'))}</td><td>{esc(v.get('service'))}</td><td>{esc(v.get('type'))}</td><td>{esc(v.get('country_code'))}</td><td>{esc(v.get('city'))}</td><td>{esc(v.get('hostname'))}</td></tr>" for v in vpn[:100])
+    parts.append(f"<table><tr><th>IP</th><th>Service</th><th>Type</th><th>Country</th><th>City</th><th>Hostname</th></tr>{vrows}</table>")
     parts.append('<p><a href="data/vpn_exit_nodes.json">vpn_exit_nodes.json</a> · <a href="data/tor_exits.json">tor_exits.json</a></p>')
 
     parts.append("<h2>Abuser score</h2>")
     parts.append(f"<p>Feeds: {abuser.get('total_sources', 13)} · merged abuse intervals: {abuser.get('abuse_intervals', 0):,} · company networks scored: {abuser.get('company_networks', 0):,} · ASNs scored: {abuser.get('asns', 0):,}</p>")
     parts.append('<p><a href="data/most_abusive_networks.tsv">most_abusive_networks.tsv</a> · <a href="data/most_abusive_asn.tsv">most_abusive_asn.tsv</a></p>')
+    for fname, title in (("most_abusive_networks.tsv", "Most abusive networks"), ("most_abusive_asn.tsv", "Most abusive ASNs")):
+        fp = OUT / fname
+        if fp.exists():
+            lines = fp.read_text().splitlines()
+            if len(lines) > 1:
+                head = lines[0].split("\t")
+                body = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in ln.split("\t")) + "</tr>" for ln in lines[1:26])
+                parts.append(f"<h3>{esc(title)} (top 25)</h3><table><tr>" + "".join(f"<th>{esc(h)}</th>" for h in head) + f"</tr>{body}</table>")
+    hosts = load_json("rdns_sample_hosts.json", {})
+    if hosts:
+        rows = "".join(f"<tr><td>{esc(ip)}</td><td>{esc(v.get('hostname'))}</td><td>{esc(v.get('category'))}</td><td>{esc(v.get('provider'))}</td><td><code>{esc(v.get('rule'))}</code></td></tr>" for ip, v in list(hosts.items())[:60])
+        parts.append(f"<h3>Sample rDNS classifications</h3><table><tr><th>IP</th><th>PTR</th><th>Category</th><th>Provider</th><th>Rule</th></tr>{rows}</table>")
 
     parts.append("<h2>Geolocation accuracy benchmark</h2>")
     if geo_bench:
