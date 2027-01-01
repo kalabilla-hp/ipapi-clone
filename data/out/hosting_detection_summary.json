@@ -1,17 +1,17 @@
 {
-  "hosting_top1m_source": null,
+  "hosting_top1m_source": "tranco+umbrella+majestic+v1",
   "hosting_step3_stats": {
-    "resolved": 16621,
-    "unique_ips": 13778,
-    "already_hosting": 8620,
-    "candidates": 5158
+    "resolved": 79243,
+    "unique_ips": 50240,
+    "already_hosting": 32076,
+    "candidates": 18164
   },
   "hosting_step6_stats": {
-    "orgs": 120,
-    "hosting": 23,
-    "review": 4,
-    "not_hosting": 22,
-    "failed": 71,
-    "promoted_ranges": 29
+    "orgs": 745,
+    "hosting": 56,
+    "review": 43,
+    "not_hosting": 154,
+    "failed": 492,
+    "promoted_ranges": 93
   }
 }

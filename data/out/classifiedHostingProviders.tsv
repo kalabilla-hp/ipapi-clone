@@ -332,3 +332,96 @@
 1077571584	1077575679	64.58.112.0/20	Servers.com, Inc.	servers.com	https://servers.com	44.0	
 2853655552	2853656575	170.23.84.0/22	Servers.com, Inc.	servers.com	https://servers.com	44.0	
 1505705984	1505714175	89.191.64.0/19	Megaspace Internet Services GmbH	megaspace.de	https://megaspace.de	4.0	DE
+3179175936	3179184127	189.126.96.0/19	Locaweb Serviços de Internet S/A	locaweb.com.br	https://locaweb.com.br	14.0	BR
+2550333440	2550398975	152.3.0.0/16	Duke University	duke.edu	https://duke.edu	4.0	
+1211652352	1211652607	72.56.89.0/24	Timeweb, LLP	timewebcloud.kz	https://timewebcloud.kz	9.0	NL
+1211653120	1211653375	72.56.92.0/24	Timeweb, LLP	timewebcloud.kz	https://timewebcloud.kz	9.0	NL
+1307170048	1307170303	77.233.213.0/24	Timeweb, LLP	timewebcloud.kz	https://timewebcloud.kz	9.0	NL
+1382150912	1382151167	82.97.243.0/24	Timeweb, LLP	timewebcloud.kz	https://timewebcloud.kz	9.0	NL
+3375565312	3375565567	201.51.10.0/24	Timeweb, LLP	timewebcloud.kz	https://timewebcloud.kz	9.0	NL
+3476455424	3476471807	207.54.128.0/18	Expedient	expedient.com	https://expedient.com	14.0	
+3634609152	3634609407	216.163.188.0/24	FOS Hosting, LLC	foshosting.com	https://foshosting.com	27.0	
+1650507776	1650524159	98.96.192.0/18	Zenlayer Inc	zenlayer.com	https://zenlayer.com	25.0	
+1650589696	1650655231	98.98.0.0/16	Zenlayer Inc	zenlayer.com	https://zenlayer.com	25.0	
+1138180096	1138188287	67.215.64.0/19	Cisco OpenDNS, LLC	cisco.com	https://cisco.com	4.0	
+1296319488	1296320511	77.68.68.0/22	Fasthosts Internet Limited	fasthosts.co.uk	https://fasthosts.co.uk	51.0	GB
+1490091008	1490091519	88.208.252.0/23	Fasthosts Internet Limited	fasthosts.co.uk	https://fasthosts.co.uk	51.0	GB
+3584803584	3584803839	213.171.195.0/24	Fasthosts Internet Limited	fasthosts.co.uk	https://fasthosts.co.uk	51.0	GB
+621391232	621391247	37.9.173.128/28	mnt-sk-websupport2-1	websupport.sk	https://websupport.sk	15.0	SK
+3514703872	3514712063	209.126.32.0/19	HAProxy Technologies, Inc.	haproxy.com	https://haproxy.com	7.0	
+1467419648	1467419903	87.119.12.0/24	HUAWEI INTERNATIONAL PTE LTD administrator	huaweicloud.com	https://huaweicloud.com	7.0	SG
+1581928448	1581932543	94.74.80.0/20	HUAWEI INTERNATIONAL PTE LTD administrator	huaweicloud.com	https://huaweicloud.com	7.0	SG
+1697577984	1697578239	101.46.252.0/24	HUAWEI INTERNATIONAL PTE LTD administrator	huaweicloud.com	https://huaweicloud.com	7.0	SG
+1861109760	1861111807	110.238.72.0/21	HUAWEI INTERNATIONAL PTE LTD administrator	huaweicloud.com	https://huaweicloud.com	7.0	SG
+1997021184	1997029375	119.8.32.0/19	HUAWEI INTERNATIONAL PTE LTD administrator	huaweicloud.com	https://huaweicloud.com	7.0	SG
+1997077248	1997077503	119.8.251.0/24	HUAWEI INTERNATIONAL PTE LTD administrator	huaweicloud.com	https://huaweicloud.com	7.0	SG
+2676645888	2676649983	159.138.96.0/20	HUAWEI INTERNATIONAL PTE LTD administrator	huaweicloud.com	https://huaweicloud.com	7.0	SG
+1210245120	1210253311	72.34.224.0/19	XFERNET	xfernet.com	https://xfernet.com	17.0	
+1757509888	1757510143	104.193.121.0/24	Mojohost	mojohost.com	https://mojohost.com	14.0	
+3093204992	3093209087	184.94.144.0/20	Mojohost	mojohost.com	https://mojohost.com	14.0	
+1496057856	1496058111	89.44.8.0/24	webgo GmbH	webgo.de	https://webgo.de	27.0	DE
+3355099136	3355107327	199.250.192.0/19	InMotion Hosting, Inc.	inmotionhosting.com	https://inmotionhosting.com	5.0	
+3106445312	3106445823	185.40.152.0/23	Docker LTD	docker.ru	https://docker.ru	6.0	RU
+3237777408	3237781503	192.252.144.0/20	SureSupport LLC	suresupport.com	https://suresupport.com	4.0	
+1160642560	1160650751	69.46.0.0/19	HIVELOCITY, Inc.	hivelocity.net	https://hivelocity.net	37.0	
+3353845760	3353847807	199.231.160.0/21	HIVELOCITY, Inc.	hivelocity.net	https://hivelocity.net	37.0	
+2959164416	2959164927	176.97.68.0/23	3nt solutions LLP	3nt.com	https://3nt.com	16.0	CH
+3111286016	3111286271	185.114.117.0/24	3nt solutions LLP	3nt.com	https://3nt.com	16.0	CH
+3275139840	3275140095	195.54.171.0/24	3nt solutions LLP	3nt.com	https://3nt.com	16.0	CH
+3104133120	3104133631	185.5.80.0/23	SOPRADO GmbH	soprado.com	https://soprado.com	4.0	DE
+763622400	763622911	45.131.244.0/23	mnt-ch-pcloud-1	pcloud.com	https://pcloud.com	4.0	LU
+92402432	92402687	5.129.243.0/24	JSC "TIMEWEB"	timeweb.ru	https://timeweb.ru	9.0	RU
+1505747968	1505748223	89.191.228.0/24	JSC "TIMEWEB"	timeweb.ru	https://timeweb.ru	9.0	RU
+1507804416	1507804671	89.223.69.0/24	JSC "TIMEWEB"	timeweb.ru	https://timeweb.ru	9.0	RU
+1520231168	1520231423	90.156.227.0/24	JSC "TIMEWEB"	timeweb.ru	https://timeweb.ru	9.0	RU
+1547006976	1547007487	92.53.116.0/23	JSC "TIMEWEB"	timeweb.ru	https://timeweb.ru	9.0	RU
+1592033024	1592033279	94.228.127.0/24	JSC "TIMEWEB"	timeweb.ru	https://timeweb.ru	9.0	RU
+1733882624	1733882879	103.88.243.0/24	JSC "TIMEWEB"	timeweb.ru	https://timeweb.ru	9.0	RU
+2170904576	2170904831	129.101.96.0/24	JSC "TIMEWEB"	timeweb.ru	https://timeweb.ru	9.0	RU
+3106393600	3106393855	185.39.206.0/24	JSC "TIMEWEB"	timeweb.ru	https://timeweb.ru	9.0	RU
+3117367808	3117368063	185.207.66.0/24	JSC "TIMEWEB"	timeweb.ru	https://timeweb.ru	9.0	RU
+3260532992	3260533247	194.87.201.0/24	JSC "TIMEWEB"	timeweb.ru	https://timeweb.ru	9.0	RU
+3641851136	3641851391	217.18.61.0/24	JSC "TIMEWEB"	timeweb.ru	https://timeweb.ru	9.0	RU
+1078247424	1078251519	64.68.192.0/20	easyDNS Technologies, Inc.	easydns.com	https://easydns.com	29.0	
+3339758592	3339759615	199.16.172.0/22	Pressable	pressable.com	https://pressable.com	32.0	
+2113748992	2113756671	125.253.64.0/20	PhoenixNAP LLC	phoenixnap.com	https://phoenixnap.com	31.0	
+1495980032	1495982079	89.42.216.0/21	ROMARG SRL	romarg.com	https://romarg.com	30.0	RO
+2552278784	2552279039	152.32.175.0/24	UCLOUD INFORMATION TECHNOLOGY HK LIMITED	ucloud.cn	https://ucloud.cn	8.0	RU
+2778338816	2778339071	165.154.22.0/24	UCLOUD INFORMATION TECHNOLOGY HK LIMITED	ucloud.cn	https://ucloud.cn	8.0	RU
+2778369792	2778370047	165.154.143.0/24	UCLOUD INFORMATION TECHNOLOGY HK LIMITED	ucloud.cn	https://ucloud.cn	8.0	RU
+395255808	395256063	23.143.32.0/24	Neocities	neocities.org	https://neocities.org	5.0	
+1382334464	1382350847	82.100.192.0/18	MK Netzdienste Verwaltungs GmbH trading as MK Netzdienste GmbH & Co. KG	mk-netzdienste.de	https://mk-netzdienste.de	8.0	DE
+3587213968	3587213983	213.208.138.144/28	Next Layer Telekommunikationsdienstleistungs- und Beratungs GmbH	nextlayer.at	https://nextlayer.at	18.0	AT
+3252328448	3252329471	193.218.152.0/22	Cyber_Folks S.A.	cyberfolks.pl	https://cyberfolks.pl	8.0	PL
+1255145472	1255211007	74.208.0.0/16	IONOS Inc.	ionos.com	https://ionos.com	37.0	
+3640435200	3640435711	216.252.162.0/23	IO Cooperative, Inc.	iocoop.org	https://iocoop.org	15.0	
+3585482753	3585490942	213.182.32.1/32	NOC Ecritel	ecritel.net	https://ecritel.net	13.0	FR
+1298092512	1298092527	77.95.81.224/28	mnt-de-ensono-1	ensono.com	https://ensono.com	6.0	GB
+2732126208	2732127231	162.216.240.0/22	Dynu Systems Incorporated	dynu.systems	https://dynu.systems	7.0	
+3637862400	3637866495	216.213.96.0/20	SD Data Center	sddatacenter.com	https://sddatacenter.com	13.0	
+401555456	401563647	23.239.64.0/19	Nodes Direct	nodesdirect.com	https://nodesdirect.com	25.0	
+2640414720	2640416767	157.97.136.0/21	antemeta_admin	antemeta.fr	https://antemeta.fr	5.0	FR
+3238203648	3238203903	193.3.17.0/24	Tilda Publishing JSC	tilda.ru	https://tilda.ru	5.0	RU
+3277381632	3277382143	195.88.224.0/23	Tendence LLC	tendence.ru	https://tendence.ru	7.0	RU
+1249552384	1249553407	74.122.168.0/22	C2Hosting, LLC	c2hosting.com	https://c2hosting.com	4.0	
+1599165184	1599165439	95.81.83.0/24	Melbikomas UAB	melbicom.net	https://melbicom.net	26.0	NL
+3119945728	3119946751	185.246.152.0/22	Melbikomas UAB	melbicom.net	https://melbicom.net	26.0	NL
+3226336512	3226336767	192.77.253.0/24	Melbikomas UAB	melbicom.net	https://melbicom.net	26.0	NL
+3285441536	3285442559	195.211.220.0/22	Melbikomas UAB	melbicom.net	https://melbicom.net	26.0	NL
+95203584	95203839	5.172.177.0/24	mnt-tr-turunc-1	digiturunc.com	https://digiturunc.com	53.0	TR
+3233304576	3233308671	192.184.80.0/20	RAMNODE	ramnode.com	https://ramnode.com	21.0	
+1317013760	1317014015	78.128.9.0/24	Telepoint Ltd	telepoint.bg	https://telepoint.bg	12.0	BG
+1333530880	1333531135	79.124.17.0/24	Telepoint Ltd	telepoint.bg	https://telepoint.bg	12.0	BG
+2995017472	2995017727	178.132.87.0/24	Telepoint Ltd	telepoint.bg	https://telepoint.bg	12.0	BG
+1085669376	1085734911	64.182.0.0/16	CoreSpace, Inc.	corespace.com	https://corespace.com	11.0	
+523235328	523239423	31.47.240.0/20	dogado GmbH	dogado.de	https://dogado.de	33.0	DE
+840695808	840728575	50.28.0.0/17	Liquid Web, L.L.C	liquidweb.com	https://liquidweb.com	4.0	
+635105280	635107327	37.218.240.0/21	GREENHOST	greenhost.nl	https://greenhost.nl	22.0	NL
+3232321536	3232325631	192.169.80.0/20	Limestone Networks, Inc.	limestonenetworks.com	https://limestonenetworks.com	14.0	
+3158895872	3158896127	188.72.237.0/24	Webzilla B.V.	webzilla.com	https://webzilla.com	20.0	NL
+3164928256	3164928511	188.164.249.0/24	Webzilla B.V.	webzilla.com	https://webzilla.com	20.0	NL
+3267059712	3267060735	194.187.96.0/22	Webzilla B.V.	webzilla.com	https://webzilla.com	20.0	NL
+1347244032	1347246079	80.77.80.0/21	NatCoWeb Corp.	natcoweb.com	https://natcoweb.com	23.0	
+3365634048	3365650431	200.155.128.0/18	Telium Telecomunicações Ltda	telium.com.br	https://telium.com.br	14.0	BR
+1360783104	1360783359	81.27.231.0/24	mnt-de-kraemer-it-1	kraemer-it.de	https://kraemer-it.de	4.0	DE
+1541139456	1541140479	91.219.236.0/22	ServerAstra Kft.	serverastra.com	https://serverastra.com	32.0	HU
