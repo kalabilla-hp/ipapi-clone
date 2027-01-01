@@ -105,8 +105,7 @@
     } catch (e) { /* ignore */ }
 
     // S1: the headless shell does not expose Chrome's own runtime object
-    out.no_chrome_object = typeof window.chrome === 'undefined' ||
-                           typeof window.chrome.runtime === 'undefined' && !/Chrome\//.test(navigator.userAgent) === false;
+    out.no_chrome_object = typeof window.chrome === 'undefined';
 
     // F4: User-Agent Client Hints vs User-Agent string mismatch (setUserAgent over CDP)
     try {
