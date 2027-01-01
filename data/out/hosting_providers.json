@@ -84,8 +84,8 @@
  {
   "provider": "Oracle Cloud",
   "domain": "oracle.com",
-  "ips": 4916170,
-  "ranges": 1186,
+  "ips": 4916426,
+  "ranges": 1187,
   "sources": [
    "cloud-published",
    "rdns"
@@ -248,8 +248,8 @@
  {
   "provider": "rDNS detected hosting",
   "domain": "",
-  "ips": 523520,
-  "ranges": 2045,
+  "ips": 521472,
+  "ranges": 2037,
   "sources": [
    "rdns"
   ]
@@ -669,21 +669,21 @@
   ]
  },
  {
+  "provider": "Akamai",
+  "domain": "us.ntt.net",
+  "ips": 100677,
+  "ranges": 409,
+  "sources": [
+   "rdns",
+   "whois-classified"
+  ]
+ },
+ {
   "provider": "Shandong Cloud Comb Culture CO.LTD",
   "domain": "",
   "ips": 100352,
   "ranges": 4,
   "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Akamai",
-  "domain": "us.ntt.net",
-  "ips": 99653,
-  "ranges": 405,
-  "sources": [
-   "rdns",
    "whois-classified"
   ]
  },
@@ -6130,15 +6130,6 @@
   "ranges": 11,
   "sources": [
    "whois-classified"
-  ]
- },
- {
-  "provider": "Telecom Italia",
-  "domain": "",
-  "ips": 2816,
-  "ranges": 11,
-  "sources": [
-   "rdns"
   ]
  },
  {
@@ -12479,6 +12470,15 @@
   ]
  },
  {
+  "provider": "Telecom Italia",
+  "domain": "",
+  "ips": 1024,
+  "ranges": 4,
+  "sources": [
+   "rdns"
+  ]
+ },
+ {
   "provider": "POSTEMOBILE DATA CENTER",
   "domain": "",
   "ips": 1024,
@@ -16250,16 +16250,6 @@
   ]
  },
  {
-  "provider": "Alibaba Cloud",
-  "domain": "",
-  "ips": 784,
-  "ranges": 4,
-  "sources": [
-   "rdns",
-   "whois-classified"
-  ]
- },
- {
   "provider": "Customer dedicated servers located in Falkenberg",
   "domain": "",
   "ips": 784,
@@ -18713,6 +18703,16 @@
   "ips": 529,
   "ranges": 5,
   "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Alibaba Cloud",
+  "domain": "",
+  "ips": 528,
+  "ranges": 3,
+  "sources": [
+   "rdns",
    "whois-classified"
   ]
  },
@@ -24042,15 +24042,6 @@
   "ranges": 2,
   "sources": [
    "whois-classified"
-  ]
- },
- {
-  "provider": "Hetzner",
-  "domain": "",
-  "ips": 512,
-  "ranges": 2,
-  "sources": [
-   "rdns"
   ]
  },
  {
@@ -36897,6 +36888,15 @@
   ]
  },
  {
+  "provider": "Virgin Media",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "rdns"
+  ]
+ },
+ {
   "provider": "CYBERHOST HOSTING DATACENTER",
   "domain": "",
   "ips": 256,
@@ -40890,6 +40890,15 @@
   "ranges": 1,
   "sources": [
    "whois-classified"
+  ]
+ },
+ {
+  "provider": "Hetzner",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "rdns"
   ]
  },
  {
@@ -44989,15 +44998,6 @@
  },
  {
   "provider": "IPs for K2 data center's customers",
-  "domain": "",
-  "ips": 256,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "O2BS Public server segments",
   "domain": "",
   "ips": 256,
   "ranges": 1,
