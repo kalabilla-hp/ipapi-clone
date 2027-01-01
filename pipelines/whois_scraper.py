@@ -124,7 +124,7 @@ def store_record(con, rec: dict, ip_str: str, rir_hint: str = ""):
          rec.get("domain", ""), (rec.get("country") or "")[:2], rec.get("org_handle", ""),
          rec.get("abuse_email", ""), rec.get("abuse_name", ""), rec.get("abuse_address", ""),
          rec.get("abuse_phone", ""), rec.get("created", ""), rec.get("updated", ""),
-         rec.get("raw", "")[:1200], "rdap", now),
+         rec.get("raw", "")[:400], "rdap", now),
     )
 
 

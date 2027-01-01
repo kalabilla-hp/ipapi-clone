@@ -62,15 +62,14 @@ jobs:
       - name: Enrich + export + sample DB
         run: python3 pipelines/build_db.py --sample-db data/ipdb.sqlite.gz
 
-      - name: Upload full database artifact
+      - name: Upload sample database + exports artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ipdb-full-${{ github.run_id }}
+          name: ipdb-sample-${{ github.run_id }}
           path: |
-            data/ipdb.sqlite
+            data/ipdb.sqlite.gz
             data/out/
           retention-days: 30
-          compression-level: 0
 
       - name: Commit generated data
         run: |
@@ -79,6 +78,6 @@ jobs:
           git add data/country_meta.json data/out data/ipdb.sqlite.gz
           if git diff --cached --quiet; then echo "no data changes"; else
             git commit -m "data: rebuild WHOIS/BGP/cloud/abuser datasets"
-            git pull --rebase origin main || true
-            git push || (sleep 5; git pull --rebase origin main && git push)
+            git pull --rebase -X theirs origin main || git rebase --abort || true
+            git push || (sleep 5; git pull --rebase -X theirs origin main && git push)
           fi

@@ -136,7 +136,7 @@ def parse_rdap(d: dict) -> dict:
         "name": "", "domain": "", "country": (d.get("country") or "").upper(),
         "org_handle": d.get("handle") or "",
         "abuse_email": "", "abuse_name": "", "abuse_address": "", "abuse_phone": "",
-        "created": "", "updated": "", "raw": json.dumps(d)[:1200],
+        "created": "", "updated": "", "raw": json.dumps(d)[:400],
         "handle": d.get("handle") or "",
     }
     for ev in d.get("events", []):

@@ -142,7 +142,7 @@ def load_handles(rir: str, con) -> dict[str, dict]:
                 "address": " ".join(obj.get("address", [])[:3])[:200],
                 "phone": first(obj, "phone"),
                 "descr": first(obj, "descr"),
-                "raw": json.dumps(obj)[:1200],
+                "raw": json.dumps(obj)[:400],
             }
     return handles
 
@@ -293,7 +293,7 @@ def ingest_rpsl_rir(rir: str, con, limit_nets: int = 0, nets_only: bool = False)
                             break
                 rec = {
                     "name": name, "abuse_email": abuse_email,
-                    "raw": " ".join(f"{k}: {v}" for k, v in obj.items())[:1200],
+                    "raw": " ".join(f"{k}: {v}" for k, v in obj.items())[:400],
                 }
                 domain = pick_org_domain(rec)
                 batch_v4.append((
@@ -326,7 +326,7 @@ def ingest_rpsl_rir(rir: str, con, limit_nets: int = 0, nets_only: bool = False)
                     h.get("address", "")[:250], h.get("phone", "")[:60],
                     parse_date(first(obj, "created")),
                     parse_date(first(obj, "last-modified", "changed")),
-                    json.dumps(obj)[:1000], rir, now,
+                    json.dumps(obj)[:400], rir, now,
                 ))
                 counts["inet6num"] += 1
                 n += 1
@@ -381,7 +381,7 @@ def ingest_lacnic(con, limit_nets: int = 0):
                 continue
             owner = first(obj, "owner", "responsible")
             abuse = first(obj, "abuse-mailbox", "e-mail")
-            raw = " ".join(f"{k}: {v}" for k, v in obj.items())[:1200]
+            raw = " ".join(f"{k}: {v}" for k, v in obj.items())[:400]
             batch_v4.append((
                 start, end, "LACNIC", "", owner[:200],
                 pick_org_domain({"abuse_email": abuse, "raw": raw}), first(obj, "country")[:2].upper(),
@@ -402,7 +402,7 @@ def ingest_lacnic(con, limit_nets: int = 0):
                 pick_org_domain({"abuse_email": first(obj, "e-mail"), "raw": ""}),
                 first(obj, "country")[:2].upper(), first(obj, "ownerid").upper(),
                 first(obj, "e-mail")[:200], owner[:200], "", "", parse_date(first(obj, "created")),
-                parse_date(first(obj, "changed")), json.dumps(obj)[:1000], "lacnic", now,
+                parse_date(first(obj, "changed")), json.dumps(obj)[:400], "lacnic", now,
             ))
             counts["inet6num"] += 1; n += 1
         elif "aut-num" in obj:
@@ -496,7 +496,7 @@ def ingest_apnic_national(con):
                 continue
             descrs = obj.get("descr", [])
             name = descrs[0] if descrs else first(obj, "netname")
-            raw = " ".join(f"{k}: {v}" for k, v in obj.items())[:1200]
+            raw = " ".join(f"{k}: {v}" for k, v in obj.items())[:400]
             abuse = first(obj, "abuse-mailbox", "e-mail")
             if not abuse:
                 for d in descrs:

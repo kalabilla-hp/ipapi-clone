@@ -238,7 +238,7 @@ def store_rdap(con, ip_str: str, rec: dict):
         (s, e, rir, rec.get("netname", ""), rec.get("name", ""), rec.get("domain", ""),
          (rec.get("country") or "")[:2], rec.get("org_handle", ""), rec.get("abuse_email", ""),
          rec.get("abuse_name", ""), rec.get("abuse_address", ""), rec.get("abuse_phone", ""),
-         rec.get("created", ""), rec.get("updated", ""), rec.get("raw", "")[:1200], "rdap", now))
+         rec.get("created", ""), rec.get("updated", ""), rec.get("raw", "")[:400], "rdap", now))
     return s, e
 
 
