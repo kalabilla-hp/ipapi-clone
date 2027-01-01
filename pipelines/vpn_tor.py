@@ -315,15 +315,28 @@ def learn_purity(con, shards: list[str], min_purity: float = 0.9, min_confirmed:
                         pattern_gt[p].add(ip_int)
         socket.setdefaulttimeout(None)
 
-    # Evaluate candidate patterns
+    # Evaluate candidate patterns.
+    # The crawl may be a bounded stride sample of the address space, so the
+    # internet-wide denominator is estimated as the union of confirmed exits
+    # and all crawled hosts carrying the pattern (confirmed exits seen in the
+    # crawl are not double counted). A dedicated exit domain scores near 1.0;
+    # shared hosting with many unrelated hosts scores low and is rejected.
     promoted, rejected = [], []
     for pat, confirmed in pattern_gt.items():
         n_conf = len(confirmed)
-        total = pattern_total.get(pat, 0)
+        crawl_total = pattern_total.get(pat, 0)
+        if crawl_total == 0:
+            continue
+        in_crawl = sum(1 for ip in confirmed if ip in gt_hosts)
+        # hosts in the crawl carrying this pattern that are NOT confirmed exits
+        # are the counter-evidence against purity
+        unconfirmed = max(0, crawl_total - in_crawl)
+        total = n_conf + unconfirmed
         if total == 0:
             continue
         purity = min(1.0, n_conf / total)
-        entry = {"rule": pat, "confirmed": n_conf, "total": total, "purity": round(purity, 4)}
+        entry = {"rule": pat, "confirmed": n_conf, "total": total, "crawl_total": crawl_total,
+                 "purity": round(purity, 4)}
         if n_conf >= min_confirmed and purity >= min_purity:
             promoted.append(entry)
         elif n_conf >= 1:

@@ -31,8 +31,6 @@ jobs:
         run: python3 pipelines/crawlers.py
       - name: VPN + Tor ground truth
         run: python3 pipelines/vpn_tor.py --mode ingest
-      - name: Abuser feeds + scores + proxy feeds
-        run: python3 pipelines/abuser_score.py --with-proxies
       - name: Signup bot attack analysis
         run: python3 pipelines/signup_analysis.py --db data/ipdb.sqlite
       - name: Geolocation accuracy benchmark (demo sample; first + benchmark studies)
