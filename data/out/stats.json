@@ -1,0 +1,32 @@
+{
+  "generated_at": "2027-01-01T11:59:08Z",
+  "whois_v4": 3,
+  "whois_v4_named": 3,
+  "whois_v6": 0,
+  "asn": 2,
+  "asn_active": 2,
+  "bgp_v4_prefixes": 3,
+  "bgp_v6_prefixes": 0,
+  "cloud_ranges": 1,
+  "hosting_ranges": 2,
+  "abuse_intervals": 1,
+  "tor_exits": 1,
+  "vpn_exits": 1,
+  "geo_networks": 1,
+  "rdnz_rules": 0,
+  "org_types": 0,
+  "whois_by_rir": {
+    "ARIN": 2,
+    "RIPE": 1
+  },
+  "org_type_counts": {
+    "business": 1,
+    "hosting": 1,
+    "isp": 1
+  },
+  "asn_type_counts": {
+    "business": 1,
+    "isp": 1
+  },
+  "meta": {}
+}

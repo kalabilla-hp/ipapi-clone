@@ -215,6 +215,8 @@ def make_sample_db(src_path: Path, dst_path: Path, seed: int = 7):
             keep.append((start, end, rir))
         elif rng.random() < 0.02:
             keep.append((start, end, rir))
+    if len(keep) < 100:
+        keep += [(r[0], r[1], r[2]) for r in src.execute("SELECT start,end,rir FROM whois_v4 LIMIT 5000")]
     log(f"sample db: keeping {len(keep)} whois_v4 rows")
     dst.execute("CREATE TEMP TABLE keep_whois(start INTEGER, end INTEGER, rir TEXT, PRIMARY KEY(start,end,rir)) WITHOUT ROWID")
     dst.executemany("INSERT OR IGNORE INTO keep_whois VALUES(?,?,?)", keep)

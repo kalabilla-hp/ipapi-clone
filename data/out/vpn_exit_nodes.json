@@ -1,0 +1,15 @@
+[
+ {
+  "ip": "88.198.1.5",
+  "service": "NordVPN",
+  "url": "https://nordvpn.com",
+  "type": "vpn_server",
+  "last_seen": 1798804747000,
+  "region": "Germany #1",
+  "country_code": "DE",
+  "city": "Berlin",
+  "latitude": 52.52,
+  "longitude": 13.4,
+  "hostname": "de1.nordvpn.com"
+ }
+]

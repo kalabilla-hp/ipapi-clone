@@ -643,6 +643,18 @@ func (s *server) lookupV4(ip uint32, keyed bool, geolocMeta bool, allCompanies b
 	}
 	isSatellite := hasEgress && egressType == "satellite"
 	isMobile := !isSatellite && looksMobile(orgName)
+	if isAnycastDNS(ip) && !hasEgress {
+		switch ip {
+		case 0x08080808, 0x08080404:
+			egressType, egressProv, hasEgress = "dns_resolver", "Google Public DNS", true
+		case 0x01010101, 0x01000001:
+			egressType, egressProv, hasEgress = "dns_resolver", "Cloudflare", true
+		case 0x09090909, 0x0909090A:
+			egressType, egressProv, hasEgress = "dns_resolver", "Quad9", true
+		case 0xD043DEEE, 0xD043DEDE:
+			egressType, egressProv, hasEgress = "dns_resolver", "Cisco OpenDNS", true
+		}
+	}
 	isAnycast := isAnycastDNS(ip) || (cloud != nil && (cloud.Provider == "Cloudflare" || cloud.Provider == "Amazon AWS" && cloud.Service == "CLOUDFRONT" || cloud.Provider == "Google Cloud" && cloud.Service == "Google Cloud"))
 	if cloud != nil && cloud.Service == "CLOUDFRONT" {
 		isAnycast = true

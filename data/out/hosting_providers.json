@@ -1,0 +1,20 @@
+[
+ {
+  "provider": "Google",
+  "domain": "google.com",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "cloud-published"
+  ]
+ },
+ {
+  "provider": "Hetzner Online GmbH",
+  "domain": "hetzner.com",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ }
+]

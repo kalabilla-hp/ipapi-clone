@@ -322,6 +322,13 @@ CREATE INDEX IF NOT EXISTS idx_hosting_start ON hosting_ranges(start);
 CREATE TABLE IF NOT EXISTS abuse_ips(
   ip INTEGER PRIMARY KEY, sources INTEGER, feeds TEXT
 );
+CREATE TABLE IF NOT EXISTS abuse_ranges(
+  start INTEGER, end INTEGER, feed TEXT, PRIMARY KEY(start,end,feed)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS abuse_intervals(
+  start INTEGER PRIMARY KEY, end INTEGER, sources INTEGER, feeds TEXT
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
 
 CREATE TABLE IF NOT EXISTS tor_exits(
   ip INTEGER PRIMARY KEY, last_seen INTEGER, nickname TEXT, country TEXT, as_name TEXT, is_exit INTEGER DEFAULT 0
@@ -548,6 +555,7 @@ TYPE_KEYWORDS = {
         "ddos", "anti-ddos", "ip leasing", "ip lease", "infrastructure as a service",
         "iaas", "paas", "saas", "web hosting", "domain", "domains", "registrar",
         "compute", "instance", "edge", "platform as a service", "managed hosting",
+        "google", "alphabet", "meta platforms", "fastly", "cloudflare", "warp",
         "bare metal", "leaseweb", "hetzner", "ovh", "digitalocean", "linode", "vultr",
         "amazon", "aws", "azure", "microsoft", "google cloud", "oracle cloud", "alibaba cloud",
         "tencent cloud", "cloudflare", "fastly", "akamai", "heroku", "fly.io", "ipxo",
