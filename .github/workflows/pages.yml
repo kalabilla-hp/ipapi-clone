@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "data/out/**"
+      - "data/country_meta.json"
+      - "web/**"
       - "pipelines/build_site.py"
       - "pipelines/audit_map.py"
   workflow_dispatch:
