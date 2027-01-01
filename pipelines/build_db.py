@@ -307,12 +307,18 @@ CREATE TABLE abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
             dst.execute(f"INSERT INTO {t} SELECT * FROM src.{t}")
     if table_exists("hosting_ranges"):
         dst.execute("INSERT INTO hosting_ranges SELECT * FROM src.hosting_ranges")
-    if table_exists("whois_v4"):
+    if table_exists("whois_country") and dst.execute("SELECT COUNT(*) FROM src.whois_country").fetchone()[0] > 100000:
+        # already merged country coverage from a previous build: keep it
+        dst.execute("INSERT INTO whois_country SELECT * FROM src.whois_country")
+        src_has_country = True
+    else:
+        src_has_country = False
+    if table_exists("whois_v4") and not src_has_country:
         # compact country coverage for every network (used by rDNS geo mining),
         # merged into contiguous same-country intervals to keep the file small
         dst.execute("""INSERT OR IGNORE INTO whois_country SELECT start,end,upper(country) FROM src.whois_v4
             WHERE country!='' AND length(country)=2 ORDER BY (end-start) DESC""")
-        dst.execute("""CREATE TABLE whois_country_merged(start INTEGER, end INTEGER, country TEXT, PRIMARY KEY(start,end)) WITHOUT ROWID""")
+        dst.execute("""CREATE TABLE IF NOT EXISTS whois_country_merged(start INTEGER, end INTEGER, country TEXT, PRIMARY KEY(start,end)) WITHOUT ROWID""")
         dst.execute("""INSERT INTO whois_country_merged
             SELECT MIN(start), MAX(end), country FROM (
               SELECT start,end,country,
@@ -328,6 +334,8 @@ CREATE TABLE abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
         dst.execute("DROP TABLE whois_country")
         dst.execute("ALTER TABLE whois_country_merged RENAME TO whois_country")
         dst.execute("CREATE INDEX idx_whois_country_start ON whois_country(start)")
+    elif src_has_country:
+        dst.execute("CREATE INDEX IF NOT EXISTS idx_whois_country_start ON whois_country(start)")
     if table_exists("proxy_ranges"):
         dst.execute("INSERT INTO proxy_ranges SELECT * FROM src.proxy_ranges WHERE abs(random()) % 200 = 0")
     dst.commit()
