@@ -1,0 +1,22 @@
+2415148032	2415148543	143.244.60.0/23	DATACAMP-MNT	datacamp.co.uk	https://datacamp.co.uk	9.0	US
+143.244.60.0	143.244.61.255	143.244.60.0/23	DATACAMP-MNT	datacamp.co.uk	https://datacamp.co.uk	9.0	US
+204.93.128.0	204.93.255.255	204.93.128.0/17	DEFT.COM	deft.com	https://deft.com	33.0	
+3428679680	3428712447	204.93.128.0/17	DEFT.COM	deft.com	https://deft.com	33.0	
+80.249.151.0	80.249.151.255	80.249.151.0/24	MNT-SELECTEL	rdap.db.ripe.net	https://selectel.ru	18.0	RU
+1607848960	1607849215	95.213.212.0/24	MNT-SELECTEL	rdap.db.ripe.net	https://selectel.ru	18.0	RU
+95.213.212.0	95.213.212.255	95.213.212.0/24	MNT-SELECTEL	rdap.db.ripe.net	https://selectel.ru	18.0	RU
+1358534400	1358534655	80.249.151.0/24	MNT-SELECTEL	rdap.db.ripe.net	https://selectel.ru	18.0	RU
+144.196.0.0	144.196.255.255	144.196.0.0/16	Cisco Webex LLC	cisco.com	https://cisco.com	4.0	
+2428764160	2428829695	144.196.0.0/16	Cisco Webex LLC	cisco.com	https://cisco.com	4.0	
+2548844544	2548849919	151.236.72.0/21	CDNvideo-mnt	cdnvideo.ru	https://cdnvideo.ru	8.0	RU
+151.236.72.0	151.236.92.255	151.236.72.0/21	CDNvideo-mnt	cdnvideo.ru	https://cdnvideo.ru	8.0	RU
+3112025088	3112026111	185.125.188.0/22	Canonical Group Limited	www.ripe.net	https://canonical.com	18.0	GB
+185.125.188.0	185.125.191.255	185.125.188.0/22	Canonical Group Limited	www.ripe.net	https://canonical.com	18.0	GB
+72.163.0.0	72.163.255.255	72.163.0.0/16	CISCO SYSTEMS, INC.	rdap.arin.net	https://cisco.com	4.0	
+1218641920	1218707455	72.163.0.0/16	CISCO SYSTEMS, INC.	rdap.arin.net	https://cisco.com	4.0	
+23.185.0.0	23.185.0.255	23.185.0.0/24	Pantheon	rdap.arin.net	https://pantheon.io	15.0	
+398000128	398000383	23.185.0.0/24	Pantheon	rdap.arin.net	https://pantheon.io	15.0	
+2410020864	2410086399	143.166.0.0/16	Dell, Inc.	dell.com	https://dell.com	5.0	
+143.166.0.0	143.166.255.255	143.166.0.0/16	Dell, Inc.	dell.com	https://dell.com	5.0	
+3495915520	3495916543	208.95.112.0/22	Total Uptime Technologies, LLC	rdap.arin.net	https://totaluptime.com	10.0	
+208.95.112.0	208.95.115.255	208.95.112.0/22	Total Uptime Technologies, LLC	rdap.arin.net	https://totaluptime.com	10.0	
