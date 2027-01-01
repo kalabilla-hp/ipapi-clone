@@ -201,41 +201,92 @@ def export_rdns_sample(con, rdns_paths: list[str], max_rows: int = 50000):
 
 
 def make_sample_db(src_path: Path, dst_path: Path, seed: int = 7):
-    """Create a compact committable copy of the database."""
-    rng = random.Random(seed)
+    """Create a compact committable copy of the database.
+
+    Built by ATTACHing the source and INSERT ... SELECTing only the rows that
+    belong in the sample (instead of copying the multi-GB source and deleting
+    96% of it), so it is fast and the output file stays small.
+    """
     if dst_path.exists():
         dst_path.unlink()
-    src = sqlite3.connect(str(src_path))
     dst = sqlite3.connect(str(dst_path))
-    src.backup(dst)  # start from full schema + small tables
-    # Trim large tables: keep all small RIR rows and a random sample of the rest.
-    keep = []
-    for start, end, rir, name in src.execute("SELECT start,end,rir,name FROM whois_v4"):
-        if rir in ("AFRINIC", "LACNIC") and name:
-            keep.append((start, end, rir))
-        elif rng.random() < 0.02:
-            keep.append((start, end, rir))
-    if len(keep) < 100:
-        keep += [(r[0], r[1], r[2]) for r in src.execute("SELECT start,end,rir FROM whois_v4 LIMIT 5000")]
-    log(f"sample db: keeping {len(keep)} whois_v4 rows")
-    dst.execute("CREATE TEMP TABLE keep_whois(start INTEGER, end INTEGER, rir TEXT, PRIMARY KEY(start,end,rir)) WITHOUT ROWID")
-    dst.executemany("INSERT OR IGNORE INTO keep_whois VALUES(?,?,?)", keep)
-    dst.execute("CREATE INDEX IF NOT EXISTS temp.idx_keep_whois ON keep_whois(start,end,rir)")
-    dst.execute("DELETE FROM whois_v4 WHERE NOT EXISTS (SELECT 1 FROM keep_whois k WHERE k.start=whois_v4.start AND k.end=whois_v4.end AND k.rir=whois_v4.rir)")
+    dst.executescript("""
+CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE whois_v4(start INTEGER, end INTEGER, rir TEXT, netname TEXT, name TEXT, domain TEXT, country TEXT,
+  org_handle TEXT, abuse_email TEXT, abuse_name TEXT, abuse_address TEXT, abuse_phone TEXT, created TEXT,
+  updated TEXT, raw TEXT, source TEXT, fetched_at INTEGER, type TEXT, abuser_score REAL, abuser_label TEXT,
+  PRIMARY KEY(start, end, rir)) WITHOUT ROWID;
+CREATE INDEX idx_whois_v4_start ON whois_v4(start);
+CREATE TABLE whois_v6(start TEXT, end TEXT, rir TEXT, netname TEXT, name TEXT, domain TEXT, country TEXT,
+  org_handle TEXT, abuse_email TEXT, abuse_name TEXT, abuse_address TEXT, abuse_phone TEXT, created TEXT,
+  updated TEXT, raw TEXT, source TEXT, fetched_at INTEGER, type TEXT, abuser_score REAL, abuser_label TEXT,
+  PRIMARY KEY(start, end, rir)) WITHOUT ROWID;
+CREATE TABLE asn(asn INTEGER PRIMARY KEY, org TEXT, descr TEXT, country TEXT, rir TEXT, abuse TEXT, domain TEXT,
+  type TEXT, created TEXT, updated TEXT, active INTEGER DEFAULT 0, abuser_score REAL, abuser_label TEXT);
+CREATE TABLE bgp_v4(start INTEGER, end INTEGER, prefix TEXT, asn INTEGER, PRIMARY KEY(start, end)) WITHOUT ROWID;
+CREATE INDEX idx_bgp_v4_start ON bgp_v4(start);
+CREATE TABLE bgp_v6(start TEXT, end TEXT, prefix TEXT, asn INTEGER, PRIMARY KEY(start, end)) WITHOUT ROWID;
+CREATE TABLE cloud_ranges(start INTEGER, end INTEGER, provider TEXT, domain TEXT, region TEXT, service TEXT,
+  extra TEXT, source TEXT, PRIMARY KEY(start, end, provider)) WITHOUT ROWID;
+CREATE INDEX idx_cloud_start ON cloud_ranges(start);
+CREATE TABLE cloud_ranges_v6(start TEXT, end TEXT, provider TEXT, domain TEXT, region TEXT, service TEXT, extra TEXT, source TEXT);
+CREATE TABLE hosting_ranges(start INTEGER, end INTEGER, provider TEXT, domain TEXT, source TEXT, confidence REAL,
+  PRIMARY KEY(start, end, provider)) WITHOUT ROWID;
+CREATE INDEX idx_hosting_start ON hosting_ranges(start);
+CREATE TABLE abuse_intervals(start INTEGER PRIMARY KEY, end INTEGER, sources INTEGER, feeds TEXT) WITHOUT ROWID;
+CREATE TABLE tor_exits(ip INTEGER PRIMARY KEY, last_seen INTEGER, nickname TEXT, country TEXT, as_name TEXT, is_exit INTEGER DEFAULT 0);
+CREATE TABLE vpn_exits(start INTEGER, end INTEGER, service TEXT, url TEXT, type TEXT, last_seen INTEGER, region TEXT,
+  country_code TEXT, city TEXT, lat REAL, lon REAL, hostname TEXT, PRIMARY KEY(start, end, service)) WITHOUT ROWID;
+CREATE TABLE geo_networks(start INTEGER, end INTEGER, country_code TEXT, region TEXT, city TEXT, lat REAL, lon REAL,
+  granularity TEXT, tier TEXT, weight REAL, ip_count INTEGER, rule TEXT, accuracy TEXT,
+  PRIMARY KEY(start, end, rule)) WITHOUT ROWID;
+CREATE TABLE crawlers(start INTEGER, end INTEGER, name TEXT, source TEXT, PRIMARY KEY(start, end, name)) WITHOUT ROWID;
+CREATE TABLE rdns(ip INTEGER PRIMARY KEY, status TEXT, hostname TEXT, fcrdns INTEGER, first_seen INTEGER, last_seen INTEGER);
+CREATE TABLE rdnz_rules(rule TEXT PRIMARY KEY, kind TEXT, suffix TEXT, target_country TEXT, target_region TEXT,
+  target_city TEXT, lat REAL, lon REAL, ip_count INTEGER, purity REAL, promoted INTEGER, created INTEGER);
+CREATE TABLE org_types(name_norm TEXT PRIMARY KEY, type TEXT, domain TEXT, source TEXT, score REAL);
+CREATE TABLE rdns_anonymizer_ips(ip INTEGER PRIMARY KEY, rule TEXT, kind TEXT, ts INTEGER);
+CREATE TABLE proxy_ranges(start INTEGER, end INTEGER, feed TEXT, PRIMARY KEY(start, end, feed)) WITHOUT ROWID;
+CREATE TABLE abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
+""")
+    dst.execute("ATTACH DATABASE ? AS src", (str(src_path),))
+    def table_exists(name):
+        return dst.execute("SELECT 1 FROM src.sqlite_master WHERE type='table' AND name=?", (name,)).fetchone() is not None
+    # meta
+    if table_exists("meta"):
+        dst.execute("INSERT INTO meta SELECT * FROM src.meta")
+    # whois_v4: all named AFRINIC/LACNIC records + ~2% random sample of the rest
+    dst.execute("""INSERT INTO whois_v4 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
+        abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
+        FROM src.whois_v4 WHERE (rir IN ('AFRINIC','LACNIC') AND name!='') OR (abs(random()) % 50 = 0)""")
+    if dst.execute("SELECT COUNT(*) FROM whois_v4").fetchone()[0] < 100:
+        dst.execute("""INSERT OR IGNORE INTO whois_v4 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
+            abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
+            FROM src.whois_v4 LIMIT 5000""")
+    if table_exists("whois_v6"):
+        dst.execute("""INSERT INTO whois_v6 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
+            abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
+            FROM src.whois_v6 WHERE abs(random()) % 20 = 0""")
+    if table_exists("asn"):
+        dst.execute("INSERT INTO asn SELECT * FROM src.asn")
+    if table_exists("bgp_v4"):
+        n = dst.execute("SELECT COUNT(*) FROM src.bgp_v4").fetchone()[0]
+        if n <= 300000:
+            dst.execute("INSERT INTO bgp_v4 SELECT * FROM src.bgp_v4")
+        else:
+            dst.execute("INSERT INTO bgp_v4 SELECT * FROM src.bgp_v4 WHERE abs(random()) % 4 = 0")
+    if table_exists("bgp_v6"):
+        dst.execute("INSERT INTO bgp_v6 SELECT * FROM src.bgp_v6 WHERE abs(random()) % 5 = 0")
+    for t in ("cloud_ranges", "cloud_ranges_v6", "hosting_ranges", "abuse_intervals", "tor_exits", "vpn_exits",
+              "geo_networks", "crawlers", "rdns", "rdnz_rules", "org_types", "rdns_anonymizer_ips", "abuse_feeds"):
+        if table_exists(t):
+            dst.execute(f"INSERT INTO {t} SELECT * FROM src.{t}")
+    if table_exists("proxy_ranges"):
+        dst.execute("INSERT INTO proxy_ranges SELECT * FROM src.proxy_ranges WHERE abs(random()) % 100 = 0")
     dst.commit()
-    # Keep BGP full only if not too large; sample otherwise.
-    bgp_n = dst.execute("SELECT COUNT(*) FROM bgp_v4").fetchone()[0]
-    if bgp_n > 250000:
-        dst.execute("CREATE TEMP TABLE keep_bgp(start INTEGER, end INTEGER, PRIMARY KEY(start,end)) WITHOUT ROWID")
-        dst.execute("INSERT OR IGNORE INTO keep_bgp SELECT start,end FROM bgp_v4 ORDER BY RANDOM() LIMIT 250000")
-        dst.execute("DELETE FROM bgp_v4 WHERE NOT EXISTS (SELECT 1 FROM keep_bgp k WHERE k.start=bgp_v4.start AND k.end=bgp_v4.end)")
-        dst.commit()
-    dst.execute("UPDATE whois_v4 SET raw=substr(raw,1,240)")
-    dst.execute("UPDATE whois_v6 SET raw=substr(raw,1,240)")
-    dst.commit()
+    dst.execute("DETACH DATABASE src")
     dst.execute("VACUUM")
-    dst.close(); src.close()
-    # gzip
+    dst.close()
     gz_path = dst_path.with_suffix(dst_path.suffix + ".gz")
     with open(dst_path, "rb") as fi, gzip.open(gz_path, "wb", compresslevel=9) as fo:
         shutil.copyfileobj(fi, fo)
