@@ -207,7 +207,7 @@ jobs:
       - name: Download outputs
         uses: actions/download-artifact@v4
         with:
-          pattern: rdns-{shard-0,merged-0,outputs}
+          pattern: rdns-*
           path: artifacts
           merge-multiple: false
       - name: Collect committed outputs
