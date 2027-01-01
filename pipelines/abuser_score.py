@@ -224,8 +224,10 @@ def compute_scores(con):
     with open(OUT_DIR / "most_abusive_asn.tsv", "w") as f:
         f.write("asn\torg\tdomain\tcountry\ttype\tabuser_score\tlabel\tprefixes\n")
         for asn, org, domain, country, typ, score, label, n in con.execute(
-            """SELECT asn,org,domain,country,type,abuser_score,abuser_label,0 FROM asn
-               WHERE active=1 AND abuser_score IS NOT NULL ORDER BY abuser_score DESC LIMIT 500"""):
+            """SELECT a.asn,a.org,a.domain,a.country,a.type,a.abuser_score,a.abuser_label,
+                      (SELECT COUNT(*) FROM bgp_v4 b WHERE b.asn=a.asn)
+               FROM asn a WHERE a.active=1 AND a.abuser_score IS NOT NULL
+               ORDER BY a.abuser_score DESC LIMIT 500"""):
             f.write(f"AS{asn}\t{org or ''}\t{domain or ''}\t{country or ''}\t{typ or ''}\t{score:.4f}\t{label}\t{n}\n")
     total_feeds = len(ABUSE_FEEDS)
     meta_set(con, "abuser_total_sources", total_feeds)
