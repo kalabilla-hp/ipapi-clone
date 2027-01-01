@@ -159,8 +159,75 @@ def open_maybe_gz(data: bytes) -> io.TextIOBase:
     return io.TextIOWrapper(io.BytesIO(data), encoding="utf-8", errors="replace")
 
 
-def iter_gz_url(url: str, *, timeout: int = 600):
-    """Stream a (possibly gzipped) URL line by line without holding it in RAM."""
+def download_to_cache(url: str, *, timeout: int = 120, retries: int = 5, log_progress: bool = False) -> Path:
+    """Download a (potentially large) file to data/cache/downloads with retries.
+
+    Streaming multi-hundred-MB dumps directly from the RIR FTP servers over a
+    single HTTP response is fragile (SSL EOF / connection reset mid-stream), so
+    the file is first downloaded to disk in 1 MB chunks and then parsed from
+    the local copy.
+    """
+    dl_dir = CACHE / "downloads"
+    dl_dir.mkdir(parents=True, exist_ok=True)
+    key = hashlib.sha256(url.encode()).hexdigest()[:24]
+    final = dl_dir / f"{key}.bin"
+    if final.exists() and final.stat().st_size > 0:
+        return final
+    last = None
+    for attempt in range(retries):
+        tmp = dl_dir / f"{key}.part"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            total = 0
+            with urllib.request.urlopen(req, timeout=timeout) as resp, open(tmp, "wb") as out:
+                while True:
+                    chunk = resp.read(1 << 20)
+                    if not chunk:
+                        break
+                    out.write(chunk)
+                    total += len(chunk)
+                    if log_progress and total % (64 << 20) < (1 << 20):
+                        log(f"  downloaded {total/1e6:.0f} MB of {url}")
+            if total == 0:
+                raise RuntimeError("empty download")
+            tmp.replace(final)
+            return final
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+            time.sleep(2.0 * (attempt + 1))
+    raise RuntimeError(f"download {url} failed: {last}")
+
+
+def iter_gz_url(url: str, *, timeout: int = 600, cache: bool = True, fresh: bool = False):
+    """Yield lines of a (possibly gzipped) URL.
+
+    Large dumps are downloaded to data/cache/downloads first (with retries) and
+    streamed from disk, so the whole file is never held in RAM.
+    """
+    if cache:
+        if fresh:
+            key = hashlib.sha256(url.encode()).hexdigest()[:24]
+            p = CACHE / "downloads" / f"{key}.bin"
+            try:
+                p.unlink()
+            except OSError:
+                pass
+        path = download_to_cache(url, timeout=min(timeout, 120))
+        with open(path, "rb") as fh:
+            magic = fh.read(2)
+            fh.seek(0)
+            if magic == b"\x1f\x8b":
+                stream = gzip.GzipFile(fileobj=fh)
+                for raw in stream:
+                    yield raw.decode("utf-8", "replace").rstrip("\r\n")
+            else:
+                for raw in fh:
+                    yield raw.decode("utf-8", "replace").rstrip("\r\n")
+        return
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         if url.endswith(".gz") or resp.headers.get("Content-Type", "").startswith("application/x-gzip"):

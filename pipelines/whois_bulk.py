@@ -46,6 +46,7 @@ RIR_DUMPS = {
     ],
     "apnic": [
         ("organisation", APNIC + "apnic.db.organisation.gz"),
+        ("role", APNIC + "apnic.db.role.gz"),
         ("aut-num", APNIC + "apnic.db.aut-num.gz"),
         ("inetnum", APNIC + "apnic.db.inetnum.gz"),
         ("inet6num", APNIC + "apnic.db.inet6num.gz"),
@@ -126,7 +127,7 @@ def load_handles(rir: str, con) -> dict[str, dict]:
             continue
         log(f"  loading {rir} {kind} handles")
         for obj in parse_rpsl(iter_gz_url(url)):
-            h = first(obj, "organisation", "role", "nic-hdl")
+            h = first(obj, "organisation", "nic-hdl", "role")
             if not h:
                 continue
             handles[h.upper()] = {
@@ -235,7 +236,6 @@ def ingest_rpsl_rir(rir: str, con, limit_nets: int = 0, nets_only: bool = False)
         batch_v4, batch_v6, batch_asn = [], [], []
         n = 0
         for obj in parse_rpsl(iter_gz_url(url)):
-            objtype = first(obj, "inetnum", "inet6num", "aut-num", "as-block", "route", "route6")
             if kind == "all":
                 if "inetnum" in obj and first(obj, "inetnum"):
                     objtype = "inetnum"
@@ -245,6 +245,14 @@ def ingest_rpsl_rir(rir: str, con, limit_nets: int = 0, nets_only: bool = False)
                     objtype = "aut-num"
                 else:
                     continue
+            elif kind in ("inetnum", "inet6num", "aut-num"):
+                # the dump is already split per object class; objects of another
+                # class (rare) are skipped by checking the key is present
+                if kind not in obj:
+                    continue
+                objtype = kind
+            else:
+                continue
             if objtype == "inetnum":
                 raw_rng = first(obj, "inetnum")
                 if not raw_rng:
@@ -269,7 +277,9 @@ def ingest_rpsl_rir(rir: str, con, limit_nets: int = 0, nets_only: bool = False)
                     name = descrs[0]
                 netname = first(obj, "netname")
                 country = first(obj, "country") or h.get("country", "")
-                abuse_email = first(obj, "abuse-mailbox", "e-mail") or h.get("abuse_email", "")
+                h_abuse = handles.get(first(obj, "abuse-c").upper(), {})
+                abuse_email = (first(obj, "abuse-mailbox", "e-mail") or h.get("abuse_email", "")
+                               or h_abuse.get("abuse_email", ""))
                 if not abuse_email:
                     for d in obj.get("remarks", []) + descrs:
                         m = re.search(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}", d)
@@ -283,8 +293,10 @@ def ingest_rpsl_rir(rir: str, con, limit_nets: int = 0, nets_only: bool = False)
                 domain = pick_org_domain(rec)
                 batch_v4.append((
                     start, end, rir.upper(), netname, name[:200], domain, country[:2].upper(),
-                    handle, abuse_email[:200], h.get("name", "")[:200], h.get("address", "")[:250],
-                    h.get("phone", "")[:60], parse_date(first(obj, "created")),
+                    handle, abuse_email[:200],
+                    (h_abuse.get("name") or h.get("name", ""))[:200],
+                    (h_abuse.get("address") or h.get("address", ""))[:250],
+                    (h_abuse.get("phone") or h.get("phone", ""))[:60], parse_date(first(obj, "created")),
                     parse_date(first(obj, "last-modified", "changed")),
                     rec["raw"], rir, now,
                 ))
