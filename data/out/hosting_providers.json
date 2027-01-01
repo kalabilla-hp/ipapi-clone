@@ -641,6 +641,15 @@
   ]
  },
  {
+  "provider": "rDNS detected hosting",
+  "domain": "",
+  "ips": 106752,
+  "ranges": 417,
+  "sources": [
+   "rdns"
+  ]
+ },
+ {
   "provider": "UpCloud Ltd",
   "domain": "upcloud.com",
   "ips": 104616,
@@ -44985,15 +44994,6 @@
  },
  {
   "provider": "Upheads AS - Datacenter Services",
-  "domain": "",
-  "ips": 256,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "UoKashan-servers",
   "domain": "",
   "ips": 256,
   "ranges": 1,

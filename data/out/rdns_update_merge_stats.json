@@ -1,0 +1,41 @@
+{
+  "baseline_records": 183827,
+  "update_records": 19777,
+  "update_duplicates": 0,
+  "merged_records": 183827,
+  "newer_wins": 19777,
+  "grace_preserved": 1197,
+  "status_before": {
+    "has_ptr": 11648,
+    "nxdomain": 109195,
+    "servfail": 2302,
+    "timeout": 60682
+  },
+  "status_after": {
+    "has_ptr": 11663,
+    "nxdomain": 109320,
+    "servfail": 16269,
+    "timeout": 46575
+  },
+  "recovered_hostnames": 18,
+  "removed_hostnames": 3,
+  "net_hostname_gain": 15,
+  "churn_same_hostname": 790,
+  "churn_different_hostname": 0,
+  "churn_removed": 3,
+  "churn_transient": 1197,
+  "timeout_to_status": {
+    "has_ptr": 18,
+    "nxdomain": 122,
+    "servfail": 13967,
+    "timeout": 3658
+  },
+  "servfail_to_status": {
+    "servfail": 22
+  },
+  "has_ptr_to_status": {
+    "authoritative_negative": 3,
+    "same_hostname": 790,
+    "transient_failure": 1197
+  }
+}

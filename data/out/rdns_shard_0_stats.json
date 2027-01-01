@@ -1,0 +1,25 @@
+{
+  "shard": 0,
+  "shards": 20,
+  "queried": 183827,
+  "status_counts": {
+    "has_ptr": 11648,
+    "nxdomain": 109195,
+    "servfail": 2302,
+    "timeout": 60682
+  },
+  "fcrdns_true": 3990,
+  "fcrdns_checked": 11648,
+  "duration_sec": 426.461502966,
+  "lookups_per_sec": 431.0518035543662,
+  "timeout_sec": 2,
+  "retries": 1,
+  "concurrency": 800,
+  "mode": "crawl",
+  "target_filter": "all",
+  "started_at": "2027-01-01T16:11:36Z",
+  "finished_at": "2027-01-01T16:18:43Z",
+  "first_ip": "1.0.0.4",
+  "last_ip": "1.56.25.108",
+  "targets_loaded": 0
+}

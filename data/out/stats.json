@@ -1,37 +1,36 @@
 {
-  "generated_at": "2027-01-01T16:05:02Z",
-  "whois_v4": 6469295,
-  "whois_v4_named": 5618156,
-  "whois_v6": 1775818,
+  "generated_at": "2027-01-01T16:28:23Z",
+  "whois_v4": 64185,
+  "whois_v4_named": 55811,
+  "whois_v6": 35598,
   "asn": 103825,
   "asn_active": 79540,
-  "bgp_v4_prefixes": 1091234,
-  "bgp_v6_prefixes": 257903,
+  "bgp_v4_prefixes": 109009,
+  "bgp_v6_prefixes": 13103,
   "cloud_ranges": 58220,
-  "hosting_ranges": 184428,
+  "hosting_ranges": 184845,
   "abuse_intervals": 213433,
-  "tor_exits": 7392,
+  "tor_exits": 7401,
   "vpn_exits": 7197,
-  "geo_networks": 0,
-  "rdnz_rules": 0,
+  "geo_networks": 7998,
+  "rdnz_rules": 36,
   "org_types": 0,
   "whois_by_rir": {
-    "APNIC": 1254895,
-    "ARIN": 185,
-    "JPNIC": 528441,
-    "KRNIC": 4787,
-    "LACNIC": 422272,
-    "RIPE": 4157811,
-    "TWNIC": 100904
+    "APNIC": 12382,
+    "ARIN": 2,
+    "JPNIC": 5185,
+    "KRNIC": 48,
+    "LACNIC": 4206,
+    "RIPE": 41304,
+    "TWNIC": 1058
   },
   "org_type_counts": {
-    "null": 2,
-    "banking": 47011,
-    "business": 4980417,
-    "education": 52773,
-    "government": 78654,
-    "hosting": 126290,
-    "isp": 333009
+    "banking": 437,
+    "business": 49562,
+    "education": 522,
+    "government": 772,
+    "hosting": 1272,
+    "isp": 3246
   },
   "asn_type_counts": {
     "banking": 3260,
@@ -86,9 +85,342 @@
       "total_sources": 13,
       "seconds": 278.0
     },
+    "rdns_classification_summary": {
+      "total_records": 4001653,
+      "status_counts": {
+        "nxdomain": 2606944,
+        "has_ptr": 750148,
+        "timeout": 496258,
+        "servfail": 148209,
+        "noerror_empty": 94
+      },
+      "has_ptr": 750148,
+      "has_ptr_pct_of_routable": 18.75,
+      "fcrdns_true": 474764,
+      "classified": 599718,
+      "classification_coverage_pct": 79.95,
+      "categories": {
+        "residential": {
+          "ips": 471346,
+          "share_pct": 78.59
+        },
+        "cloud": {
+          "ips": 121412,
+          "share_pct": 20.24
+        },
+        "mobile": {
+          "ips": 5,
+          "share_pct": 0.0
+        },
+        "hosting": {
+          "ips": 6873,
+          "share_pct": 1.15
+        },
+        "infrastructure": {
+          "ips": 82,
+          "share_pct": 0.01
+        },
+        "proxy_vpn_tor": {
+          "ips": 0,
+          "share_pct": 0.0
+        }
+      },
+      "connection_signals": {
+        "dynamic": 83022,
+        "mobile": 5,
+        "residential": 387369,
+        "static": 955,
+        "datacenter": 128367
+      },
+      "device_hosts": 6,
+      "audit": {
+        "hosting_ips": 128285,
+        "covered_by_whois": 113618,
+        "new_ips": 14667,
+        "new_24s": 417,
+        "already_24_covered": 0,
+        "promoted_24s": 417
+      },
+      "audit_covered_pct": 88.57,
+      "top_tokens": [
+        [
+          "1",
+          489648
+        ],
+        [
+          "net",
+          360147
+        ],
+        [
+          "dynamic",
+          254441
+        ],
+        [
+          "com",
+          233945
+        ],
+        [
+          "hinet",
+          197690
+        ],
+        [
+          "ip",
+          184637
+        ],
+        [
+          "fr",
+          104690
+        ],
+        [
+          "au",
+          93738
+        ],
+        [
+          "abo",
+          88474
+        ],
+        [
+          "w2",
+          88473
+        ],
+        [
+          "wanadoo",
+          88473
+        ],
+        [
+          "static",
+          85031
+        ],
+        [
+          "a2",
+          77349
+        ],
+        [
+          "deploy",
+          77349
+        ],
+        [
+          "akamaitechnologies",
+          77349
+        ],
+        [
+          "optusnet",
+          69770
+        ],
+        [
+          "n1",
+          69761
+        ],
+        [
+          "cpe",
+          68813
+        ],
+        [
+          "nsw",
+          57234
+        ],
+        [
+          "mo1",
+          52762
+        ],
+        [
+          "mopera",
+          52759
+        ],
+        [
+          "air",
+          49882
+        ],
+        [
+          "cn",
+          49203
+        ],
+        [
+          "broad",
+          49154
+        ],
+        [
+          "ha",
+          49154
+        ]
+      ],
+      "top_suffixes": [
+        [
+          "hinet.net",
+          184552
+        ],
+        [
+          "wanadoo.fr",
+          88473
+        ],
+        [
+          "akamaitechnologies.com",
+          77349
+        ],
+        [
+          "com.au",
+          69774
+        ],
+        [
+          "mopera.net",
+          50839
+        ],
+        [
+          "com.cn",
+          49168
+        ],
+        [
+          "telstra.net",
+          44852
+        ],
+        [
+          "ne.jp",
+          41621
+        ],
+        [
+          "nt-isp.net",
+          32644
+        ],
+        [
+          "hwclouds-dns.com",
+          30534
+        ],
+        [
+          "net.au",
+          23964
+        ],
+        [
+          "orangecustomers.net",
+          16211
+        ],
+        [
+          "hstgr.cloud",
+          13377
+        ],
+        [
+          "your-server.de",
+          6727
+        ],
+        [
+          "bbtec.net",
+          3598
+        ],
+        [
+          "netvigator.com",
+          2433
+        ],
+        [
+          "cyberhome.jp",
+          2126
+        ],
+        [
+          "hqmo.net",
+          1489
+        ],
+        [
+          "akamai.com",
+          1253
+        ],
+        [
+          "orange.es",
+          1229
+        ],
+        [
+          "aceips.com",
+          915
+        ],
+        [
+          "senko.network",
+          459
+        ],
+        [
+          "totisp.net",
+          418
+        ],
+        [
+          "it-garage.network",
+          324
+        ],
+        [
+          "u1host.com",
+          314
+        ]
+      ],
+      "top_providers": [
+        [
+          "Chunghwa Telecom (HiNet)",
+          184552
+        ],
+        [
+          "Orange France",
+          88473
+        ],
+        [
+          "Akamai",
+          77349
+        ],
+        [
+          "Hetzner",
+          6727
+        ]
+      ],
+      "verdicts": 14656,
+      "seconds": 129.1
+    },
+    "rdns_purity_stats": {
+      "ground_truth_ips": 14598,
+      "ground_truth_tor": 7401,
+      "ground_truth_vpn": 7197,
+      "crawl_records": 3000000,
+      "crawl_ptr_records": 599722,
+      "gt_with_ptr": 0,
+      "gt_ptr_coverage_pct": 0.0,
+      "vpn_gt_ptr_pct": 0.0,
+      "tor_gt_ptr_pct": 0.0,
+      "candidate_patterns": 0,
+      "promoted_rules": 0,
+      "rejected_rules": 0,
+      "discovered_anonymizer_ips": 0,
+      "seconds": 3.3
+    },
+    "rdns_geo_stats": {
+      "crawl_records": 1500000,
+      "ptr_records": 257771,
+      "suffixes": 702,
+      "rules_promoted": 36,
+      "rules_rejected": 1710,
+      "rules_by_tier": {
+        "country": 18,
+        "city": 9,
+        "iata": 9
+      },
+      "rules_by_kind": {
+        "cctld": 18,
+        "spelled_city": 9,
+        "iata": 9
+      },
+      "located_ips": 413010,
+      "located_pct_of_ptr": 160.22,
+      "network_verdicts": 7999,
+      "city_verdicts": 1194,
+      "country_verdicts": 6805,
+      "conflicts": 0,
+      "conflicts_with_existing": 0,
+      "corroborations": 7998,
+      "weights": {
+        "country": 0.25,
+        "region": 0.4,
+        "state": 0.45,
+        "city": 0.55,
+        "iata": 0.55,
+        "clli": 0.5,
+        "mnemonic": 0.6
+      },
+      "seconds": 11.3
+    },
     "tor_ingest_stats": {
-      "ips": 7392,
-      "at": 1798819349
+      "ips": 7401,
+      "at": 1798820882
     }
   }
 }

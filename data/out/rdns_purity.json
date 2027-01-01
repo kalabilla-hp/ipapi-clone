@@ -1,18 +1,18 @@
 {
-  "ground_truth_ips": 0,
-  "ground_truth_tor": 0,
-  "ground_truth_vpn": 0,
-  "crawl_records": 256,
-  "crawl_ptr_records": 3,
+  "ground_truth_ips": 14598,
+  "ground_truth_tor": 7401,
+  "ground_truth_vpn": 7197,
+  "crawl_records": 3000000,
+  "crawl_ptr_records": 599722,
   "gt_with_ptr": 0,
-  "gt_ptr_coverage_pct": 0,
-  "vpn_gt_ptr_pct": 0,
-  "tor_gt_ptr_pct": 0,
+  "gt_ptr_coverage_pct": 0.0,
+  "vpn_gt_ptr_pct": 0.0,
+  "tor_gt_ptr_pct": 0.0,
   "candidate_patterns": 0,
   "promoted_rules": 0,
   "rejected_rules": 0,
   "discovered_anonymizer_ips": 0,
   "promoted": [],
   "rejected_top": [],
-  "seconds": 0.0
+  "seconds": 3.3
 }

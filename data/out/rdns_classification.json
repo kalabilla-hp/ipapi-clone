@@ -1,34 +1,37 @@
 {
-  "total_records": 256,
+  "total_records": 4001653,
   "status_counts": {
-    "nxdomain": 253,
-    "has_ptr": 3
+    "nxdomain": 2606944,
+    "has_ptr": 750148,
+    "timeout": 496258,
+    "servfail": 148209,
+    "noerror_empty": 94
   },
-  "has_ptr": 3,
-  "has_ptr_pct_of_routable": 1.17,
-  "fcrdns_true": 3,
-  "classified": 2,
-  "classification_coverage_pct": 66.67,
+  "has_ptr": 750148,
+  "has_ptr_pct_of_routable": 18.75,
+  "fcrdns_true": 474764,
+  "classified": 599718,
+  "classification_coverage_pct": 79.95,
   "categories": {
     "residential": {
-      "ips": 0,
-      "share_pct": 0.0
+      "ips": 471346,
+      "share_pct": 78.59
     },
     "cloud": {
-      "ips": 0,
-      "share_pct": 0.0
+      "ips": 121412,
+      "share_pct": 20.24
     },
     "mobile": {
-      "ips": 0,
+      "ips": 5,
       "share_pct": 0.0
     },
     "hosting": {
-      "ips": 0,
-      "share_pct": 0.0
+      "ips": 6873,
+      "share_pct": 1.15
     },
     "infrastructure": {
-      "ips": 2,
-      "share_pct": 100.0
+      "ips": 82,
+      "share_pct": 0.01
     },
     "proxy_vpn_tor": {
       "ips": 0,
@@ -36,55 +39,244 @@
     }
   },
   "connection_signals": {
-    "datacenter": 2
+    "dynamic": 83022,
+    "mobile": 5,
+    "residential": 387369,
+    "static": 955,
+    "datacenter": 128367
   },
-  "device_hosts": 0,
+  "device_hosts": 6,
   "audit": {
-    "hosting_ips": 0,
-    "covered_by_whois": 0,
-    "new_ips": 0,
-    "new_24s": 0,
+    "hosting_ips": 128285,
+    "covered_by_whois": 113618,
+    "new_ips": 14667,
+    "new_24s": 417,
     "already_24_covered": 0,
-    "promoted_24s": 0
+    "promoted_24s": 417
   },
-  "audit_covered_pct": 0,
+  "audit_covered_pct": 88.57,
   "top_tokens": [
     [
-      "one",
-      4
+      "1",
+      489648
     ],
     [
-      "cloudflare",
-      2
+      "net",
+      360147
     ],
     [
-      "dns",
-      2
+      "dynamic",
+      254441
     ],
     [
       "com",
-      2
+      233945
     ],
     [
-      "security",
-      1
+      "hinet",
+      197690
     ],
     [
-      "family",
-      1
+      "ip",
+      184637
+    ],
+    [
+      "fr",
+      104690
+    ],
+    [
+      "au",
+      93738
+    ],
+    [
+      "abo",
+      88474
+    ],
+    [
+      "w2",
+      88473
+    ],
+    [
+      "wanadoo",
+      88473
+    ],
+    [
+      "static",
+      85031
+    ],
+    [
+      "a2",
+      77349
+    ],
+    [
+      "deploy",
+      77349
+    ],
+    [
+      "akamaitechnologies",
+      77349
+    ],
+    [
+      "optusnet",
+      69770
+    ],
+    [
+      "n1",
+      69761
+    ],
+    [
+      "cpe",
+      68813
+    ],
+    [
+      "nsw",
+      57234
+    ],
+    [
+      "mo1",
+      52762
+    ],
+    [
+      "mopera",
+      52759
+    ],
+    [
+      "air",
+      49882
+    ],
+    [
+      "cn",
+      49203
+    ],
+    [
+      "broad",
+      49154
+    ],
+    [
+      "ha",
+      49154
     ]
   ],
   "top_suffixes": [
     [
-      "cloudflare-dns.com",
-      2
+      "hinet.net",
+      184552
     ],
     [
-      "one.one",
-      1
+      "wanadoo.fr",
+      88473
+    ],
+    [
+      "akamaitechnologies.com",
+      77349
+    ],
+    [
+      "com.au",
+      69774
+    ],
+    [
+      "mopera.net",
+      50839
+    ],
+    [
+      "com.cn",
+      49168
+    ],
+    [
+      "telstra.net",
+      44852
+    ],
+    [
+      "ne.jp",
+      41621
+    ],
+    [
+      "nt-isp.net",
+      32644
+    ],
+    [
+      "hwclouds-dns.com",
+      30534
+    ],
+    [
+      "net.au",
+      23964
+    ],
+    [
+      "orangecustomers.net",
+      16211
+    ],
+    [
+      "hstgr.cloud",
+      13377
+    ],
+    [
+      "your-server.de",
+      6727
+    ],
+    [
+      "bbtec.net",
+      3598
+    ],
+    [
+      "netvigator.com",
+      2433
+    ],
+    [
+      "cyberhome.jp",
+      2126
+    ],
+    [
+      "hqmo.net",
+      1489
+    ],
+    [
+      "akamai.com",
+      1253
+    ],
+    [
+      "orange.es",
+      1229
+    ],
+    [
+      "aceips.com",
+      915
+    ],
+    [
+      "senko.network",
+      459
+    ],
+    [
+      "totisp.net",
+      418
+    ],
+    [
+      "it-garage.network",
+      324
+    ],
+    [
+      "u1host.com",
+      314
     ]
   ],
-  "top_providers": [],
-  "verdicts": 0,
-  "seconds": 0.0
+  "top_providers": [
+    [
+      "Chunghwa Telecom (HiNet)",
+      184552
+    ],
+    [
+      "Orange France",
+      88473
+    ],
+    [
+      "Akamai",
+      77349
+    ],
+    [
+      "Hetzner",
+      6727
+    ]
+  ],
+  "verdicts": 14656,
+  "seconds": 129.1
 }
