@@ -1,5 +1,17 @@
 {
   "hosting_top1m_source": null,
-  "hosting_step3_stats": null,
-  "hosting_step6_stats": null
+  "hosting_step3_stats": {
+    "resolved": 16621,
+    "unique_ips": 13778,
+    "already_hosting": 8620,
+    "candidates": 5158
+  },
+  "hosting_step6_stats": {
+    "orgs": 120,
+    "hosting": 8,
+    "review": 90,
+    "not_hosting": 22,
+    "failed": 0,
+    "promoted_ranges": 297
+  }
 }
