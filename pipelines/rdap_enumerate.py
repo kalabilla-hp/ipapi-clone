@@ -31,9 +31,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA, iter_gz_url, log, meta_set, int_to_ip, ip_to_int, db_connect  # noqa: E402
 from rdap import rdap_lookup  # noqa: E402
 
+# AFRINIC's own FTP host is unreachable from GitHub-hosted runners, so the
+# delegated stats are fetched from the APNIC/RIPE mirrors of the NRO files.
 DELEGATED = {
-    "ARIN": "https://ftp.arin.net/pub/stats/arin/delegated-arin-extended-latest",
-    "AFRINIC": "https://ftp.afrinic.net/pub/stats/afrinic/delegated-afrinic-extended-latest",
+    "ARIN": ["https://ftp.arin.net/pub/stats/arin/delegated-arin-extended-latest"],
+    "AFRINIC": [
+        "https://ftp.apnic.net/stats/afrinic/delegated-afrinic-extended-latest",
+        "https://ftp.ripe.net/pub/stats/afrinic/delegated-afrinic-extended-latest",
+        "https://ftp.afrinic.net/pub/stats/afrinic/delegated-afrinic-extended-latest",
+    ],
 }
 # LACNIC's delegated stats file only lists top-level allocations; its bulk CSV
 # lists all ~492k inetnum objects (allocations, reallocations and assignments).
@@ -59,23 +65,32 @@ def load_targets(rirs):
                     continue
                 targets.append((rir, start, start + count - 1, count, p[6] if len(p) > 6 else ""))
             continue
-        url = DELEGATED[rir]
-        log(f"loading delegated stats for {rir}: {url}")
-        for line in iter_gz_url(url):
-            if not line or line.startswith("#") or "|" not in line:
-                continue
-            p = line.split("|")
-            if len(p) < 7 or p[0].upper() != rir:
-                continue
-            if p[2] != "ipv4" or p[3] in ("*", ""):
-                continue
+        urls = DELEGATED[rir] if isinstance(DELEGATED.get(rir), list) else [DELEGATED[rir]]
+        loaded = False
+        for url in urls:
+            log(f"loading delegated stats for {rir}: {url}")
             try:
-                start = ip_to_int(p[3]); count = int(p[4])
-            except Exception:  # noqa: BLE001
-                continue
-            if count <= 0:
-                continue
-            targets.append((rir, start, start + count - 1, count, p[6] if len(p) > 6 else ""))
+                for line in iter_gz_url(url):
+                    if not line or line.startswith("#") or "|" not in line:
+                        continue
+                    p = line.split("|")
+                    if len(p) < 7 or p[0].upper() != rir:
+                        continue
+                    if p[2] != "ipv4" or p[3] in ("*", ""):
+                        continue
+                    try:
+                        start = ip_to_int(p[3]); count = int(p[4])
+                    except Exception:  # noqa: BLE001
+                        continue
+                    if count <= 0:
+                        continue
+                    targets.append((rir, start, start + count - 1, count, p[6] if len(p) > 6 else ""))
+                loaded = True
+                break
+            except Exception as exc:  # noqa: BLE001
+                log(f"  {rir} source failed ({url}): {exc}")
+        if not loaded:
+            log(f"WARNING: could not load delegated stats for {rir}; continuing without it")
     targets.sort(key=lambda t: (t[1], t[0]))
     return targets
 
@@ -101,7 +116,7 @@ def probe_network(args):
         out.append(record_from_rdap(rec, rir))
     # extra random IP probes inside larger networks discover ARIN customer
     # delegations / sub-allocations (RDAP returns the most specific network)
-    if rir == "ARIN" and count >= 256:
+    if rir in ("ARIN", "AFRINIC") and count >= 256:
         rng = random.Random(start)
         for _ in range(3):
             ip = rng.randint(start, end)
