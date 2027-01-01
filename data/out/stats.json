@@ -1,14 +1,14 @@
 {
-  "generated_at": "2027-01-01T14:58:31Z",
-  "whois_v4": 6469167,
-  "whois_v4_named": 5618028,
-  "whois_v6": 1775815,
-  "asn": 103822,
+  "generated_at": "2027-01-01T15:31:06Z",
+  "whois_v4": 6469297,
+  "whois_v4_named": 5618158,
+  "whois_v6": 1775818,
+  "asn": 103825,
   "asn_active": 79540,
   "bgp_v4_prefixes": 1091234,
   "bgp_v6_prefixes": 257903,
   "cloud_ranges": 58221,
-  "hosting_ranges": 184432,
+  "hosting_ranges": 184437,
   "abuse_intervals": 213433,
   "tor_exits": 7392,
   "vpn_exits": 7197,
@@ -16,25 +16,25 @@
   "rdnz_rules": 0,
   "org_types": 0,
   "whois_by_rir": {
-    "APNIC": 1254918,
-    "ARIN": 18,
+    "APNIC": 1254895,
+    "ARIN": 184,
     "JPNIC": 528441,
     "KRNIC": 4787,
     "LACNIC": 422272,
-    "RIPE": 4157827,
+    "RIPE": 4157814,
     "TWNIC": 100904
   },
   "org_type_counts": {
-    "banking": 47011,
-    "business": 4980295,
-    "education": 52772,
-    "government": 78653,
-    "hosting": 126293,
-    "isp": 333004
+    "banking": 47014,
+    "business": 4980407,
+    "education": 52773,
+    "government": 78658,
+    "hosting": 126298,
+    "isp": 333008
   },
   "asn_type_counts": {
     "banking": 3260,
-    "business": 78416,
+    "business": 78419,
     "education": 4658,
     "government": 3574,
     "hosting": 2929,
@@ -42,19 +42,19 @@
   },
   "meta": {
     "whois_bulk_stats": {
-      "whois_v4": 6469099,
-      "whois_v6": 1775815,
-      "asn": 103813,
-      "seconds": 850.6
+      "whois_v4": 6469076,
+      "whois_v6": 1775818,
+      "asn": 103816,
+      "seconds": 1051.2
     },
     "whois_scrape_stats": {
-      "lookups": 158,
-      "ok": 105,
-      "fail": 53,
-      "uncovered_before": 1929005920,
-      "uncovered_after": 1895281248,
-      "seconds": 483.0,
-      "coverage_pct": 48.8074
+      "lookups": 300,
+      "ok": 285,
+      "fail": 15,
+      "uncovered_before": 1929004384,
+      "uncovered_after": 1842654304,
+      "seconds": 236.5,
+      "coverage_pct": 50.2289
     },
     "cloud_ranges_stats": {
       "aws": [
@@ -79,15 +79,15 @@
       ]
     },
     "abuser_stats": {
-      "company_networks": 6469167,
+      "company_networks": 6469297,
       "asns": 79540,
       "abuse_intervals": 213433,
       "total_sources": 13,
-      "seconds": 246.5
+      "seconds": 275.7
     },
     "tor_ingest_stats": {
       "ips": 7392,
-      "at": 1798815371
+      "at": 1798817313
     }
   }
 }

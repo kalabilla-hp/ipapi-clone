@@ -245,15 +245,6 @@
   ]
  },
  {
-  "provider": "Amazon Data Services Ireland Limited",
-  "domain": "support.aws.com",
-  "ips": 524408,
-  "ranges": 7,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
   "provider": "DigitalOcean, LLC",
   "domain": "digitalocean.com",
   "ips": 514304,
@@ -303,6 +294,15 @@
   "domain": "",
   "ips": 410624,
   "ranges": 10,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Amazon Data Services India",
+  "domain": "support.aws.com",
+  "ips": 393216,
+  "ranges": 2,
   "sources": [
    "whois-classified"
   ]
@@ -371,10 +371,19 @@
   ]
  },
  {
-  "provider": "Amazon Data Services Canada",
+  "provider": "Amazon Data Services UK",
   "domain": "support.aws.com",
   "ips": 262144,
-  "ranges": 2,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Amazon Data Services Japan",
+  "domain": "support.aws.com",
+  "ips": 262144,
+  "ranges": 1,
   "sources": [
    "whois-classified"
   ]
@@ -573,6 +582,24 @@
   "domain": "",
   "ips": 132096,
   "ranges": 4,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Amazon Data Services Singapore",
+  "domain": "support.aws.com",
+  "ips": 131072,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "AWS Asia Pacific (Seoul) Region",
+  "domain": "support.aws.com",
+  "ips": 131072,
+  "ranges": 1,
   "sources": [
    "whois-classified"
   ]
@@ -19111,6 +19138,15 @@
  {
   "provider": "myPrepaid-Server.com",
   "domain": "",
+  "ips": 512,
+  "ranges": 2,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Google LLC",
+  "domain": "google.com",
   "ips": 512,
   "ranges": 2,
   "sources": [
@@ -44958,42 +44994,6 @@
  },
  {
   "provider": "IPs for K2 data center's customers",
-  "domain": "",
-  "ips": 256,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "O2BS Public server segments",
-  "domain": "",
-  "ips": 256,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Ablative Hosting Ltd",
-  "domain": "",
-  "ips": 256,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "McHost shared virtual hosting in Moscow",
-  "domain": "",
-  "ips": 256,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Simafelagid ehf - Server infrastructure",
   "domain": "",
   "ips": 256,
   "ranges": 1,
