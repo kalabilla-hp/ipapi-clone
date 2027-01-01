@@ -1,0 +1,90 @@
+{
+  "total_records": 256,
+  "status_counts": {
+    "nxdomain": 253,
+    "has_ptr": 3
+  },
+  "has_ptr": 3,
+  "has_ptr_pct_of_routable": 1.17,
+  "fcrdns_true": 3,
+  "classified": 2,
+  "classification_coverage_pct": 66.67,
+  "categories": {
+    "residential": {
+      "ips": 0,
+      "share_pct": 0.0
+    },
+    "cloud": {
+      "ips": 0,
+      "share_pct": 0.0
+    },
+    "mobile": {
+      "ips": 0,
+      "share_pct": 0.0
+    },
+    "hosting": {
+      "ips": 0,
+      "share_pct": 0.0
+    },
+    "infrastructure": {
+      "ips": 2,
+      "share_pct": 100.0
+    },
+    "proxy_vpn_tor": {
+      "ips": 0,
+      "share_pct": 0.0
+    }
+  },
+  "connection_signals": {
+    "datacenter": 2
+  },
+  "device_hosts": 0,
+  "audit": {
+    "hosting_ips": 0,
+    "covered_by_whois": 0,
+    "new_ips": 0,
+    "new_24s": 0,
+    "already_24_covered": 0,
+    "promoted_24s": 0
+  },
+  "audit_covered_pct": 0,
+  "top_tokens": [
+    [
+      "one",
+      4
+    ],
+    [
+      "cloudflare",
+      2
+    ],
+    [
+      "dns",
+      2
+    ],
+    [
+      "com",
+      2
+    ],
+    [
+      "security",
+      1
+    ],
+    [
+      "family",
+      1
+    ]
+  ],
+  "top_suffixes": [
+    [
+      "cloudflare-dns.com",
+      2
+    ],
+    [
+      "one.one",
+      1
+    ]
+  ],
+  "top_providers": [],
+  "verdicts": 0,
+  "seconds": 0.0
+}

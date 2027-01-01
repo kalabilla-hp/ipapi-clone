@@ -323,8 +323,14 @@ CREATE TABLE IF NOT EXISTS abuse_ips(
 );
 
 CREATE TABLE IF NOT EXISTS tor_exits(
-  ip INTEGER PRIMARY KEY, last_seen INTEGER
+  ip INTEGER PRIMARY KEY, last_seen INTEGER, nickname TEXT, country TEXT, as_name TEXT, is_exit INTEGER DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS rdns_anonymizer_ips(
+  ip INTEGER PRIMARY KEY, rule TEXT, kind TEXT, ts INTEGER
+);
+CREATE TABLE IF NOT EXISTS proxy_ranges(
+  start INTEGER, end INTEGER, feed TEXT, PRIMARY KEY(start,end,feed)
+) WITHOUT ROWID;
 
 CREATE TABLE IF NOT EXISTS vpn_exits(
   start INTEGER, end INTEGER, service TEXT, url TEXT, type TEXT, last_seen INTEGER,

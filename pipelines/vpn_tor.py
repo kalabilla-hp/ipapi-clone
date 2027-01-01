@@ -56,7 +56,19 @@ VPN_PROVIDER_META = {
 # ---------------------------------------------------------------------------
 # Tor
 # ---------------------------------------------------------------------------
+def ensure_tor_columns(con):
+    cols = {r[1] for r in con.execute("PRAGMA table_info(tor_exits)")}
+    for name, decl in (("nickname", "TEXT"), ("country", "TEXT"), ("as_name", "TEXT"), ("is_exit", "INTEGER DEFAULT 0")):
+        if name not in cols:
+            try:
+                con.execute(f"ALTER TABLE tor_exits ADD COLUMN {name} {decl}")
+            except Exception:  # noqa: BLE001
+                pass
+    con.commit()
+
+
 def ingest_tor(con):
+    ensure_tor_columns(con)
     now = int(time.time())
     rows = {}
     # Exit list: confirmed exit relays.

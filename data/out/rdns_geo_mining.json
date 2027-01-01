@@ -1,0 +1,28 @@
+{
+  "crawl_records": 256,
+  "ptr_records": 3,
+  "suffixes": 2,
+  "rules_promoted": 0,
+  "rules_rejected": 0,
+  "rules_by_tier": {},
+  "rules_by_kind": {},
+  "located_ips": 0,
+  "located_pct_of_ptr": 0.0,
+  "network_verdicts": 0,
+  "city_verdicts": 0,
+  "country_verdicts": 0,
+  "conflicts": 0,
+  "conflicts_with_existing": 0,
+  "corroborations": 0,
+  "weights": {
+    "country": 0.25,
+    "region": 0.4,
+    "state": 0.45,
+    "city": 0.55,
+    "iata": 0.55,
+    "clli": 0.5,
+    "mnemonic": 0.6
+  },
+  "seconds": 3.6,
+  "top_rules": []
+}
