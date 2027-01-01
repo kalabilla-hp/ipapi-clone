@@ -182,7 +182,14 @@ def export_rdns_sample(con, rdns_paths: list[str], max_rows: int = 50000):
     con.execute("DELETE FROM rdns")
     batch = []
     n = 0
+    expanded = []
     for p in rdns_paths:
+        pp = Path(p)
+        if pp.is_dir():
+            expanded.extend(sorted(str(x) for x in pp.glob("*.rdnsz")))
+        else:
+            expanded.append(p)
+    for p in expanded:
         for ip, status, host, fcr in rdnsz.iter_records(p):
             batch.append((ip, status, host, int(fcr), int(time.time()), int(time.time())))
             n += 1
