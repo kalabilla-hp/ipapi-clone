@@ -1,6 +1,9 @@
 name: Deploy GitHub Pages
 
 on:
+  schedule:
+    # rebuild every 6 hours (bot data commits do not trigger push workflows)
+    - cron: "23 */6 * * *"
   push:
     branches: [main]
     paths:
