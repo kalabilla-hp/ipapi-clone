@@ -596,6 +596,22 @@ TYPE_KEYWORDS = {
 TYPE_ORDER = ("hosting", "banking", "education", "government", "isp", "business")
 
 
+# Precompiled keyword index for classify_org_type: single words are matched
+# against a token set (O(1)); multi-word / hyphenated keywords are substring
+# checks on the normalised text.
+_TYPE_INDEX = {}
+for _typ, _kws in TYPE_KEYWORDS.items():
+    _single = set()
+    _multi = []
+    for _kw in _kws:
+        if " " in _kw or "-" in _kw or "&" in _kw or "." in _kw:
+            _multi.append(_kw)
+        else:
+            _single.add(_kw)
+    _TYPE_INDEX[_typ] = (_single, tuple(_multi))
+_STRONG_RE = re.compile(r"\b(hosting|datacenter|data center|vps|colocation|cdn|cloud services|cloud hosting)\b")
+
+
 def classify_org_type(name: str, domain: str = "", descr: str = "") -> tuple[str, float]:
     """Keyword classifier for organisation type.
 
@@ -603,26 +619,19 @@ def classify_org_type(name: str, domain: str = "", descr: str = "") -> tuple[str
     score is used to decide whether the verdict is confident enough for
     automatic use (hosting detection step 6).
     """
-    text = f" {norm_name(name)} {norm_name(domain.replace('.', ' '))} {norm_name(descr)} "
-    # Strong exact signals first.
-    if re.search(r"\b(hosting|datacenter|data center|vps|colocation|cdn|cloud services|cloud hosting)\b", text):
+    text = norm_name(f"{name} {domain.replace('.', ' ')} {descr}")
+    if _STRONG_RE.search(text):
         return "hosting", 2.0
-    hits = {}
-    for typ, kws in TYPE_KEYWORDS.items():
-        n = 0
-        for kw in kws:
-            if " " in kw or "-" in kw or "&" in kw or "." in kw:
+    toks = set(text.split())
+    for typ in ("hosting", "banking", "education", "government", "isp"):
+        single, multi = _TYPE_INDEX[typ]
+        n = len(toks & single)
+        if multi:
+            for kw in multi:
                 if kw in text:
                     n += 1
-            else:
-                if re.search(r"\b" + re.escape(kw) + r"\b", text):
-                    n += 1
-        hits[typ] = n
-    # Government/education/banking take precedence over the generic "isp" token
-    # "communications" when they match strongly.
-    for typ in ("hosting", "banking", "education", "government", "isp"):
-        if hits.get(typ, 0) > 0:
-            return typ, float(hits[typ])
+        if n > 0:
+            return typ, float(n)
     return "business", 0.0
 
 
