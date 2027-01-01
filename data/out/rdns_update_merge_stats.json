@@ -1,46 +1,47 @@
 {
-  "baseline_records": 113000,
-  "update_records": 26666,
+  "baseline_records": 112856,
+  "update_records": 20646,
   "update_duplicates": 0,
-  "merged_records": 113000,
-  "newer_wins": 26666,
-  "grace_preserved": 1633,
+  "merged_records": 112856,
+  "newer_wins": 20646,
+  "grace_preserved": 1204,
   "status_before": {
-    "has_ptr": 9499,
-    "noerror_empty": 9,
-    "nxdomain": 32427,
-    "servfail": 4730,
-    "timeout": 66335
+    "has_ptr": 10332,
+    "noerror_empty": 13,
+    "nxdomain": 32693,
+    "servfail": 3902,
+    "timeout": 65916
   },
   "status_after": {
-    "has_ptr": 12378,
-    "noerror_empty": 10,
-    "nxdomain": 34922,
-    "servfail": 20869,
-    "timeout": 44821
+    "has_ptr": 11067,
+    "noerror_empty": 13,
+    "nxdomain": 33299,
+    "servfail": 17789,
+    "timeout": 50688
   },
-  "recovered_hostnames": 2879,
-  "removed_hostnames": 0,
-  "net_hostname_gain": 2879,
-  "churn_same_hostname": 855,
-  "churn_different_hostname": 0,
-  "churn_removed": 0,
-  "churn_transient": 1633,
+  "recovered_hostnames": 736,
+  "removed_hostnames": 1,
+  "net_hostname_gain": 735,
+  "churn_same_hostname": 512,
+  "churn_different_hostname": 3,
+  "churn_removed": 1,
+  "churn_transient": 1204,
   "timeout_to_status": {
-    "has_ptr": 2822,
-    "noerror_empty": 1,
-    "nxdomain": 2439,
-    "servfail": 16288,
-    "timeout": 1908
+    "has_ptr": 717,
+    "nxdomain": 582,
+    "servfail": 14005,
+    "timeout": 3029
   },
   "servfail_to_status": {
-    "has_ptr": 57,
-    "nxdomain": 56,
-    "servfail": 571,
-    "timeout": 36
+    "has_ptr": 19,
+    "nxdomain": 23,
+    "servfail": 475,
+    "timeout": 76
   },
   "has_ptr_to_status": {
-    "same_hostname": 855,
-    "transient_failure": 1633
+    "authoritative_negative": 1,
+    "different_hostname": 3,
+    "same_hostname": 512,
+    "transient_failure": 1204
   }
 }
