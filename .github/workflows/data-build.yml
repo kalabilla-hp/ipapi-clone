@@ -37,7 +37,7 @@ jobs:
 
       - name: RIR WHOIS bulk dumps (RIPE, APNIC, AFRINIC, LACNIC, ARIN delegated, ASN names)
         run: |
-          RIRS="apnic,afrinic,lacnic,arin-delegated,apnic-asnames"
+          RIRS="apnic,apnic-national,afrinic,lacnic,arin-delegated,apnic-asnames"
           if [ "${{ inputs.skip_ripe }}" != "true" ]; then RIRS="ripe,$RIRS"; fi
           python3 pipelines/whois_bulk.py --rirs "$RIRS"
 

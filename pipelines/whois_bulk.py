@@ -35,6 +35,11 @@ APNIC = "https://ftp.apnic.net/apnic/whois/"
 AFRINIC = "https://ftp.afrinic.net/pub/dbase/afrinic.db.gz"
 LACNIC = "https://ftp.lacnic.net/lacnic/dbase/lacnic.db.gz"
 ARIN_DELEGATED = "https://ftp.arin.net/pub/stats/arin/delegated-arin-extended-latest"
+APNIC_NATIONAL = {
+    "JPNIC": "https://ftp.apnic.net/apnic/dbase/data/jpnic.db.gz",
+    "KRNIC": "https://ftp.apnic.net/apnic/dbase/data/krnic.db.gz",
+    "TWNIC": "https://ftp.apnic.net/apnic/dbase/data/twnic.db.gz",
+}
 
 RIR_DUMPS = {
     "ripe": [
@@ -466,6 +471,56 @@ def ingest_arin_delegated(con):
     return n
 
 
+def ingest_apnic_national(con):
+    """National registry dumps mirrored by APNIC (JPNIC, KRNIC, TWNIC).
+
+    These use the same RPSL object format but carry the organisation name in
+    descr instead of an org handle (the "non-standard formats" highlighted in
+    the 2025 WHOIS accuracy benchmark post).
+    """
+    now = int(time.time())
+    total = 0
+    for rir, url in APNIC_NATIONAL.items():
+        log(f"streaming {rir} national dump from {url}")
+        batch = []
+        n = 0
+        for obj in parse_rpsl(iter_gz_url(url)):
+            if "inetnum" not in obj:
+                continue
+            raw_rng = first(obj, "inetnum")
+            try:
+                start, end = parse_range(raw_rng)
+            except Exception:  # noqa: BLE001
+                continue
+            if is_placeholder_range(start, end):
+                continue
+            descrs = obj.get("descr", [])
+            name = descrs[0] if descrs else first(obj, "netname")
+            raw = " ".join(f"{k}: {v}" for k, v in obj.items())[:1200]
+            abuse = first(obj, "abuse-mailbox", "e-mail")
+            if not abuse:
+                for d in descrs:
+                    m = re.search(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}", d)
+                    if m:
+                        abuse = m.group(0)
+                        break
+            batch.append((
+                start, end, rir, first(obj, "netname"), name[:200],
+                pick_org_domain({"abuse_email": abuse, "raw": raw}), first(obj, "country")[:2].upper(),
+                first(obj, "admin-c").upper(), abuse[:200], name[:200], "", "",
+                parse_date(first(obj, "created")), parse_date(first(obj, "last-modified")),
+                raw, "apnic-national", now,
+            ))
+            n += 1
+            if len(batch) >= 5000:
+                store_inet(con, batch); batch = []
+        store_inet(con, batch)
+        con.commit()
+        total += n
+        log(f"  {rir}: {n} inetnum objects")
+    return total
+
+
 def ingest_apnic_asnames(con):
     """ASN descriptions from the APNIC BGP summary (thyme.apnic.net data-ASnet)."""
     log("loading ASN descriptions from thyme.apnic.net data-ASnet")
@@ -508,7 +563,7 @@ def ingest_apnic_asnames(con):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rirs", default="ripe,apnic,afrinic,lacnic,arin-delegated,apnic-asnames")
+    ap.add_argument("--rirs", default="ripe,apnic,afrinic,lacnic,apnic-national,arin-delegated,apnic-asnames")
     ap.add_argument("--limit-nets", type=int, default=0)
     ap.add_argument("--asn-only", action="store_true")
     ap.add_argument("--db", default=None)
@@ -525,6 +580,8 @@ def main():
                 ingest_arin_delegated(con)
             elif rir == "apnic-asnames":
                 ingest_apnic_asnames(con)
+            elif rir == "apnic-national":
+                ingest_apnic_national(con)
             elif rir == "lacnic":
                 ingest_lacnic(con, limit_nets=args.limit_nets)
             elif rir in ("ripe", "apnic", "afrinic"):
