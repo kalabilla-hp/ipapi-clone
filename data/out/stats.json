@@ -1,14 +1,14 @@
 {
-  "generated_at": "2027-01-01T15:31:06Z",
-  "whois_v4": 6469297,
-  "whois_v4_named": 5618158,
+  "generated_at": "2027-01-01T16:05:02Z",
+  "whois_v4": 6469295,
+  "whois_v4_named": 5618156,
   "whois_v6": 1775818,
   "asn": 103825,
   "asn_active": 79540,
   "bgp_v4_prefixes": 1091234,
   "bgp_v6_prefixes": 257903,
-  "cloud_ranges": 58221,
-  "hosting_ranges": 184437,
+  "cloud_ranges": 58220,
+  "hosting_ranges": 184428,
   "abuse_intervals": 213433,
   "tor_exits": 7392,
   "vpn_exits": 7197,
@@ -17,20 +17,21 @@
   "org_types": 0,
   "whois_by_rir": {
     "APNIC": 1254895,
-    "ARIN": 184,
+    "ARIN": 185,
     "JPNIC": 528441,
     "KRNIC": 4787,
     "LACNIC": 422272,
-    "RIPE": 4157814,
+    "RIPE": 4157811,
     "TWNIC": 100904
   },
   "org_type_counts": {
-    "banking": 47014,
-    "business": 4980407,
+    "null": 2,
+    "banking": 47011,
+    "business": 4980417,
     "education": 52773,
-    "government": 78658,
-    "hosting": 126298,
-    "isp": 333008
+    "government": 78654,
+    "hosting": 126290,
+    "isp": 333009
   },
   "asn_type_counts": {
     "banking": 3260,
@@ -45,20 +46,20 @@
       "whois_v4": 6469076,
       "whois_v6": 1775818,
       "asn": 103816,
-      "seconds": 1051.2
+      "seconds": 1055.7
     },
     "whois_scrape_stats": {
       "lookups": 300,
-      "ok": 285,
-      "fail": 15,
+      "ok": 273,
+      "fail": 27,
       "uncovered_before": 1929004384,
-      "uncovered_after": 1842654304,
-      "seconds": 236.5,
-      "coverage_pct": 50.2289
+      "uncovered_after": 1842392160,
+      "seconds": 319.6,
+      "coverage_pct": 50.236
     },
     "cloud_ranges_stats": {
       "aws": [
-        10915,
+        10913,
         7124
       ],
       "gcp": [
@@ -79,15 +80,15 @@
       ]
     },
     "abuser_stats": {
-      "company_networks": 6469297,
+      "company_networks": 6469291,
       "asns": 79540,
       "abuse_intervals": 213433,
       "total_sources": 13,
-      "seconds": 275.7
+      "seconds": 278.0
     },
     "tor_ingest_stats": {
       "ips": 7392,
-      "at": 1798817313
+      "at": 1798819349
     }
   }
 }

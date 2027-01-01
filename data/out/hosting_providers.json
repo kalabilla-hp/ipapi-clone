@@ -11,8 +11,8 @@
  {
   "provider": "Amazon AWS",
   "domain": "aws.amazon.com",
-  "ips": 102667939,
-  "ranges": 8084,
+  "ips": 102667683,
+  "ranges": 8083,
   "sources": [
    "cloud-published"
   ]
@@ -138,8 +138,17 @@
  {
   "provider": "Amazon.com, Inc.",
   "domain": "support.aws.com",
-  "ips": 2568232,
-  "ranges": 31,
+  "ips": 2502696,
+  "ranges": 30,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Amazon Data Services Northern Virginia",
+  "domain": "support.aws.com",
+  "ips": 2097152,
+  "ranges": 2,
   "sources": [
    "whois-classified"
   ]
@@ -159,15 +168,6 @@
   "domain": "",
   "ips": 1172736,
   "ranges": 38,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Amazon Data Services Northern Virginia",
-  "domain": "support.aws.com",
-  "ips": 1048576,
-  "ranges": 1,
   "sources": [
    "whois-classified"
   ]
@@ -299,15 +299,6 @@
   ]
  },
  {
-  "provider": "Amazon Data Services India",
-  "domain": "support.aws.com",
-  "ips": 393216,
-  "ranges": 2,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
   "provider": "NAVER Cloud Corp.",
   "domain": "",
   "ips": 315392,
@@ -353,37 +344,10 @@
   ]
  },
  {
-  "provider": "Amazon Corporate Services Pty Ltd",
-  "domain": "support.aws.com",
-  "ips": 264192,
-  "ranges": 3,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
   "provider": "Microsoft Deutschland MCIO GmbH",
   "domain": "",
   "ips": 262168,
   "ranges": 6,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Amazon Data Services UK",
-  "domain": "support.aws.com",
-  "ips": 262144,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Amazon Data Services Japan",
-  "domain": "support.aws.com",
-  "ips": 262144,
-  "ranges": 1,
   "sources": [
    "whois-classified"
   ]
@@ -582,33 +546,6 @@
   "domain": "",
   "ips": 132096,
   "ranges": 4,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Amazon Data Services Singapore",
-  "domain": "support.aws.com",
-  "ips": 131072,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "AWS Asia Pacific (Seoul) Region",
-  "domain": "support.aws.com",
-  "ips": 131072,
-  "ranges": 1,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Amazon Data Services New Zealand",
-  "domain": "support.aws.com",
-  "ips": 131072,
-  "ranges": 1,
   "sources": [
    "whois-classified"
   ]
@@ -7233,6 +7170,15 @@
   "domain": "aerotek.com.tr",
   "ips": 2048,
   "ranges": 5,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Amazon Corporate Services Pty Ltd",
+  "domain": "",
+  "ips": 2048,
+  "ranges": 2,
   "sources": [
    "whois-classified"
   ]
@@ -44994,6 +44940,60 @@
  },
  {
   "provider": "IPs for K2 data center's customers",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "O2BS Public server segments",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Ablative Hosting Ltd",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "McHost shared virtual hosting in Moscow",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Simafelagid ehf - Server infrastructure",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Upheads AS - Datacenter Services",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "UoKashan-servers",
   "domain": "",
   "ips": 256,
   "ranges": 1,

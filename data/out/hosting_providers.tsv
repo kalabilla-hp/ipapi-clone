@@ -1,6 +1,6 @@
 provider	domain	ip_count	range_count	sources
 Microsoft Azure	azure.microsoft.com	117895149	47736	cloud-published
-Amazon AWS	aws.amazon.com	102667939	8084	cloud-published
+Amazon AWS	aws.amazon.com	102667683	8083	cloud-published
 Microsoft Limited	uk.uu.net	38077209	220	whois-classified
 Google	google.com	24237696	171	cloud-published,whois-classified
 Google Cloud	cloud.google.com	19415680	1074	cloud-published
@@ -14,10 +14,10 @@ OVH SAS	ovh.net	4460508	7420	whois-classified
 Tencent Cloud Computing (Beijing) Co., Ltd		4342784	46	whois-classified
 Tencent cloud computing (Beijing) Co., Ltd.		4155392	64	whois-classified
 Scaleway SAS	as12876.net	2777600	19	whois-classified
-Amazon.com, Inc.	support.aws.com	2568232	31	whois-classified
+Amazon.com, Inc.	support.aws.com	2502696	30	whois-classified
+Amazon Data Services Northern Virginia	support.aws.com	2097152	2	whois-classified
 Cloudflare	colt.net	1524812	25	cloud-published,whois-classified
 Ace Data Centers II, LLC		1172736	38	whois-classified
-Amazon Data Services Northern Virginia	support.aws.com	1048576	1	whois-classified
 Akamai International B.V.	akamai.com	934962	146	whois-classified
 Contabo GmbH	contabo.de	886032	522	whois-classified
 Microsoft Singapore Pte. Ltd.		881920	24	whois-classified
@@ -32,16 +32,12 @@ Scaleway		466944	22	whois-classified
 LeaseWeb Netherlands B.V.	nl.leaseweb.com	443151	665	whois-classified
 Equinix (Netherlands) Enterprises BV	eu.equinix.com	441344	44	whois-classified
 CONTENT DELIVERY NETWORK LTD		410624	10	whois-classified
-Amazon Data Services India	support.aws.com	393216	2	whois-classified
 NAVER Cloud Corp.		315392	73	whois-classified
 CHINA UNICOM CLOUD DATA COMPANY LIMITED		307200	10	whois-classified
 Delos Cloud GmbH	emea.verizon.com	297228	10	whois-classified
 Akamai Technologies, Inc.		294752	32	whois-classified
 SERVERS TECH FZCO		267520	490	whois-classified
-Amazon Corporate Services Pty Ltd	support.aws.com	264192	3	whois-classified
 Microsoft Deutschland MCIO GmbH		262168	6	whois-classified
-Amazon Data Services UK	support.aws.com	262144	1	whois-classified
-Amazon Data Services Japan	support.aws.com	262144	1	whois-classified
 China Great Wall Internet Server Provider		262144	1	whois-classified
 Transferred to the RIPE region on 2026-12-23T19:32:55Z.		262144	1	whois-classified
 Yandex.Cloud LLC		260608	56	whois-classified
@@ -64,9 +60,6 @@ IPXO LIMITED administrator		138496	148	whois-classified
 OVH Sp. z o. o.		134404	1392	whois-classified
 Fastly, Inc.	fastly.com	133128	9	whois-classified
 Beijing Kingsoft Cloud Internet Technology Co., Ltd.		132096	4	whois-classified
-Amazon Data Services Singapore	support.aws.com	131072	1	whois-classified
-AWS Asia Pacific (Seoul) Region	support.aws.com	131072	1	whois-classified
-Amazon Data Services New Zealand	support.aws.com	131072	1	whois-classified
 IBM Cloud International B.V.		131072	9	whois-classified
 Transferred to the RIPE region on 2018-06-27T02:24:02Z.	hetzner.de	131072	1	whois-classified
 Transferred to the RIPE region on 2018-08-28T00:42:30Z.	hetzner.de	131072	1	whois-classified
@@ -803,6 +796,7 @@ Leaseweb Deutschland GmbH Cloudstack Express	de.leaseweb.com	2048	1	whois-classi
 Leaseweb Deutschland GmbH Cloudstack Premium	de.leaseweb.com	2048	1	whois-classified
 BGO Cloud OOD		2048	9	whois-classified
 Turhost.com Internal Servers Network 1	aerotek.com.tr	2048	5	whois-classified
+Amazon Corporate Services Pty Ltd		2048	2	whois-classified
 Amazon Connection Technology Services (Beijing) Co., LTD		2048	2	whois-classified
 Better Cloud Limited		2048	2	whois-classified
 Goto Cloud Limited		2048	2	whois-classified
