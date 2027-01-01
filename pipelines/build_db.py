@@ -235,6 +235,8 @@ CREATE TABLE whois_v4(start INTEGER, end INTEGER, rir TEXT, netname TEXT, name T
   updated TEXT, raw TEXT, source TEXT, fetched_at INTEGER, type TEXT, abuser_score REAL, abuser_label TEXT,
   PRIMARY KEY(start, end, rir)) WITHOUT ROWID;
 CREATE INDEX idx_whois_v4_start ON whois_v4(start);
+CREATE TABLE whois_country(start INTEGER, end INTEGER, country TEXT, PRIMARY KEY(start, end)) WITHOUT ROWID;
+CREATE INDEX idx_whois_country_start ON whois_country(start);
 CREATE TABLE whois_v6(start TEXT, end TEXT, rir TEXT, netname TEXT, name TEXT, domain TEXT, country TEXT,
   org_handle TEXT, abuse_email TEXT, abuse_name TEXT, abuse_address TEXT, abuse_phone TEXT, created TEXT,
   updated TEXT, raw TEXT, source TEXT, fetched_at INTEGER, type TEXT, abuser_score REAL, abuser_label TEXT,
@@ -298,8 +300,11 @@ CREATE TABLE abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
         if table_exists(t):
             dst.execute(f"INSERT INTO {t} SELECT * FROM src.{t}")
     if table_exists("hosting_ranges"):
-        dst.execute("""INSERT INTO hosting_ranges SELECT * FROM src.hosting_ranges
-            WHERE source!='whois-classified' OR abs(random()) % 10 = 0""")
+        dst.execute("INSERT INTO hosting_ranges SELECT * FROM src.hosting_ranges")
+    if table_exists("whois_v4"):
+        # compact country coverage for every network (used by rDNS geo mining)
+        dst.execute("""INSERT OR IGNORE INTO whois_country SELECT start,end,upper(country) FROM src.whois_v4
+            WHERE country!='' AND length(country)=2 ORDER BY (end-start) DESC""")
     if table_exists("proxy_ranges"):
         dst.execute("INSERT INTO proxy_ranges SELECT * FROM src.proxy_ranges WHERE abs(random()) % 200 = 0")
     dst.commit()

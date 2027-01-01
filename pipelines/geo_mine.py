@@ -313,6 +313,25 @@ def mine(shards: list[str], max_records: int = 0, min_suffix_ips: int = 10):
     rules = []
     rejected_total = 0
     whois_cache = {}
+    has_country_table = con.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='whois_country'").fetchone() is not None
+
+    def country_of(ip):
+        if ip in whois_cache:
+            return whois_cache[ip]
+        cc = ""
+        if has_country_table:
+            row = con.execute(
+                "SELECT country FROM whois_country WHERE start<=? AND end>=? ORDER BY (end-start) ASC LIMIT 1",
+                (ip, ip)).fetchone()
+            if row and row[0]:
+                cc = row[0].upper()
+        if not cc:
+            w = lookup_whois_v4(con, ip)
+            cc = ((w or {}).get("country") or "").upper()
+        whois_cache[ip] = cc
+        return cc
+
     for suffix, n in suffix_ips.most_common():
         if n < min_suffix_ips:
             continue
@@ -325,11 +344,9 @@ def mine(shards: list[str], max_records: int = 0, min_suffix_ips: int = 10):
             if not sample:
                 continue
             ip = sample[0][0]
-            if ip not in whois_cache:
-                w = lookup_whois_v4(con, ip)
-                whois_cache[ip] = (w or {}).get("country") or ""
-            if whois_cache[ip]:
-                wc = whois_cache[ip].upper()
+            c = country_of(ip)
+            if c:
+                wc = c
                 break
         if not wc:
             continue

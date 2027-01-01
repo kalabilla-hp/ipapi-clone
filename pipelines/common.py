@@ -279,6 +279,11 @@ CREATE TABLE IF NOT EXISTS whois_v4(
 ) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS idx_whois_v4_start ON whois_v4(start);
 
+CREATE TABLE IF NOT EXISTS whois_country(
+  start INTEGER, end INTEGER, country TEXT, PRIMARY KEY(start, end)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS idx_whois_country_start ON whois_country(start);
+
 CREATE TABLE IF NOT EXISTS whois_v6(
   start TEXT, end TEXT, rir TEXT,
   netname TEXT, name TEXT, domain TEXT, country TEXT,
