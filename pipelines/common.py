@@ -159,7 +159,7 @@ def open_maybe_gz(data: bytes) -> io.TextIOBase:
     return io.TextIOWrapper(io.BytesIO(data), encoding="utf-8", errors="replace")
 
 
-def download_to_cache(url: str, *, timeout: int = 120, retries: int = 5, log_progress: bool = False) -> Path:
+def download_to_cache(url: str, *, timeout: int = 120, retries: int = 3, log_progress: bool = False) -> Path:
     """Download a (potentially large) file to data/cache/downloads with retries.
 
     Streaming multi-hundred-MB dumps directly from the RIR FTP servers over a
@@ -183,9 +183,10 @@ def download_to_cache(url: str, *, timeout: int = 120, retries: int = 5, log_pro
         # (-C -) much better than urllib for multi-hundred-MB RIR dumps.
         for attempt in range(retries):
             try:
-                cmd = [curl, "-sSL", "--fail", "--retry", "8", "--retry-all-errors", "--retry-delay", "2",
-                       "--connect-timeout", "30", "--max-time", "1800", "-C", "-", "-A", UA, "-o", str(tmp), url]
-                subprocess.run(cmd, check=True, timeout=1900)
+                cmd = [curl, "-sSL", "--fail", "--retry", "3", "--retry-all-errors", "--retry-delay", "2",
+                       "--connect-timeout", "20", "--max-time", "300", "--speed-limit", "2000", "--speed-time", "30",
+                       "-C", "-", "-A", UA, "-o", str(tmp), url]
+                subprocess.run(cmd, check=True, timeout=330)
                 if not tmp.exists() or tmp.stat().st_size == 0:
                     raise RuntimeError("empty download")
                 tmp.replace(final)
