@@ -374,6 +374,10 @@ def meta_set(con, key: str, value) -> None:
         value = json.dumps(value)
     con.execute("INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
                 (key, value))
+    try:
+        con.commit()
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def meta_get(con, key: str, default=None):
@@ -420,6 +424,8 @@ BAD_DOMAINS = {
 # Domains that appear in WHOIS contact fields but are never the org website.
 BAD_DOMAIN_SUFFIXES = (
     ".arpa", ".local", ".internal", ".invalid", ".example", ".test", ".localhost",
+    ".ripe.net", ".arin.net", ".apnic.net", ".lacnic.net", ".afrinic.net", ".rdap.org",
+    ".iana.org", ".icann.org",
 )
 
 GENERIC_NAME_WORDS = {

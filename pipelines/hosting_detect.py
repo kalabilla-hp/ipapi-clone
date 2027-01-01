@@ -448,12 +448,16 @@ def step6_crawl_classify(limit: int = 0, workers: int = 8, time_limit: int = 0):
                 ranges = set(tuple(x) for x in ent.get("ranges", []))
                 for s, e, _ in rows:
                     ranges.add((s, e))
-                for s, e in ranges:
-                    for cidr in range_to_cidrs(s, e):
-                        insert_hosting_range(con, s, e, ent["org_name"], rec["domain"], "hosting-detect", 0.9)
-                        tsv.write(f"{s}\t{e}\t{cidr}\t{ent['org_name']}\t{rec['domain']}\t{url}\t{res['score']:.1f}\t{ent.get('country','')}\n")
-                        stats["promoted_ranges"] += 1
-                        break
+                seen_ranges = set()
+                for s, e in sorted(ranges):
+                    if (s, e) in seen_ranges:
+                        continue
+                    seen_ranges.add((s, e))
+                    cidrs = range_to_cidrs(s, e)
+                    cidr = cidrs[0] if cidrs else f"{s}-{e}"
+                    insert_hosting_range(con, s, e, ent["org_name"], rec["domain"], "hosting-detect", 0.9)
+                    tsv.write(f"{s}\t{e}\t{cidr}\t{ent['org_name']}\t{rec['domain']}\t{url}\t{res['score']:.1f}\t{ent.get('country','')}\n")
+                    stats["promoted_ranges"] += 1
             elif verdict == "review":
                 review.write(f"{ent['org_name']}\t{url or ''}\t{res['score']:.1f}\t{json.dumps(res['hits'][:6])}\n")
             con.commit()

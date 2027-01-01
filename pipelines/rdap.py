@@ -75,6 +75,20 @@ def vcard_lookup(vcard, key: str) -> str:
     return ""
 
 
+HANDLE_RE = re.compile(r"^[A-Za-z0-9]+(-[A-Za-z0-9]+)*-(MNT|RIPE|ARIN|APNIC|LACNIC|AFRINIC|AP|NIC)$", re.I)
+GENERIC_PERSON_RE = re.compile(r"(technical staff|abuse contact|abuse role|admin(istrative)? contact|noc$|network operations|hostmaster|ip admin|ipam|ripe ncc|not available)", re.I)
+
+
+def looks_like_handle(name: str) -> bool:
+    return bool(name) and (bool(HANDLE_RE.match(name.strip())) or name.strip().upper() == name.strip() and "-" in name and " " not in name)
+
+
+def clean_entity_name(name: str) -> str:
+    n = (name or "").strip()
+    n = re.sub(r"\s+(technical staff|technical contact|administrative contact|abuse contact|abuse role|network operations center)$", "", n, flags=re.I)
+    return n.strip()
+
+
 def _walk_entities(entities, out: dict, depth=0):
     if depth > 5:
         return
@@ -87,16 +101,26 @@ def _walk_entities(entities, out: dict, depth=0):
         tel = vcard_lookup(vc, "tel") if vc else ""
         adr = vcard_lookup(vc, "adr") if vc else ""
         name = org or fn
-        if any(r in roles for r in ("registrant", "administrative", "technical", "abuse", "noc")):
-            if "registrant" in roles and name and not out.get("org"):
-                out["org"] = name
+        good_name = bool(name) and not looks_like_handle(name) and not GENERIC_PERSON_RE.search(name)
+        if "abuse" in roles and not out.get("abuse_email"):
+            out["abuse_email"] = email
+            out["abuse_name"] = clean_entity_name(name) if name else fn
+            out["abuse_address"] = adr
+            out["abuse_phone"] = tel
+        if "registrant" in roles and name and not out.get("org"):
+            if good_name:
+                out["org"] = clean_entity_name(name)
                 out["address"] = adr
                 out["phone"] = tel
-            if "abuse" in roles and not out.get("abuse_email"):
-                out["abuse_email"] = email
-                out["abuse_name"] = name or fn
-                out["abuse_address"] = adr
-                out["abuse_phone"] = tel
+            elif not out.get("org_handle_fallback"):
+                out["org_handle_fallback"] = name
+        if any(r in roles for r in ("administrative", "technical")) and name and not out.get("org"):
+            # RIPE RDAP often only exposes the registrant's mntner handle; the
+            # admin/tech contact name then carries the organisation name
+            # (e.g. "Datacamp Ltd. technical staff").
+            cleaned = clean_entity_name(name)
+            if cleaned and not looks_like_handle(cleaned) and not GENERIC_PERSON_RE.search(cleaned):
+                out["org_admin_fallback"] = cleaned
         if ent.get("entities"):
             _walk_entities(ent["entities"], out, depth + 1)
     return out
@@ -123,7 +147,7 @@ def parse_rdap(d: dict) -> dict:
         if action in ("last changed", "last update of rdap database") and date:
             out["updated"] = max(out["updated"], date)
     ents = _walk_entities(d.get("entities", []), {})
-    out["name"] = ents.get("org", "")
+    out["name"] = ents.get("org", "") or ents.get("org_admin_fallback", "")
     out["abuse_email"] = ents.get("abuse_email", "")
     out["abuse_name"] = ents.get("abuse_name", "") or out["name"]
     out["abuse_address"] = ents.get("abuse_address", "") or ents.get("address", "")
