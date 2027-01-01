@@ -202,6 +202,23 @@ def store_asn(con, rows: list[tuple]):
     )
 
 
+PLACEHOLDER_PATTERNS = (
+    "not managed by", "internet assigned numbers authority", "iana-blk", "the whole ipv4",
+    "reserved for", "unallocated", "available for assignment", "private use", "loopback",
+    "multicast", "documentation", "test-net", "example", "non-ripe-ncc-managed",
+    "non-apnic-managed", "non-lacnic", "non-afrinic", "ietf protocol assignments",
+    "iana special", "shared address space", "this network", "future use",
+)
+
+
+def is_placeholder_record(netname: str, *names: str) -> bool:
+    """RIR dumps contain placeholder objects for space they do not manage
+    (e.g. RIPE's "IPv4 address block not managed by the RIPE NCC" covering
+    ARIN space). They must not count as WHOIS coverage."""
+    text = " ".join([netname or ""] + [n or "" for n in names]).lower()
+    return any(p in text for p in PLACEHOLDER_PATTERNS)
+
+
 def is_placeholder_range(start: int, end: int) -> bool:
     """RIR dumps contain a placeholder object for 0.0.0.0/0 or 0/8+."""
     return start == 0 and end > 0x00FFFFFF
@@ -281,6 +298,8 @@ def ingest_rpsl_rir(rir: str, con, limit_nets: int = 0, nets_only: bool = False)
                 elif descrs:
                     name = descrs[0]
                 netname = first(obj, "netname")
+                if is_placeholder_record(netname, name, " ".join(descrs)):
+                    continue
                 country = first(obj, "country") or h.get("country", "")
                 h_abuse = handles.get(first(obj, "abuse-c").upper(), {})
                 abuse_email = (first(obj, "abuse-mailbox", "e-mail") or h.get("abuse_email", "")
@@ -380,6 +399,8 @@ def ingest_lacnic(con, limit_nets: int = 0):
             if is_placeholder_range(start, end):
                 continue
             owner = first(obj, "owner", "responsible")
+            if is_placeholder_record("", owner, " ".join(obj.get("descr", []))):
+                continue
             abuse = first(obj, "abuse-mailbox", "e-mail")
             raw = " ".join(f"{k}: {v}" for k, v in obj.items())[:400]
             batch_v4.append((
@@ -496,6 +517,8 @@ def ingest_apnic_national(con):
                 continue
             descrs = obj.get("descr", [])
             name = descrs[0] if descrs else first(obj, "netname")
+            if is_placeholder_record(first(obj, "netname"), name, " ".join(descrs)):
+                continue
             raw = " ".join(f"{k}: {v}" for k, v in obj.items())[:400]
             abuse = first(obj, "abuse-mailbox", "e-mail")
             if not abuse:

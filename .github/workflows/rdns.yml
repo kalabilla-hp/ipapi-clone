@@ -185,7 +185,7 @@ jobs:
       - name: Geolocation convention mining
         run: python3 pipelines/geo_mine.py shards/ --max-records 1500000 --min-suffix-ips 5
       - name: Enrich DB + exports
-        run: python3 pipelines/build_db.py --rdns-shards shards/ --sample-db data/ipdb.sqlite.gz
+        run: python3 pipelines/build_db.py --rdns-shards shards/ --sample-db data/ipdb.sqlite
       - name: Upload enrichment outputs
         uses: actions/upload-artifact@v4
         with:

@@ -214,6 +214,8 @@ def make_sample_db(src_path: Path, dst_path: Path, seed: int = 7):
     belong in the sample (instead of copying the multi-GB source and deleting
     96% of it), so it is fast and the output file stays small.
     """
+    if str(dst_path).endswith(".gz"):
+        dst_path = Path(str(dst_path)[:-3])
     if dst_path.exists():
         dst_path.unlink()
     dst = sqlite3.connect(str(dst_path))
@@ -265,7 +267,7 @@ CREATE TABLE abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
     # whois_v4: all named AFRINIC/LACNIC records + ~2% random sample of the rest
     dst.execute("""INSERT INTO whois_v4 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
         abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
-        FROM src.whois_v4 WHERE (rir IN ('AFRINIC','LACNIC') AND name!='') OR (abs(random()) % 50 = 0)""")
+        FROM src.whois_v4 WHERE (rir IN ('AFRINIC','LACNIC') AND name!='' AND abs(random()) % 5 = 0) OR (abs(random()) % 100 = 0)""")
     if dst.execute("SELECT COUNT(*) FROM whois_v4").fetchone()[0] < 100:
         dst.execute("""INSERT OR IGNORE INTO whois_v4 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
             abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
@@ -273,23 +275,26 @@ CREATE TABLE abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
     if table_exists("whois_v6"):
         dst.execute("""INSERT INTO whois_v6 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
             abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
-            FROM src.whois_v6 WHERE abs(random()) % 20 = 0""")
+            FROM src.whois_v6 WHERE abs(random()) % 50 = 0""")
     if table_exists("asn"):
         dst.execute("INSERT INTO asn SELECT * FROM src.asn")
     if table_exists("bgp_v4"):
         n = dst.execute("SELECT COUNT(*) FROM src.bgp_v4").fetchone()[0]
-        if n <= 300000:
+        if n <= 200000:
             dst.execute("INSERT INTO bgp_v4 SELECT * FROM src.bgp_v4")
         else:
-            dst.execute("INSERT INTO bgp_v4 SELECT * FROM src.bgp_v4 WHERE abs(random()) % 4 = 0")
+            dst.execute("INSERT INTO bgp_v4 SELECT * FROM src.bgp_v4 WHERE abs(random()) % 10 = 0")
     if table_exists("bgp_v6"):
-        dst.execute("INSERT INTO bgp_v6 SELECT * FROM src.bgp_v6 WHERE abs(random()) % 5 = 0")
-    for t in ("cloud_ranges", "cloud_ranges_v6", "hosting_ranges", "abuse_intervals", "tor_exits", "vpn_exits",
+        dst.execute("INSERT INTO bgp_v6 SELECT * FROM src.bgp_v6 WHERE abs(random()) % 20 = 0")
+    for t in ("cloud_ranges", "cloud_ranges_v6", "abuse_intervals", "tor_exits", "vpn_exits",
               "geo_networks", "crawlers", "rdns", "rdnz_rules", "org_types", "rdns_anonymizer_ips", "abuse_feeds"):
         if table_exists(t):
             dst.execute(f"INSERT INTO {t} SELECT * FROM src.{t}")
+    if table_exists("hosting_ranges"):
+        dst.execute("""INSERT INTO hosting_ranges SELECT * FROM src.hosting_ranges
+            WHERE source!='whois-classified' OR abs(random()) % 10 = 0""")
     if table_exists("proxy_ranges"):
-        dst.execute("INSERT INTO proxy_ranges SELECT * FROM src.proxy_ranges WHERE abs(random()) % 100 = 0")
+        dst.execute("INSERT INTO proxy_ranges SELECT * FROM src.proxy_ranges WHERE abs(random()) % 200 = 0")
     dst.commit()
     dst.execute("DETACH DATABASE src")
     dst.execute("VACUUM")

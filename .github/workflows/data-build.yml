@@ -60,7 +60,7 @@ jobs:
         run: python3 pipelines/vpn_tor.py --mode ingest
 
       - name: Enrich + export + sample DB
-        run: python3 pipelines/build_db.py --sample-db data/ipdb.sqlite.gz
+        run: python3 pipelines/build_db.py --sample-db data/ipdb.sqlite
 
       - name: Upload sample database + exports artifact
         uses: actions/upload-artifact@v4
