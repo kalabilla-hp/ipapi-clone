@@ -227,5 +227,6 @@ jobs:
           git add data/out data/rdns data/ipdb.sqlite.gz
           if git diff --cached --quiet; then echo "no changes"; else
             git commit -m "rdns: crawl update + enrichment outputs"
-            git push
+            git pull --rebase origin main || true
+            git push || (sleep 5; git pull --rebase origin main && git push)
           fi

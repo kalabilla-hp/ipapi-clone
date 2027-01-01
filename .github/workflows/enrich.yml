@@ -58,5 +58,6 @@ jobs:
           git add data/out data/ipdb.sqlite.gz site 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; else
             git commit -m "enrich: update feeds, benchmark and site data"
-            git push
+            git pull --rebase origin main || true
+            git push || (sleep 5; git pull --rebase origin main && git push)
           fi
