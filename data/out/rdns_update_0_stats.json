@@ -1,25 +1,26 @@
 {
   "shard": 0,
   "shards": 20,
-  "queried": 19777,
+  "queried": 22863,
   "status_counts": {
-    "has_ptr": 808,
-    "nxdomain": 125,
-    "servfail": 14616,
-    "timeout": 4228
+    "has_ptr": 3014,
+    "noerror_empty": 1,
+    "nxdomain": 2926,
+    "servfail": 14202,
+    "timeout": 2720
   },
-  "fcrdns_true": 800,
-  "fcrdns_checked": 808,
-  "duration_sec": 127.341302935,
-  "lookups_per_sec": 155.3070334932489,
+  "fcrdns_true": 41,
+  "fcrdns_checked": 3014,
+  "duration_sec": 133.794368485,
+  "lookups_per_sec": 170.8816317075649,
   "timeout_sec": 5,
   "retries": 2,
   "concurrency": 800,
   "mode": "crawl",
   "target_filter": "has_ptr,timeout,servfail",
-  "started_at": "2027-01-01T16:26:06Z",
-  "finished_at": "2027-01-01T16:28:13Z",
-  "first_ip": "1.0.16.108",
-  "last_ip": "1.13.163.248",
-  "targets_loaded": 74632
+  "started_at": "2027-01-01T16:40:17Z",
+  "finished_at": "2027-01-01T16:42:31Z",
+  "first_ip": "1.0.167.32",
+  "last_ip": "50.143.185.192",
+  "targets_loaded": 82433
 }

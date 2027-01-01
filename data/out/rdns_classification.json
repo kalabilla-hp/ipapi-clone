@@ -1,37 +1,37 @@
 {
-  "total_records": 4001653,
+  "total_records": 2403964,
   "status_counts": {
-    "nxdomain": 2606944,
-    "has_ptr": 750148,
-    "timeout": 496258,
-    "servfail": 148209,
-    "noerror_empty": 94
+    "nxdomain": 790180,
+    "has_ptr": 306323,
+    "timeout": 1207960,
+    "servfail": 96449,
+    "noerror_empty": 3052
   },
-  "has_ptr": 750148,
-  "has_ptr_pct_of_routable": 18.75,
-  "fcrdns_true": 474764,
-  "classified": 599718,
-  "classification_coverage_pct": 79.95,
+  "has_ptr": 306323,
+  "has_ptr_pct_of_routable": 12.74,
+  "fcrdns_true": 94014,
+  "classified": 206583,
+  "classification_coverage_pct": 67.44,
   "categories": {
     "residential": {
-      "ips": 471346,
-      "share_pct": 78.59
+      "ips": 155495,
+      "share_pct": 75.27
     },
     "cloud": {
-      "ips": 121412,
-      "share_pct": 20.24
+      "ips": 30046,
+      "share_pct": 14.54
     },
     "mobile": {
-      "ips": 5,
-      "share_pct": 0.0
+      "ips": 12552,
+      "share_pct": 6.08
     },
     "hosting": {
-      "ips": 6873,
-      "share_pct": 1.15
+      "ips": 7676,
+      "share_pct": 3.72
     },
     "infrastructure": {
-      "ips": 82,
-      "share_pct": 0.01
+      "ips": 814,
+      "share_pct": 0.39
     },
     "proxy_vpn_tor": {
       "ips": 0,
@@ -39,244 +39,288 @@
     }
   },
   "connection_signals": {
-    "dynamic": 83022,
-    "mobile": 5,
-    "residential": 387369,
-    "static": 955,
-    "datacenter": 128367
+    "dynamic": 55356,
+    "residential": 84010,
+    "static": 16129,
+    "datacenter": 38536,
+    "mobile": 12552
   },
-  "device_hosts": 6,
+  "device_hosts": 146,
   "audit": {
-    "hosting_ips": 128285,
-    "covered_by_whois": 113618,
-    "new_ips": 14667,
-    "new_24s": 417,
-    "already_24_covered": 0,
-    "promoted_24s": 417
+    "hosting_ips": 37722,
+    "covered_by_whois": 27139,
+    "new_ips": 10583,
+    "new_24s": 2458,
+    "already_24_covered": 2,
+    "promoted_24s": 2458
   },
-  "audit_covered_pct": 88.57,
+  "audit_covered_pct": 71.94,
   "top_tokens": [
     [
-      "1",
-      489648
-    ],
-    [
       "net",
-      360147
-    ],
-    [
-      "dynamic",
-      254441
+      110862
     ],
     [
       "com",
-      233945
-    ],
-    [
-      "hinet",
-      197690
-    ],
-    [
-      "ip",
-      184637
-    ],
-    [
-      "fr",
-      104690
-    ],
-    [
-      "au",
-      93738
-    ],
-    [
-      "abo",
-      88474
-    ],
-    [
-      "w2",
-      88473
-    ],
-    [
-      "wanadoo",
-      88473
+      106821
     ],
     [
       "static",
-      85031
+      23180
     ],
     [
-      "a2",
-      77349
+      "1",
+      20129
     ],
     [
-      "deploy",
-      77349
+      "spectrum",
+      19996
     ],
     [
-      "akamaitechnologies",
-      77349
+      "syn",
+      19986
     ],
     [
-      "optusnet",
-      69770
+      "dynamic",
+      19452
     ],
     [
-      "n1",
-      69761
+      "c",
+      16493
     ],
     [
-      "cpe",
-      68813
+      "de",
+      16398
     ],
     [
-      "nsw",
-      57234
+      "comcast",
+      15782
     ],
     [
-      "mo1",
-      52762
+      "res",
+      15630
     ],
     [
-      "mopera",
-      52759
+      "jp",
+      15486
     ],
     [
-      "air",
-      49882
+      "hsd1",
+      15471
     ],
     [
-      "cn",
-      49203
+      "compute",
+      15454
     ],
     [
-      "broad",
-      49154
+      "ip",
+      14448
     ],
     [
-      "ha",
-      49154
+      "amazonaws",
+      14321
+    ],
+    [
+      "ec2",
+      14284
+    ],
+    [
+      "no",
+      13999
+    ],
+    [
+      "host",
+      12646
+    ],
+    [
+      "rdns",
+      12562
+    ],
+    [
+      "mercedes",
+      12386
+    ],
+    [
+      "benz",
+      12386
+    ],
+    [
+      "2",
+      11911
+    ],
+    [
+      "ne",
+      11765
+    ],
+    [
+      "73",
+      11450
     ]
   ],
   "top_suffixes": [
     [
-      "hinet.net",
-      184552
+      "spectrum.com",
+      19996
     ],
     [
-      "wanadoo.fr",
-      88473
+      "comcast.net",
+      15764
     ],
     [
-      "akamaitechnologies.com",
-      77349
+      "amazonaws.com",
+      14136
     ],
     [
-      "com.au",
-      69774
-    ],
-    [
-      "mopera.net",
-      50839
-    ],
-    [
-      "com.cn",
-      49168
-    ],
-    [
-      "telstra.net",
-      44852
+      "mercedes-benz.com",
+      12386
     ],
     [
       "ne.jp",
-      41621
+      11695
     ],
     [
-      "nt-isp.net",
-      32644
-    ],
-    [
-      "hwclouds-dns.com",
-      30534
-    ],
-    [
-      "net.au",
-      23964
-    ],
-    [
-      "orangecustomers.net",
-      16211
-    ],
-    [
-      "hstgr.cloud",
-      13377
-    ],
-    [
-      "your-server.de",
-      6727
+      "myvzw.com",
+      9056
     ],
     [
       "bbtec.net",
-      3598
+      8355
     ],
     [
-      "netvigator.com",
-      2433
+      "t-ipconnect.de",
+      7978
     ],
     [
-      "cyberhome.jp",
-      2126
+      "googleusercontent.com",
+      7848
     ],
     [
-      "hqmo.net",
-      1489
+      "wanadoo.fr",
+      5947
     ],
     [
-      "akamai.com",
-      1253
+      "verizon.net",
+      5847
     ],
     [
-      "orange.es",
-      1229
+      "sfr.net",
+      5468
     ],
     [
-      "aceips.com",
-      915
+      "telecomitalia.it",
+      5401
     ],
     [
-      "senko.network",
-      459
+      "akamaitechnologies.com",
+      5320
     ],
     [
-      "totisp.net",
-      418
+      "attdns.com",
+      3889
     ],
     [
-      "it-garage.network",
-      324
+      "com.br",
+      3614
     ],
     [
-      "u1host.com",
-      314
+      "cox.net",
+      3561
+    ],
+    [
+      "sbcglobal.net",
+      3427
+    ],
+    [
+      "rima-tde.net",
+      3258
+    ],
+    [
+      "vodafone-ip.de",
+      3098
+    ],
+    [
+      "frontiernet.net",
+      3093
+    ],
+    [
+      "hinet.net",
+      2613
+    ],
+    [
+      "telefonica.de",
+      2485
+    ],
+    [
+      "virginm.net",
+      2163
+    ],
+    [
+      "com.cn",
+      2067
     ]
   ],
   "top_providers": [
     [
-      "Chunghwa Telecom (HiNet)",
-      184552
+      "Charter/Spectrum",
+      20071
+    ],
+    [
+      "Comcast",
+      15764
+    ],
+    [
+      "AWS EC2",
+      14293
+    ],
+    [
+      "Deutsche Telekom",
+      8034
+    ],
+    [
+      "Google Cloud",
+      7848
     ],
     [
       "Orange France",
-      88473
+      5947
+    ],
+    [
+      "Verizon",
+      5849
     ],
     [
       "Akamai",
-      77349
+      5320
+    ],
+    [
+      "AT&T",
+      3556
+    ],
+    [
+      "Chunghwa Telecom (HiNet)",
+      2617
     ],
     [
       "Hetzner",
-      6727
+      959
+    ],
+    [
+      "AWS CloudFront",
+      892
+    ],
+    [
+      "OVH",
+      85
+    ],
+    [
+      "Google",
+      62
+    ],
+    [
+      "DigitalOcean",
+      3
     ]
   ],
-  "verdicts": 14656,
-  "seconds": 129.1
+  "verdicts": 23208,
+  "seconds": 171.3
 }

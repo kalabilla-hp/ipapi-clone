@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T16:28:23Z",
+  "generated_at": "2027-01-01T16:44:39Z",
   "whois_v4": 64185,
   "whois_v4_named": 55811,
   "whois_v6": 35598,
@@ -8,12 +8,12 @@
   "bgp_v4_prefixes": 109009,
   "bgp_v6_prefixes": 13103,
   "cloud_ranges": 58220,
-  "hosting_ranges": 184845,
+  "hosting_ranges": 186886,
   "abuse_intervals": 213433,
   "tor_exits": 7401,
   "vpn_exits": 7197,
-  "geo_networks": 7998,
-  "rdnz_rules": 36,
+  "geo_networks": 17987,
+  "rdnz_rules": 688,
   "org_types": 0,
   "whois_by_rir": {
     "APNIC": 12382,
@@ -86,39 +86,39 @@
       "seconds": 278.0
     },
     "rdns_classification_summary": {
-      "total_records": 4001653,
+      "total_records": 2403964,
       "status_counts": {
-        "nxdomain": 2606944,
-        "has_ptr": 750148,
-        "timeout": 496258,
-        "servfail": 148209,
-        "noerror_empty": 94
+        "nxdomain": 790180,
+        "has_ptr": 306323,
+        "timeout": 1207960,
+        "servfail": 96449,
+        "noerror_empty": 3052
       },
-      "has_ptr": 750148,
-      "has_ptr_pct_of_routable": 18.75,
-      "fcrdns_true": 474764,
-      "classified": 599718,
-      "classification_coverage_pct": 79.95,
+      "has_ptr": 306323,
+      "has_ptr_pct_of_routable": 12.74,
+      "fcrdns_true": 94014,
+      "classified": 206583,
+      "classification_coverage_pct": 67.44,
       "categories": {
         "residential": {
-          "ips": 471346,
-          "share_pct": 78.59
+          "ips": 155495,
+          "share_pct": 75.27
         },
         "cloud": {
-          "ips": 121412,
-          "share_pct": 20.24
+          "ips": 30046,
+          "share_pct": 14.54
         },
         "mobile": {
-          "ips": 5,
-          "share_pct": 0.0
+          "ips": 12552,
+          "share_pct": 6.08
         },
         "hosting": {
-          "ips": 6873,
-          "share_pct": 1.15
+          "ips": 7676,
+          "share_pct": 3.72
         },
         "infrastructure": {
-          "ips": 82,
-          "share_pct": 0.01
+          "ips": 814,
+          "share_pct": 0.39
         },
         "proxy_vpn_tor": {
           "ips": 0,
@@ -126,287 +126,433 @@
         }
       },
       "connection_signals": {
-        "dynamic": 83022,
-        "mobile": 5,
-        "residential": 387369,
-        "static": 955,
-        "datacenter": 128367
+        "dynamic": 55356,
+        "residential": 84010,
+        "static": 16129,
+        "datacenter": 38536,
+        "mobile": 12552
       },
-      "device_hosts": 6,
+      "device_hosts": 146,
       "audit": {
-        "hosting_ips": 128285,
-        "covered_by_whois": 113618,
-        "new_ips": 14667,
-        "new_24s": 417,
-        "already_24_covered": 0,
-        "promoted_24s": 417
+        "hosting_ips": 37722,
+        "covered_by_whois": 27139,
+        "new_ips": 10583,
+        "new_24s": 2458,
+        "already_24_covered": 2,
+        "promoted_24s": 2458
       },
-      "audit_covered_pct": 88.57,
+      "audit_covered_pct": 71.94,
       "top_tokens": [
         [
-          "1",
-          489648
-        ],
-        [
           "net",
-          360147
-        ],
-        [
-          "dynamic",
-          254441
+          110862
         ],
         [
           "com",
-          233945
-        ],
-        [
-          "hinet",
-          197690
-        ],
-        [
-          "ip",
-          184637
-        ],
-        [
-          "fr",
-          104690
-        ],
-        [
-          "au",
-          93738
-        ],
-        [
-          "abo",
-          88474
-        ],
-        [
-          "w2",
-          88473
-        ],
-        [
-          "wanadoo",
-          88473
+          106821
         ],
         [
           "static",
-          85031
+          23180
         ],
         [
-          "a2",
-          77349
+          "1",
+          20129
         ],
         [
-          "deploy",
-          77349
+          "spectrum",
+          19996
         ],
         [
-          "akamaitechnologies",
-          77349
+          "syn",
+          19986
         ],
         [
-          "optusnet",
-          69770
+          "dynamic",
+          19452
         ],
         [
-          "n1",
-          69761
+          "c",
+          16493
         ],
         [
-          "cpe",
-          68813
+          "de",
+          16398
         ],
         [
-          "nsw",
-          57234
+          "comcast",
+          15782
         ],
         [
-          "mo1",
-          52762
+          "res",
+          15630
         ],
         [
-          "mopera",
-          52759
+          "jp",
+          15486
         ],
         [
-          "air",
-          49882
+          "hsd1",
+          15471
         ],
         [
-          "cn",
-          49203
+          "compute",
+          15454
         ],
         [
-          "broad",
-          49154
+          "ip",
+          14448
         ],
         [
-          "ha",
-          49154
+          "amazonaws",
+          14321
+        ],
+        [
+          "ec2",
+          14284
+        ],
+        [
+          "no",
+          13999
+        ],
+        [
+          "host",
+          12646
+        ],
+        [
+          "rdns",
+          12562
+        ],
+        [
+          "mercedes",
+          12386
+        ],
+        [
+          "benz",
+          12386
+        ],
+        [
+          "2",
+          11911
+        ],
+        [
+          "ne",
+          11765
+        ],
+        [
+          "73",
+          11450
         ]
       ],
       "top_suffixes": [
         [
-          "hinet.net",
-          184552
+          "spectrum.com",
+          19996
         ],
         [
-          "wanadoo.fr",
-          88473
+          "comcast.net",
+          15764
         ],
         [
-          "akamaitechnologies.com",
-          77349
+          "amazonaws.com",
+          14136
         ],
         [
-          "com.au",
-          69774
-        ],
-        [
-          "mopera.net",
-          50839
-        ],
-        [
-          "com.cn",
-          49168
-        ],
-        [
-          "telstra.net",
-          44852
+          "mercedes-benz.com",
+          12386
         ],
         [
           "ne.jp",
-          41621
+          11695
         ],
         [
-          "nt-isp.net",
-          32644
-        ],
-        [
-          "hwclouds-dns.com",
-          30534
-        ],
-        [
-          "net.au",
-          23964
-        ],
-        [
-          "orangecustomers.net",
-          16211
-        ],
-        [
-          "hstgr.cloud",
-          13377
-        ],
-        [
-          "your-server.de",
-          6727
+          "myvzw.com",
+          9056
         ],
         [
           "bbtec.net",
-          3598
+          8355
         ],
         [
-          "netvigator.com",
-          2433
+          "t-ipconnect.de",
+          7978
         ],
         [
-          "cyberhome.jp",
-          2126
+          "googleusercontent.com",
+          7848
         ],
         [
-          "hqmo.net",
-          1489
+          "wanadoo.fr",
+          5947
         ],
         [
-          "akamai.com",
-          1253
+          "verizon.net",
+          5847
         ],
         [
-          "orange.es",
-          1229
+          "sfr.net",
+          5468
         ],
         [
-          "aceips.com",
-          915
+          "telecomitalia.it",
+          5401
         ],
         [
-          "senko.network",
-          459
+          "akamaitechnologies.com",
+          5320
         ],
         [
-          "totisp.net",
-          418
+          "attdns.com",
+          3889
         ],
         [
-          "it-garage.network",
-          324
+          "com.br",
+          3614
         ],
         [
-          "u1host.com",
-          314
+          "cox.net",
+          3561
+        ],
+        [
+          "sbcglobal.net",
+          3427
+        ],
+        [
+          "rima-tde.net",
+          3258
+        ],
+        [
+          "vodafone-ip.de",
+          3098
+        ],
+        [
+          "frontiernet.net",
+          3093
+        ],
+        [
+          "hinet.net",
+          2613
+        ],
+        [
+          "telefonica.de",
+          2485
+        ],
+        [
+          "virginm.net",
+          2163
+        ],
+        [
+          "com.cn",
+          2067
         ]
       ],
       "top_providers": [
         [
-          "Chunghwa Telecom (HiNet)",
-          184552
+          "Charter/Spectrum",
+          20071
+        ],
+        [
+          "Comcast",
+          15764
+        ],
+        [
+          "AWS EC2",
+          14293
+        ],
+        [
+          "Deutsche Telekom",
+          8034
+        ],
+        [
+          "Google Cloud",
+          7848
         ],
         [
           "Orange France",
-          88473
+          5947
+        ],
+        [
+          "Verizon",
+          5849
         ],
         [
           "Akamai",
-          77349
+          5320
+        ],
+        [
+          "AT&T",
+          3556
+        ],
+        [
+          "Chunghwa Telecom (HiNet)",
+          2617
         ],
         [
           "Hetzner",
-          6727
+          959
+        ],
+        [
+          "AWS CloudFront",
+          892
+        ],
+        [
+          "OVH",
+          85
+        ],
+        [
+          "Google",
+          62
+        ],
+        [
+          "DigitalOcean",
+          3
         ]
       ],
-      "verdicts": 14656,
-      "seconds": 129.1
+      "verdicts": 23208,
+      "seconds": 171.3
     },
     "rdns_purity_stats": {
       "ground_truth_ips": 14598,
       "ground_truth_tor": 7401,
       "ground_truth_vpn": 7197,
-      "crawl_records": 3000000,
-      "crawl_ptr_records": 599722,
-      "gt_with_ptr": 0,
-      "gt_ptr_coverage_pct": 0.0,
-      "vpn_gt_ptr_pct": 0.0,
-      "tor_gt_ptr_pct": 0.0,
-      "candidate_patterns": 0,
-      "promoted_rules": 0,
-      "rejected_rules": 0,
-      "discovered_anonymizer_ips": 0,
-      "seconds": 3.3
+      "crawl_records": 2403964,
+      "crawl_ptr_records": 306323,
+      "gt_with_ptr": 6405,
+      "gt_ptr_coverage_pct": 43.88,
+      "vpn_gt_ptr_pct": 26.37,
+      "tor_gt_ptr_pct": 60.9,
+      "candidate_patterns": 5688,
+      "top_candidate_patterns": [
+        {
+          "pattern": "datapacket.com",
+          "confirmed": 1273,
+          "crawl_total": 20
+        },
+        {
+          "pattern": "zare.com",
+          "confirmed": 290,
+          "crawl_total": 15
+        },
+        {
+          "pattern": "baremetal.zare.com",
+          "confirmed": 290,
+          "crawl_total": 15
+        },
+        {
+          "pattern": "your-server.de",
+          "confirmed": 226,
+          "crawl_total": 958
+        },
+        {
+          "pattern": "clients.your-server.de",
+          "confirmed": 226,
+          "crawl_total": 944
+        },
+        {
+          "pattern": "tzulo.com",
+          "confirmed": 129,
+          "crawl_total": 17
+        },
+        {
+          "pattern": "cust.tzulo.com",
+          "confirmed": 129,
+          "crawl_total": 17
+        },
+        {
+          "pattern": "colocrossing.com",
+          "confirmed": 103,
+          "crawl_total": 87
+        },
+        {
+          "pattern": "quintex.com",
+          "confirmed": 100,
+          "crawl_total": 0
+        },
+        {
+          "pattern": "cdn77.com",
+          "confirmed": 100,
+          "crawl_total": 3
+        },
+        {
+          "pattern": "pbiaas.com",
+          "confirmed": 98,
+          "crawl_total": 71
+        },
+        {
+          "pattern": "emeraldonion.net",
+          "confirmed": 96,
+          "crawl_total": 0
+        },
+        {
+          "pattern": "ovh.net",
+          "confirmed": 94,
+          "crawl_total": 85
+        },
+        {
+          "pattern": "vps.ovh.net",
+          "confirmed": 94,
+          "crawl_total": 61
+        },
+        {
+          "pattern": "vultrusercontent.com",
+          "confirmed": 82,
+          "crawl_total": 101
+        },
+        {
+          "pattern": "infomaniak.ch",
+          "confirmed": 77,
+          "crawl_total": 7
+        },
+        {
+          "pattern": "for-privacy.net",
+          "confirmed": 67,
+          "crawl_total": 0
+        },
+        {
+          "pattern": "linodeusercontent.com",
+          "confirmed": 64,
+          "crawl_total": 82
+        },
+        {
+          "pattern": "ip.linodeusercontent.com",
+          "confirmed": 64,
+          "crawl_total": 82
+        },
+        {
+          "pattern": "relayon.org",
+          "confirmed": 63,
+          "crawl_total": 0
+        }
+      ],
+      "promoted_rules": 73,
+      "rejected_rules": 619,
+      "discovered_anonymizer_ips": 472,
+      "seconds": 30.2
     },
     "rdns_geo_stats": {
       "crawl_records": 1500000,
-      "ptr_records": 257771,
-      "suffixes": 702,
-      "rules_promoted": 36,
-      "rules_rejected": 1710,
+      "ptr_records": 219837,
+      "suffixes": 6424,
+      "rules_promoted": 615,
+      "rules_rejected": 734,
       "rules_by_tier": {
-        "country": 18,
-        "city": 9,
-        "iata": 9
+        "country": 491,
+        "city": 62,
+        "iata": 62
       },
       "rules_by_kind": {
-        "cctld": 18,
-        "spelled_city": 9,
-        "iata": 9
+        "cctld": 491,
+        "spelled_city": 62,
+        "iata": 62
       },
-      "located_ips": 413010,
-      "located_pct_of_ptr": 160.22,
-      "network_verdicts": 7999,
-      "city_verdicts": 1194,
-      "country_verdicts": 6805,
+      "located_ips": 63554,
+      "located_pct_of_ptr": 28.91,
+      "network_verdicts": 17988,
+      "city_verdicts": 637,
+      "country_verdicts": 17351,
       "conflicts": 0,
       "conflicts_with_existing": 0,
-      "corroborations": 7998,
+      "corroborations": 17987,
       "weights": {
         "country": 0.25,
         "region": 0.4,
@@ -416,11 +562,11 @@
         "clli": 0.5,
         "mnemonic": 0.6
       },
-      "seconds": 11.3
+      "seconds": 56.6
     },
     "tor_ingest_stats": {
       "ips": 7401,
-      "at": 1798820882
+      "at": 1798821787
     }
   }
 }
