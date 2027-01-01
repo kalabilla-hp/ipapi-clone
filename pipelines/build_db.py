@@ -280,17 +280,26 @@ CREATE TABLE abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
         return dst.execute("SELECT 1 FROM src.sqlite_master WHERE type='table' AND name=?", (name,)).fetchone() is not None
     if table_exists("meta"):
         dst.execute("INSERT INTO meta SELECT * FROM src.meta")
-    dst.execute("""INSERT INTO whois_v4 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
-        abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
-        FROM src.whois_v4 WHERE (rir IN ('AFRINIC','LACNIC') AND name!='' AND abs(random()) % 5 = 0) OR (abs(random()) % 100 = 0)""")
+    src_whois_n = dst.execute("SELECT COUNT(*) FROM src.whois_v4").fetchone()[0] if table_exists("whois_v4") else 0
+    if src_whois_n <= 200000:
+        # source is already a compact sample: keep all of its WHOIS rows
+        dst.execute("""INSERT INTO whois_v4 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
+            abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
+            FROM src.whois_v4""")
+    else:
+        dst.execute("""INSERT INTO whois_v4 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
+            abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
+            FROM src.whois_v4 WHERE (rir IN ('AFRINIC','LACNIC') AND name!='' AND abs(random()) % 5 = 0) OR (abs(random()) % 100 = 0)""")
     if dst.execute("SELECT COUNT(*) FROM whois_v4").fetchone()[0] < 100:
         dst.execute("""INSERT OR IGNORE INTO whois_v4 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
             abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
             FROM src.whois_v4 LIMIT 5000""")
     if table_exists("whois_v6"):
+        src_v6_n = dst.execute("SELECT COUNT(*) FROM src.whois_v6").fetchone()[0]
+        where_v6 = "" if src_v6_n <= 100000 else " WHERE abs(random()) % 50 = 0"
         dst.execute("""INSERT INTO whois_v6 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
             abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
-            FROM src.whois_v6 WHERE abs(random()) % 50 = 0""")
+            FROM src.whois_v6""" + where_v6)
     if table_exists("asn"):
         dst.execute("INSERT INTO asn SELECT * FROM src.asn")
     if table_exists("bgp_v4"):

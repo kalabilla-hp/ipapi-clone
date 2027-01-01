@@ -223,8 +223,9 @@ jobs:
       - name: Collect committed outputs
         run: |
           mkdir -p data/out data/rdns
-          cp -r artifacts/rdns-outputs/* data/out/ 2>/dev/null || true
+          if [ -d artifacts/rdns-outputs/out ]; then cp -r artifacts/rdns-outputs/out/. data/out/; else cp -r artifacts/rdns-outputs/* data/out/ 2>/dev/null || true; fi
           if [ -f artifacts/rdns-outputs/ipdb.sqlite.gz ]; then cp artifacts/rdns-outputs/ipdb.sqlite.gz data/ipdb.sqlite.gz; fi
+          rm -rf data/out/out data/out/ipdb.sqlite.gz
           cp artifacts/rdns-shard-0/shard_0.stats.json data/out/rdns_shard_0_stats.json 2>/dev/null || true
           cp artifacts/rdns-merged-0/update_merge_stats.json data/out/rdns_update_merge_stats.json 2>/dev/null || true
           cp artifacts/rdns-merged-0/update_0.stats.json data/out/rdns_update_0_stats.json 2>/dev/null || true
