@@ -424,7 +424,14 @@ def step6_crawl_classify(limit: int = 0, workers: int = 8, time_limit: int = 0):
         for ent, url, res, text_len in pool.map(work, todo):
             stats["orgs"] += 1
             key = norm_name(ent["org_name"])
-            verdict = "hosting" if res["is_hosting"] else ("review" if res.get("review") else "business")
+            if res.get("error") == "no_crawl_success":
+                verdict = "aborted"  # no URL candidate / crawl failed -> abort (post limitations)
+            elif res["is_hosting"]:
+                verdict = "hosting"
+            elif res.get("review"):
+                verdict = "review"
+            else:
+                verdict = "business"
             if verdict == "hosting":
                 stats["hosting"] += 1
             elif verdict == "review":
