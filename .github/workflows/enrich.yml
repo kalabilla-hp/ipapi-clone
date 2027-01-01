@@ -40,7 +40,7 @@ jobs:
           python3 pipelines/geo_benchmark.py --demo --study benchmark
           python3 pipelines/geo_benchmark.py --demo --study first
       - name: Rebuild exports + sample DB
-        run: python3 pipelines/build_db.py --sample-db data/ipdb.sqlite
+        run: python3 pipelines/build_db.py --sample-db data/ipdb.sqlite.gz
       - name: Build site
         run: python3 pipelines/build_site.py
       - name: Upload outputs

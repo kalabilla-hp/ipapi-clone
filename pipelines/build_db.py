@@ -211,14 +211,21 @@ def make_sample_db(src_path: Path, dst_path: Path, seed: int = 7):
     """Create a compact committable copy of the database.
 
     Built by ATTACHing the source and INSERT ... SELECTing only the rows that
-    belong in the sample (instead of copying the multi-GB source and deleting
-    96% of it), so it is fast and the output file stays small.
+    belong in the sample. The sample is always built in a temporary file and
+    only then moved/gzipped into place, so src and dst may even be the same
+    path (e.g. --db data/ipdb.sqlite --sample-db data/ipdb.sqlite).
     """
+    src_path = Path(src_path)
+    dst_path = Path(dst_path)
+    gz_target = None
     if str(dst_path).endswith(".gz"):
-        dst_path = Path(str(dst_path)[:-3])
-    if dst_path.exists():
-        dst_path.unlink()
-    dst = sqlite3.connect(str(dst_path))
+        gz_target = dst_path
+        tmp_db = dst_path.with_name(dst_path.name[:-3] + ".sample.tmp")
+    else:
+        tmp_db = dst_path.with_name(dst_path.name + ".sample.tmp")
+    if tmp_db.exists():
+        tmp_db.unlink()
+    dst = sqlite3.connect(str(tmp_db))
     dst.execute("PRAGMA journal_mode=OFF")
     dst.execute("PRAGMA synchronous=OFF")
     dst.executescript("""
@@ -263,10 +270,8 @@ CREATE TABLE abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
     dst.execute("ATTACH DATABASE ? AS src", (str(src_path),))
     def table_exists(name):
         return dst.execute("SELECT 1 FROM src.sqlite_master WHERE type='table' AND name=?", (name,)).fetchone() is not None
-    # meta
     if table_exists("meta"):
         dst.execute("INSERT INTO meta SELECT * FROM src.meta")
-    # whois_v4: all named AFRINIC/LACNIC records + ~2% random sample of the rest
     dst.execute("""INSERT INTO whois_v4 SELECT start,end,rir,netname,name,domain,country,org_handle,abuse_email,
         abuse_name,abuse_address,abuse_phone,created,updated,substr(raw,1,240),source,fetched_at,type,abuser_score,abuser_label
         FROM src.whois_v4 WHERE (rir IN ('AFRINIC','LACNIC') AND name!='' AND abs(random()) % 5 = 0) OR (abs(random()) % 100 = 0)""")
@@ -305,11 +310,15 @@ CREATE TABLE abuse_feeds(feed TEXT PRIMARY KEY, lines INTEGER, ts INTEGER);
     dst.execute("PRAGMA journal_mode=DELETE")
     dst.execute("VACUUM")
     dst.close()
-    gz_path = dst_path.with_suffix(dst_path.suffix + ".gz")
-    with open(dst_path, "rb") as fi, gzip.open(gz_path, "wb", compresslevel=9) as fo:
-        shutil.copyfileobj(fi, fo)
-    log(f"sample db: {dst_path.stat().st_size/1e6:.1f} MB, gz {gz_path.stat().st_size/1e6:.1f} MB")
-    return gz_path
+    if gz_target is not None:
+        with open(tmp_db, "rb") as fi, gzip.open(gz_target, "wb", compresslevel=9) as fo:
+            shutil.copyfileobj(fi, fo)
+        tmp_db.unlink()
+        log(f"sample db: gz {gz_target.stat().st_size/1e6:.1f} MB -> {gz_target}")
+    else:
+        tmp_db.replace(dst_path)
+        log(f"sample db: {dst_path.stat().st_size/1e6:.1f} MB -> {dst_path}")
+    return gz_target or dst_path
 
 
 def main():
