@@ -110,6 +110,7 @@ class GeoData:
         self.name_to_code = {}
         self.airports_by_iata = {}  # iata -> list of (city, country, lat, lon)
         self.cities_by_name = {}    # normalized city name -> list of (city, country, lat, lon)
+        self.us_city_prefix_index = {}  # normalized city prefix (3-6 chars) -> list of (city, lat, lon)
         self._load_countries()
         self._load_airports()
 
@@ -164,6 +165,9 @@ class GeoData:
                     key = re.sub(r"[^a-z]", "", city.lower())
                     if len(key) >= 4:
                         self.cities_by_name.setdefault(key, []).append((city, cc, lat, lon))
+                    if cc == "US" and len(key) >= 3:
+                        for plen in range(3, min(7, len(key) + 1)):
+                            self.us_city_prefix_index.setdefault(key[:plen], []).append((city, lat, lon))
 
     def country_for_tld(self, tld: str):
         return self.name_to_code.get("tld:" + tld.lower())
@@ -253,14 +257,17 @@ def extract_rules_for_suffix(suffix: str, host_tokens: collections.Counter, whoi
         if 5 <= len(tok) <= 8 and tok[-2:] in US_STATES:
             st = tok[-2:]
             prefix = tok[:-2]
-            if not wc or wc == "US":
-                # find cities in that state whose normalized name starts with prefix
+            if (not wc or wc == "US") and len(prefix) >= 3:
+                # CLLI-style <city prefix><2-letter state code>; the prefix
+                # index makes this O(1) instead of scanning every city.
+                seen = set()
                 matches = []
-                for cname, cands in geo.cities_by_name.items():
-                    if len(cname) >= 3 and cname.startswith(prefix):
-                        for city, cc, lat, lon in cands:
-                            if cc == "US" and haversine_km(lat, lon, US_STATES[st][1], US_STATES[st][2]) < 300:
-                                matches.append((city, cc, lat, lon))
+                for city, lat, lon in geo.us_city_prefix_index.get(prefix, []):
+                    if city in seen:
+                        continue
+                    seen.add(city)
+                    if haversine_km(lat, lon, US_STATES[st][1], US_STATES[st][2]) < 300:
+                        matches.append((city, "US", lat, lon))
                 if len(matches) == 1:
                     city, cc, lat, lon = matches[0]
                     promoted.append({"rule": f"{suffix}|{tok}", "kind": "clli", "suffix": suffix,
