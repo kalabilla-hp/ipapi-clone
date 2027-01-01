@@ -1,0 +1,490 @@
+#!/usr/bin/env python3
+"""Hosting provider detection algorithm.
+
+Implements all six steps of the ipapi.is post
+"An Algorithm to Detect Hosting Providers and their IP Ranges" (Sept 2023):
+
+  1. Download a list of the top 1 million domain names (Cloudflare Radar,
+     falling back to the Tranco top-1M list when Radar's public CSV refuses).
+  2. Lookup the IPv4 address for every domain name.
+  3. Clean the obtained IP addresses: drop addresses our database already
+     classifies as hosting; deduplicate -> candidate IP list.
+  4. Obtain WHOIS records (RDAP) for every candidate IP address.
+  5. Parse the WHOIS record and extract the organisation name and domains;
+     filter bad domains, order by frequency, compute name/domain similarity
+     and build candidate organisation URLs.
+  6. Crawl the website and classify the website text. Confident hosting
+     classifications promote the organisation's WHOIS networks into the
+     hosting_ranges table; indecisive scores go to a human review list.
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import ipaddress
+import json
+import re
+import socket
+import sys
+import time
+import urllib.request
+import zipfile
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import (  # noqa: E402
+    BAD_DOMAINS, DATA, UA, WORK, classify_org_type, db_connect, domain_similarity,
+    email_domains, http_get, int_to_ip, ip_to_int, is_bad_domain, log, meta_set,
+    norm_name, pick_org_domain, range_to_cidrs,
+)
+from ipdb import insert_hosting_range, lookup_asn, lookup_bgp_v4, lookup_cloud_v4, lookup_whois_v4  # noqa: E402
+from rdap import rdap_lookup  # noqa: E402
+from textclass import classify_text, crawl_html, extract_text  # noqa: E402
+
+TOP1M = WORK / "top1m.txt"
+RESOLVED = WORK / "resolved.jsonl"
+CANDIDATES = WORK / "candidates.json"
+CAND_WHOIS = WORK / "candidate_whois.jsonl"
+URL_CANDS = WORK / "url_candidates.jsonl"
+CRAWL_RESULTS = WORK / "crawl_results.jsonl"
+OUT_DIR = DATA / "out"
+OUT_TSV = OUT_DIR / "classifiedHostingProviders.tsv"
+REVIEW_TSV = OUT_DIR / "hosting_review.tsv"
+
+RADAR_URLS = [
+    "https://radar.cloudflare.com/domains?format=csv",
+    "https://radar.cloudflare.com/ranking/top-domains.csv",
+]
+TRANCO_URL = "https://tranco-list.eu/top-1m.csv.zip"
+
+
+# ---------------------------------------------------------------- step 1
+def step1_domains(limit: int = 0):
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    if TOP1M.exists() and TOP1M.stat().st_size > 0:
+        n = sum(1 for _ in open(TOP1M))
+        if not limit or n >= min(limit, 1000000):
+            log(f"step1: using cached {TOP1M} ({n} domains)")
+            return n
+    domains = []
+    source = ""
+    for url in RADAR_URLS:
+        try:
+            raw = http_get(url, timeout=60, cache=False)
+            txt = raw.decode("utf-8", "replace")
+            if txt.lstrip().startswith("<"):
+                raise ValueError("html response")
+            for line in txt.splitlines():
+                parts = [p.strip() for p in line.split(",")]
+                if not parts:
+                    continue
+                cand = parts[-1] if len(parts) > 1 and parts[0].isdigit() else parts[0]
+                if "." in cand and " " not in cand:
+                    domains.append(cand.lower())
+            if domains:
+                source = url
+                break
+        except Exception as exc:  # noqa: BLE001
+            log(f"step1: Cloudflare Radar source unavailable ({url}: {exc})")
+    if not domains:
+        log(f"step1: falling back to Tranco top-1M ({TRANCO_URL})")
+        raw = http_get(TRANCO_URL, timeout=180, cache=False)
+        zf = zipfile.ZipFile(io.BytesIO(raw))
+        name = zf.namelist()[0]
+        with zf.open(name) as fh:
+            for line in io.TextIOWrapper(fh, encoding="utf-8", errors="replace"):
+                parts = line.strip().split(",")
+                if len(parts) >= 2 and "." in parts[1]:
+                    domains.append(parts[1].lower())
+        source = TRANCO_URL
+    seen = set()
+    uniq = []
+    for d in domains:
+        if d not in seen:
+            seen.add(d)
+            uniq.append(d)
+    if limit:
+        uniq = uniq[:limit]
+    TOP1M.write_text("\n".join(uniq) + "\n")
+    meta_set(db_connect(), "hosting_top1m_source", source)
+    log(f"step1: wrote {len(uniq)} domains from {source}")
+    return len(uniq)
+
+
+# ---------------------------------------------------------------- step 2
+def _resolve(domain: str):
+    try:
+        return domain, socket.gethostbyname(domain), None
+    except socket.gaierror as exc:
+        return domain, None, str(exc)
+
+
+def step2_resolve(limit: int = 0, workers: int = 64, time_limit: int = 0):
+    if not TOP1M.exists():
+        step1_domains(0)
+    domains = [d.strip() for d in TOP1M.read_text().splitlines() if d.strip()]
+    if limit:
+        domains = domains[:limit]
+    done = set()
+    if RESOLVED.exists():
+        for line in open(RESOLVED):
+            try:
+                done.add(json.loads(line)["domain"])
+            except Exception:  # noqa: BLE001
+                pass
+    todo = [d for d in domains if d not in done]
+    log(f"step2: resolving {len(todo)} domains ({len(done)} already done), workers={workers}")
+    t0 = time.time()
+    n = 0
+    with open(RESOLVED, "a") as out, ThreadPoolExecutor(max_workers=workers) as pool:
+        for domain, ip, err in pool.map(_resolve, todo):
+            out.write(json.dumps({"domain": domain, "ip": ip, "error": err}) + "\n")
+            n += 1
+            if n % 5000 == 0:
+                out.flush()
+                log(f"  resolved {n}/{len(todo)} ({time.time()-t0:.0f}s)")
+            if time_limit and time.time() - t0 > time_limit:
+                log(f"step2: time limit reached after {n} lookups")
+                break
+    out_n = sum(1 for _ in open(RESOLVED))
+    log(f"step2: done, {out_n} total resolved entries")
+    return out_n
+
+
+# ---------------------------------------------------------------- step 3
+def is_known_hosting(con, ip: int) -> bool:
+    if lookup_cloud_v4(con, ip):
+        return True
+    row = con.execute("SELECT 1 FROM hosting_ranges WHERE start<=? AND end>=? LIMIT 1", (ip, ip)).fetchone()
+    if row:
+        return True
+    w = lookup_whois_v4(con, ip)
+    if w and w.get("type") == "hosting":
+        return True
+    bgp = lookup_bgp_v4(con, ip)
+    if bgp:
+        asn = lookup_asn(con, bgp["asn"])
+        if asn and asn.get("type") == "hosting":
+            return True
+    return False
+
+
+def step3_clean():
+    """Remove IPs already classified as hosting, dedupe -> candidate IP list."""
+    con = db_connect()
+    seen = set()
+    resolved = 0
+    hosts_removed = 0
+    cands = []
+    for line in open(RESOLVED):
+        try:
+            r = json.loads(line)
+        except Exception:  # noqa: BLE001
+            continue
+        ip = r.get("ip")
+        if not ip:
+            continue
+        try:
+            n = ip_to_int(ip)
+        except Exception:  # noqa: BLE001
+            continue
+        resolved += 1
+        if n in seen:
+            continue
+        seen.add(n)
+        if is_known_hosting(con, n):
+            hosts_removed += 1
+            continue
+        cands.append({"ip": ip, "ip_int": n, "domain": r.get("domain")})
+    CANDIDATES.write_text(json.dumps(cands))
+    stats = {"resolved": resolved, "unique_ips": len(seen),
+             "already_hosting": hosts_removed, "candidates": len(cands)}
+    meta_set(con, "hosting_step3_stats", stats)
+    log("step3:", stats)
+    return stats
+
+
+# ---------------------------------------------------------------- step 4
+def _whois_candidate(ip_str: str):
+    rec, err = rdap_lookup(ip_str)
+    return ip_str, rec, err
+
+
+def store_rdap(con, ip_str: str, rec: dict):
+    now = int(time.time())
+    rir = "ARIN"
+    try:
+        from rdap import rdap_url_for
+        url = rdap_url_for(ip_str) or ""
+        for k, v in (("arin", "ARIN"), ("ripe", "RIPE"), ("apnic", "APNIC"), ("lacnic", "LACNIC"), ("afrinic", "AFRINIC")):
+            if k in url:
+                rir = v
+    except Exception:  # noqa: BLE001
+        pass
+    s, e = ip_to_int(rec["start"]), ip_to_int(rec["end"])
+    con.execute(
+        """INSERT INTO whois_v4(start,end,rir,netname,name,domain,country,org_handle,
+           abuse_email,abuse_name,abuse_address,abuse_phone,created,updated,raw,source,fetched_at)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+           ON CONFLICT(start,end,rir) DO UPDATE SET
+             netname=excluded.netname, name=excluded.name, domain=excluded.domain,
+             country=excluded.country, org_handle=excluded.org_handle,
+             abuse_email=excluded.abuse_email, abuse_name=excluded.abuse_name,
+             abuse_address=excluded.abuse_address, abuse_phone=excluded.abuse_phone,
+             created=excluded.created, updated=excluded.updated, raw=excluded.raw,
+             source=excluded.source, fetched_at=excluded.fetched_at""",
+        (s, e, rir, rec.get("netname", ""), rec.get("name", ""), rec.get("domain", ""),
+         (rec.get("country") or "")[:2], rec.get("org_handle", ""), rec.get("abuse_email", ""),
+         rec.get("abuse_name", ""), rec.get("abuse_address", ""), rec.get("abuse_phone", ""),
+         rec.get("created", ""), rec.get("updated", ""), rec.get("raw", "")[:1200], "rdap", now))
+    return s, e
+
+
+def step4_whois(limit: int = 0, workers: int = 4, time_limit: int = 0):
+    con = db_connect()
+    if not CANDIDATES.exists():
+        step3_clean()
+    cands = json.loads(CANDIDATES.read_text())
+    done = set()
+    if CAND_WHOIS.exists():
+        for line in open(CAND_WHOIS):
+            try:
+                done.add(json.loads(line)["ip"])
+            except Exception:  # noqa: BLE001
+                pass
+    todo = [c for c in cands if c["ip"] not in done]
+    if limit:
+        todo = todo[:limit]
+    log(f"step4: WHOIS/RDAP for {len(todo)} candidate IPs ({len(done)} done), workers={workers}")
+    t0 = time.time()
+    n = ok = 0
+    with open(CAND_WHOIS, "a") as out, ThreadPoolExecutor(max_workers=workers) as pool:
+        for ip_str, rec, err in pool.map(_whois_candidate, [c["ip"] for c in todo]):
+            entry = {"ip": ip_str, "error": err}
+            if rec and rec.get("start") and rec.get("end"):
+                try:
+                    s, e = store_rdap(con, ip_str, rec)
+                    entry.update({
+                        "start": rec["start"], "end": rec["end"], "netname": rec.get("netname", ""),
+                        "org_name": rec.get("name", ""), "country": rec.get("country", ""),
+                        "domain": rec.get("domain", ""), "abuse_email": rec.get("abuse_email", ""),
+                        "raw": rec.get("raw", ""),
+                    })
+                    ok += 1
+                except Exception as exc:  # noqa: BLE001
+                    entry["error"] = f"store:{exc}"
+            out.write(json.dumps(entry) + "\n")
+            n += 1
+            if n % 50 == 0:
+                out.flush(); con.commit()
+                log(f"  whois {n}/{len(todo)} ok={ok} ({time.time()-t0:.0f}s)")
+            if time_limit and time.time() - t0 > time_limit:
+                log(f"step4: time limit reached after {n}")
+                break
+    con.commit()
+    log(f"step4: done n={n} ok={ok}")
+    return {"lookups": n, "ok": ok}
+
+
+# ---------------------------------------------------------------- step 5
+def filter_bad_domains(domains):
+    out = []
+    for d in domains:
+        d = d.lower().strip(".")
+        if is_bad_domain(d):
+            continue
+        if d in BAD_DOMAINS:
+            continue
+        if any(x in d for x in ("noreply", "no-reply", "abuse@", "hostmaster", "postmaster")):
+            continue
+        out.append(d)
+    return out
+
+
+def sort_by_domain_frequency(domains):
+    c = Counter(domains)
+    return [d for d, _ in sorted(c.items(), key=lambda kv: (-kv[1], len(kv[0])))]
+
+
+def build_url_candidates(org_name: str, raw: str, explicit_domain: str = "", abuse_email: str = ""):
+    """Step 5: extract domains, filter, order by frequency, check similarity."""
+    domains = []
+    if explicit_domain:
+        domains.append(explicit_domain.lower())
+    if abuse_email:
+        domains.extend(email_domains(abuse_email))
+    domains.extend(email_domains(raw))
+    # URLs mentioned in remarks/descr
+    for m in re.finditer(r"(?:https?://|www\.)([a-z0-9.\-]+\.[a-z]{2,})", raw or "", re.I):
+        domains.append(m.group(1).lower())
+    filtered = filter_bad_domains(domains)
+    ranked = sort_by_domain_frequency(filtered)
+    urls = []
+    for d in ranked:
+        sim = domain_similarity(d, org_name)
+        if sim >= 0.45:
+            urls.append({"domain": d, "url": f"https://{d}", "similarity": sim})
+            urls.append({"domain": d, "url": f"https://www.{d}", "similarity": sim})
+        if len(urls) >= 4:
+            break
+    return urls, ranked
+
+
+def step5_url_candidates():
+    """Group candidate WHOIS records by organisation and build URL candidates."""
+    if not CAND_WHOIS.exists():
+        log("step5: no candidate_whois.jsonl yet")
+        return 0
+    by_org: dict[str, dict] = {}
+    for line in open(CAND_WHOIS):
+        try:
+            r = json.loads(line)
+        except Exception:  # noqa: BLE001
+            continue
+        if not r.get("org_name"):
+            continue
+        key = norm_name(r["org_name"])
+        ent = by_org.setdefault(key, {"org_name": r["org_name"], "country": r.get("country", ""),
+                                      "raw": r.get("raw", ""), "domain": r.get("domain", ""),
+                                      "abuse_email": r.get("abuse_email", ""), "ips": [], "ranges": set()})
+        ent["ips"].append(r["ip"])
+        ent["ranges"].add((r["start"], r["end"]))
+        if r.get("raw") and len(r["raw"]) > len(ent["raw"]):
+            ent["raw"] = r["raw"]
+        if not ent["domain"] and r.get("domain"):
+            ent["domain"] = r["domain"]
+    con = db_connect()
+    cached = {row[0]: (row[1], row[2]) for row in con.execute("SELECT name_norm,type,domain FROM org_types")}
+    n = 0
+    with open(URL_CANDS, "w") as out:
+        for key, ent in by_org.items():
+            if key in cached:
+                continue  # already classified earlier
+            urls, ranked = build_url_candidates(ent["org_name"], ent["raw"], ent["domain"], ent["abuse_email"])
+            # Also consider the org's WHOIS records in our DB (bulk dumps) for more emails.
+            row = con.execute(
+                "SELECT raw, abuse_email, domain FROM whois_v4 WHERE lower(name)=lower(?) LIMIT 3",
+                (ent["org_name"],)).fetchall()
+            for raw, abuse, dom in row:
+                u2, _ = build_url_candidates(ent["org_name"], raw or "", dom or "", abuse or "")
+                for u in u2:
+                    if u not in urls:
+                        urls.append(u)
+            ent_out = dict(ent)
+            ent_out["ranges"] = sorted(ent_out["ranges"])
+            ent_out["url_candidates"] = urls[:4]
+            ent_out["domains_ranked"] = ranked[:5]
+            out.write(json.dumps(ent_out) + "\n")
+            n += 1
+    log(f"step5: {n} organisations with URL candidates")
+    return n
+
+
+# ---------------------------------------------------------------- step 6
+def step6_crawl_classify(limit: int = 0, workers: int = 8, time_limit: int = 0):
+    if not URL_CANDS.exists():
+        log("step6: no url_candidates.jsonl")
+        return {}
+    con = db_connect()
+    entries = [json.loads(line) for line in open(URL_CANDS) if line.strip()]
+    done_keys = set()
+    if CRAWL_RESULTS.exists():
+        for line in open(CRAWL_RESULTS):
+            try:
+                done_keys.add(json.loads(line)["org_norm"])
+            except Exception:  # noqa: BLE001
+                pass
+    todo = [e for e in entries if norm_name(e["org_name"]) not in done_keys]
+    if limit:
+        todo = todo[:limit]
+    log(f"step6: crawling/classifying {len(todo)} organisations, workers={workers}")
+    t0 = time.time()
+
+    def work(ent):
+        urls = [u["url"] for u in ent.get("url_candidates", [])]
+        for url in urls:
+            html, err = crawl_html(url)
+            if not html:
+                continue
+            text = extract_text(html)
+            res = classify_text(text)
+            return ent, url, res, len(text)
+        return ent, None, {"is_hosting": False, "score": 0.0, "hits": [], "review": True,
+                           "error": "no_crawl_success"}, 0
+
+    stats = {"orgs": 0, "hosting": 0, "review": 0, "not_hosting": 0, "failed": 0, "promoted_ranges": 0}
+    now = int(time.time())
+    with open(CRAWL_RESULTS, "a") as out, open(OUT_TSV, "a") as tsv, open(REVIEW_TSV, "a") as review, \
+            ThreadPoolExecutor(max_workers=workers) as pool:
+        for ent, url, res, text_len in pool.map(work, todo):
+            stats["orgs"] += 1
+            key = norm_name(ent["org_name"])
+            verdict = "hosting" if res["is_hosting"] else ("review" if res.get("review") else "business")
+            if verdict == "hosting":
+                stats["hosting"] += 1
+            elif verdict == "review":
+                stats["review"] += 1
+            elif res.get("error"):
+                stats["failed"] += 1
+            else:
+                stats["not_hosting"] += 1
+            rec = {"org_norm": key, "org_name": ent["org_name"], "url": url, "verdict": verdict,
+                   "score": res["score"], "hits": res["hits"][:10], "error": res.get("error", ""),
+                   "country": ent.get("country", ""), "domain": ent.get("domains_ranked", [""])[0] if ent.get("domains_ranked") else ""}
+            out.write(json.dumps(rec) + "\n")
+            out.flush()
+            if verdict in ("hosting", "business"):
+                con.execute("""INSERT INTO org_types(name_norm,type,domain,source,score) VALUES(?,?,?,?,?)
+                               ON CONFLICT(name_norm) DO UPDATE SET type=excluded.type, domain=excluded.domain,
+                               source=excluded.source, score=excluded.score""",
+                            (key, verdict, rec["domain"], "hosting-detect", res["score"]))
+            if verdict == "hosting":
+                # Promote every known WHOIS network of this organisation.
+                rows = con.execute(
+                    "SELECT start,end,rir FROM whois_v4 WHERE lower(name)=lower(?) OR lower(trim(name))=?",
+                    (ent["org_name"], ent["org_name"].lower())).fetchall()
+                ranges = set(tuple(x) for x in ent.get("ranges", []))
+                for s, e, _ in rows:
+                    ranges.add((s, e))
+                for s, e in ranges:
+                    for cidr in range_to_cidrs(s, e):
+                        insert_hosting_range(con, s, e, ent["org_name"], rec["domain"], "hosting-detect", 0.9)
+                        tsv.write(f"{s}\t{e}\t{cidr}\t{ent['org_name']}\t{rec['domain']}\t{url}\t{res['score']:.1f}\t{ent.get('country','')}\n")
+                        stats["promoted_ranges"] += 1
+                        break
+            elif verdict == "review":
+                review.write(f"{ent['org_name']}\t{url or ''}\t{res['score']:.1f}\t{json.dumps(res['hits'][:6])}\n")
+            con.commit()
+            if time_limit and time.time() - t0 > time_limit:
+                log(f"step6: time limit reached after {stats['orgs']}")
+                break
+    meta_set(con, "hosting_step6_stats", stats)
+    log("step6:", stats)
+    return stats
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--step", default="all", choices=["1", "2", "3", "4", "5", "6", "all"])
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--workers", type=int, default=0)
+    ap.add_argument("--time-limit", type=int, default=0)
+    args = ap.parse_args()
+    if args.step in ("1", "all"):
+        step1_domains(args.limit)
+    if args.step in ("2", "all"):
+        step2_resolve(args.limit, args.workers or 64, args.time_limit)
+    if args.step in ("3", "all"):
+        step3_clean()
+    if args.step in ("4", "all"):
+        step4_whois(args.limit, args.workers or 4, args.time_limit)
+    if args.step in ("5", "all"):
+        step5_url_candidates()
+    if args.step in ("6", "all"):
+        step6_crawl_classify(args.limit, args.workers or 8, args.time_limit)
+
+
+if __name__ == "__main__":
+    main()

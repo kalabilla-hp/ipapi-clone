@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""VPN and Tor ground truth + rDNS purity learning.
+
+Covers the VPN/Tor parts of the ipapi.is posts:
+  * "Systematically detecting VPN Services" - VPN exit node enumeration is
+    implemented in vpn_enumerate.py (connect to every region, record the exit
+    IP). Because GitHub Actions runners cannot hold VPN subscriptions, this
+    module additionally ingests provider-published server lists (Mullvad,
+    NordVPN public APIs) as confirmed VPN ground truth, and the Tor consensus
+    (Onionoo + bulk exit list) for Tor relays/exits.
+  * "Crawling the complete IPv4 reverse DNS space" - "VPN and Tor: Learning
+    From Ground Truth, Not Grepping for vpn": resolve PTR records of confirmed
+    exit IPs, find candidate rDNS patterns, compute the purity score over the
+    full crawl (fraction of all IPs carrying the pattern that are confirmed
+    VPN/Tor), promote high-purity rules, reject low-purity ones (a hosting
+    provider with thousands of VPN exits among 159,000 unrelated servers scores
+    ~0.04 and is rejected; a dedicated exit domain scores near 1.0).
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import (  # noqa: E402
+    DATA, db_connect, http_json, int_to_ip, ip_to_int, log, meta_set,
+)
+import rdnsz  # noqa: E402
+
+OUT = DATA / "out"
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS tor_exits(
+  ip INTEGER PRIMARY KEY, last_seen INTEGER, nickname TEXT, country TEXT, as_name TEXT, is_exit INTEGER DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS rdns_anonymizer_ips(
+  ip INTEGER PRIMARY KEY, rule TEXT, kind TEXT, ts INTEGER
+);
+"""
+
+VPN_PROVIDER_META = {
+    "Mullvad": {"url": "https://mullvad.net"},
+    "NordVPN": {"url": "https://nordvpn.com"},
+    "ProtonVPN": {"url": "https://protonvpn.com"},
+    "ExpressVPN": {"url": "https://expressvpn.com"},
+    "IPVanish": {"url": "https://www.ipvanish.com"},
+    "Surfshark": {"url": "https://surfshark.com"},
+}
+
+
+# ---------------------------------------------------------------------------
+# Tor
+# ---------------------------------------------------------------------------
+def ingest_tor(con):
+    now = int(time.time())
+    rows = {}
+    # Exit list: confirmed exit relays.
+    try:
+        from common import http_get
+        txt = http_get("https://check.torproject.org/torbulkexitlist", cache=False).decode()
+        n_exit = 0
+        for line in txt.splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            try:
+                ip = ip_to_int(line)
+            except Exception:  # noqa: BLE001
+                continue
+            rows[ip] = [ip, now, "", "", "", 1]
+            n_exit += 1
+        log(f"tor: {n_exit} exit addresses from torbulkexitlist")
+    except Exception as exc:  # noqa: BLE001
+        log(f"tor exit list failed: {exc}")
+    # Onionoo: all running relays (exit + non-exit relays), with metadata.
+    try:
+        d = http_json("https://onionoo.torproject.org/details?type=relay&running=true"
+                      "&fields=or_addresses,nickname,country,as_name,flags", timeout=120, cache=False)
+        n_relays = 0
+        for rel in d.get("relays", []):
+            flags = rel.get("flags", [])
+            is_exit = 1 if "Exit" in flags else 0
+            for addr in rel.get("or_addresses", []):
+                host = addr.rsplit(":", 1)[0].strip("[]")
+                if ":" in host:
+                    continue  # IPv6
+                try:
+                    ip = ip_to_int(host)
+                except Exception:  # noqa: BLE001
+                    continue
+                if ip in rows:
+                    rows[ip][5] = max(rows[ip][5], is_exit)
+                else:
+                    rows[ip] = [ip, now, rel.get("nickname", ""), (rel.get("country") or "").lower(),
+                                rel.get("as_name", ""), is_exit]
+                n_relays += 1
+        log(f"tor: {n_relays} relay addresses from onionoo")
+    except Exception as exc:  # noqa: BLE001
+        log(f"tor onionoo failed: {exc}")
+    con.executemany(
+        """INSERT INTO tor_exits(ip,last_seen,nickname,country,as_name,is_exit) VALUES(?,?,?,?,?,?)
+           ON CONFLICT(ip) DO UPDATE SET last_seen=excluded.last_seen,
+             nickname=CASE WHEN excluded.nickname!='' THEN excluded.nickname ELSE tor_exits.nickname END,
+             country=CASE WHEN excluded.country!='' THEN excluded.country ELSE tor_exits.country END,
+             as_name=CASE WHEN excluded.as_name!='' THEN excluded.as_name ELSE tor_exits.as_name END,
+             is_exit=MAX(tor_exits.is_exit, excluded.is_exit)""", rows.values())
+    con.commit()
+    n = con.execute("SELECT COUNT(*) FROM tor_exits").fetchone()[0]
+    meta_set(con, "tor_ingest_stats", {"ips": n, "at": now})
+    log(f"tor: {n} unique relay/exit IPs in DB")
+    return n
+
+
+# ---------------------------------------------------------------------------
+# VPN provider server lists (confirmed ground truth, no subscription needed)
+# ---------------------------------------------------------------------------
+def ingest_mullvad(con):
+    now_ms = int(time.time() * 1000)
+    d = http_json("https://api.mullvad.net/www/relays/all/", cache=False)
+    rows = []
+    for r in d:
+        ip = r.get("ipv4_addr_in")
+        if not ip or not r.get("active", True):
+            continue
+        try:
+            n = ip_to_int(ip)
+        except Exception:  # noqa: BLE001
+            continue
+        rows.append((n, n, "Mullvad", VPN_PROVIDER_META["Mullvad"]["url"], "vpn_server", now_ms,
+                     r.get("city_name", "") or r.get("country_name", ""), (r.get("country_code") or "").upper(),
+                     r.get("city_name", ""), None, None, r.get("fqdn", "")))
+    con.executemany(
+        """INSERT INTO vpn_exits(start,end,service,url,type,last_seen,region,country_code,city,lat,lon,hostname)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+           ON CONFLICT(start,end,service) DO UPDATE SET last_seen=excluded.last_seen, hostname=excluded.hostname""", rows)
+    con.commit()
+    log(f"vpn: Mullvad {len(rows)} servers")
+    return len(rows)
+
+
+def ingest_nordvpn(con):
+    now_ms = int(time.time() * 1000)
+    rows = []
+    offset = 0
+    limit = 8000
+    while True:
+        url = f"https://api.nordvpn.com/v1/servers?limit={limit}&offset={offset}"
+        try:
+            d = http_json(url, timeout=120, cache=False)
+        except Exception as exc:  # noqa: BLE001
+            log(f"nordvpn page {offset} failed: {exc}")
+            break
+        if not d:
+            break
+        for s in d:
+            ip = s.get("station")
+            if not ip:
+                continue
+            try:
+                n = ip_to_int(ip)
+            except Exception:  # noqa: BLE001
+                continue
+            locs = s.get("locations") or [{}]
+            loc = locs[0]
+            country = (loc.get("country") or {})
+            city = (loc.get("city") or {})
+            rows.append((n, n, "NordVPN", VPN_PROVIDER_META["NordVPN"]["url"], "vpn_server", now_ms,
+                         s.get("name", ""), (country.get("code") or "").upper(),
+                         city.get("name", ""), loc.get("latitude"), loc.get("longitude"),
+                         s.get("hostname", "")))
+        offset += len(d)
+        if len(d) < limit or offset > 200000:
+            break
+    con.executemany(
+        """INSERT INTO vpn_exits(start,end,service,url,type,last_seen,region,country_code,city,lat,lon,hostname)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+           ON CONFLICT(start,end,service) DO UPDATE SET last_seen=excluded.last_seen, region=excluded.region,
+             country_code=excluded.country_code, city=excluded.city, lat=excluded.lat, lon=excluded.lon,
+             hostname=excluded.hostname""", rows)
+    con.commit()
+    log(f"vpn: NordVPN {len(rows)} servers")
+    return len(rows)
+
+
+def ingest_import_csv(con, path: str, service: str = "Imported"):
+    """Import enumerated exit nodes produced by vpn_enumerate.py (JSON)."""
+    data = json.loads(Path(path).read_text())
+    rows = []
+    now_ms = int(time.time() * 1000)
+    url = VPN_PROVIDER_META.get(service, {}).get("url", "")
+    for region, observations in data.items():
+        for obs in observations:
+            ip = obs[0] if isinstance(obs, list) else obs
+            ts = int((obs[1] if isinstance(obs, list) and len(obs) > 1 else time.time()) * 1000)
+            try:
+                n = ip_to_int(ip)
+            except Exception:  # noqa: BLE001
+                continue
+            rows.append((n, n, service, url, "exit_node", max(ts, now_ms - 1000), region, "", "", None, None, ""))
+    con.executemany(
+        """INSERT INTO vpn_exits(start,end,service,url,type,last_seen,region,country_code,city,lat,lon,hostname)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+           ON CONFLICT(start,end,service) DO UPDATE SET last_seen=excluded.last_seen, region=excluded.region""", rows)
+    con.commit()
+    log(f"vpn: imported {len(rows)} enumerated exit observations for {service}")
+    return len(rows)
+
+
+# ---------------------------------------------------------------------------
+# Purity learner over the rDNS crawl
+# ---------------------------------------------------------------------------
+def pattern_of(hostname: str) -> list[str]:
+    """Candidate rDNS patterns for a hostname.
+
+    The blog's learner looks for "dedicated exit domains" vs "shared
+    infrastructure": the registrable suffix (last 2 labels) and the last 3
+    labels are the natural candidate patterns.
+    """
+    h = hostname.lower().strip(".")
+    labels = h.split(".")
+    out = []
+    if len(labels) >= 2:
+        out.append(".".join(labels[-2:]))
+    if len(labels) >= 3:
+        out.append(".".join(labels[-3:]))
+    return out
+
+
+def learn_purity(con, shards: list[str], min_purity: float = 0.9, min_confirmed: int = 3,
+                 max_records: int = 0):
+    """Learn rDNS patterns from confirmed VPN/Tor exits over the crawl."""
+    t0 = time.time()
+    now = int(time.time())
+    # Ground truth set
+    gt = {}  # ip -> kind
+    for (ip,) in con.execute("SELECT ip FROM tor_exits"):
+        gt[ip] = "tor"
+    for s, e, svc in con.execute("SELECT start,end,service FROM vpn_exits"):
+        if e - s > 4096:
+            continue
+        for ip in range(s, e + 1):
+            gt.setdefault(ip, "vpn")
+    log(f"purity: {len(gt)} confirmed VPN/Tor ground-truth IPs")
+
+    # First pass: collect PTR hostnames of ground-truth IPs and pattern counts
+    # over the full crawl.
+    gt_hosts = {}       # ip -> hostname (from crawl)
+    pattern_total = collections.Counter()
+    pattern_gt = collections.defaultdict(set)
+    gt_with_ptr = 0
+    gt_tor_total = sum(1 for v in gt.values() if v == "tor")
+    gt_vpn_total = sum(1 for v in gt.values() if v == "vpn")
+    total_ptr = 0
+    records = 0
+    for path in shards:
+        for ip, status, host, fcr in rdnsz.iter_records(path):
+            records += 1
+            if status != "has_ptr" or not host:
+                continue
+            total_ptr += 1
+            pats = pattern_of(host)
+            for p in pats:
+                pattern_total[p] += 1
+            if ip in gt:
+                gt_with_ptr += 1
+                gt_hosts[ip] = host
+                for p in pats:
+                    pattern_gt[p].add(ip)
+            if max_records and records >= max_records:
+                break
+        if max_records and records >= max_records:
+            break
+
+    # Evaluate candidate patterns
+    promoted, rejected = [], []
+    for pat, confirmed in pattern_gt.items():
+        n_conf = len(confirmed)
+        total = pattern_total.get(pat, 0)
+        if total == 0:
+            continue
+        purity = n_conf / total
+        entry = {"rule": pat, "confirmed": n_conf, "total": total, "purity": round(purity, 4)}
+        if n_conf >= min_confirmed and purity >= min_purity:
+            promoted.append(entry)
+        elif n_conf >= 1:
+            rejected.append(entry)
+    promoted.sort(key=lambda x: (-x["purity"], -x["confirmed"]))
+    rejected.sort(key=lambda x: -x["purity"])
+
+    con.execute("DELETE FROM rdnz_rules WHERE kind='anonymizer'")
+    for p in promoted:
+        kind = "tor" if sum(1 for ip in pattern_gt[p["rule"]] if gt.get(ip) == "tor") >= p["confirmed"] / 2 else "vpn"
+        con.execute(
+            """INSERT INTO rdnz_rules(rule,kind,suffix,target_country,target_region,target_city,lat,lon,
+               ip_count,purity,promoted,created) VALUES(?,?,?,?,?,?,?,?,?,?,1,?)""",
+            (p["rule"], f"anonymizer_{kind}", p["rule"], "", "", "", None, None, p["total"], p["purity"], now))
+    con.commit()
+
+    # Second pass: discover anonymizer IPs matching promoted rules that the
+    # ground truth did not contain yet.
+    promoted_rules = {p["rule"] for p in promoted}
+    discovered = []
+    if promoted_rules:
+        for path in shards:
+            for ip, status, host, fcr in rdnsz.iter_records(path):
+                if status != "has_ptr" or not host:
+                    continue
+                pats = pattern_of(host)
+                hit = next((p for p in pats if p in promoted_rules), None)
+                if hit and ip not in gt:
+                    discovered.append((ip, hit, "vpn" if "vpn" in hit.lower() or "mullvad" in hit.lower() or "nord" in hit.lower() else "tor", now))
+        con.executemany("INSERT OR REPLACE INTO rdns_anonymizer_ips(ip,rule,kind,ts) VALUES(?,?,?,?)", discovered)
+        con.commit()
+
+    stats = {
+        "ground_truth_ips": len(gt),
+        "ground_truth_tor": gt_tor_total,
+        "ground_truth_vpn": gt_vpn_total,
+        "crawl_records": records,
+        "crawl_ptr_records": total_ptr,
+        "gt_with_ptr": gt_with_ptr,
+        "gt_ptr_coverage_pct": round(100.0 * gt_with_ptr / len(gt), 2) if gt else 0,
+        "vpn_gt_ptr_pct": round(100.0 * sum(1 for ip in gt_hosts if gt.get(ip) == "vpn") / gt_vpn_total, 2) if gt_vpn_total else 0,
+        "tor_gt_ptr_pct": round(100.0 * sum(1 for ip in gt_hosts if gt.get(ip) == "tor") / gt_tor_total, 2) if gt_tor_total else 0,
+        "candidate_patterns": len(pattern_gt),
+        "promoted_rules": len(promoted),
+        "rejected_rules": len(rejected),
+        "discovered_anonymizer_ips": len(discovered),
+        "promoted": promoted[:100],
+        "rejected_top": rejected[:30],
+        "seconds": round(time.time() - t0, 1),
+    }
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "rdns_purity.json").write_text(json.dumps(stats, indent=2))
+    meta_set(con, "rdns_purity_stats", {k: v for k, v in stats.items() if k not in ("promoted", "rejected_top")})
+    log("purity stats:", json.dumps({k: stats[k] for k in ("ground_truth_ips", "gt_with_ptr", "gt_ptr_coverage_pct",
+        "candidate_patterns", "promoted_rules", "rejected_rules", "discovered_anonymizer_ips", "seconds")}))
+    return stats
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", default="ingest", choices=["ingest", "learn", "all"])
+    ap.add_argument("--shards", nargs="*", default=[])
+    ap.add_argument("--min-purity", type=float, default=0.9)
+    ap.add_argument("--min-confirmed", type=int, default=3)
+    ap.add_argument("--max-records", type=int, default=0)
+    ap.add_argument("--import-json", default="")
+    ap.add_argument("--import-service", default="Imported")
+    ap.add_argument("--db", default=None)
+    args = ap.parse_args()
+    con = db_connect(args.db)
+    con.executescript(SCHEMA)
+    if args.mode in ("ingest", "all"):
+        ingest_tor(con)
+        try:
+            ingest_mullvad(con)
+        except Exception as exc:  # noqa: BLE001
+            log(f"mullvad failed: {exc}")
+        try:
+            ingest_nordvpn(con)
+        except Exception as exc:  # noqa: BLE001
+            log(f"nordvpn failed: {exc}")
+        if args.import_json:
+            ingest_import_csv(con, args.import_json, args.import_service)
+    if args.mode in ("learn", "all"):
+        paths = []
+        for s in args.shards:
+            p = Path(s)
+            if p.is_dir():
+                paths.extend(sorted(str(x) for x in p.glob("*.rdnsz")))
+            else:
+                paths.append(str(p))
+        learn_purity(con, paths, args.min_purity, args.min_confirmed, args.max_records)
+    con.close()
+
+
+if __name__ == "__main__":
+    main()

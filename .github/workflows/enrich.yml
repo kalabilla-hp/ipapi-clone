@@ -1,0 +1,62 @@
+name: Enrichment (VPN/Tor, abuser feeds, signup analysis, benchmark)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "29 6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: enrich
+  cancel-in-progress: false
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install zstandard
+      - name: Prepare database
+        run: |
+          if [ -f data/ipdb.sqlite.gz ]; then gzip -dc data/ipdb.sqlite.gz > data/ipdb.sqlite; fi
+          python3 pipelines/geo_meta.py
+      - name: Crawler ranges
+        run: python3 pipelines/crawlers.py
+      - name: VPN + Tor ground truth
+        run: python3 pipelines/vpn_tor.py --mode ingest
+      - name: Abuser feeds + scores + proxy feeds
+        run: python3 pipelines/abuser_score.py --with-proxies
+      - name: Signup bot attack analysis
+        run: python3 pipelines/signup_analysis.py --db data/ipdb.sqlite
+      - name: Geolocation accuracy benchmark (demo sample; first + benchmark studies)
+        run: |
+          python3 pipelines/geo_benchmark.py --demo --study benchmark
+          python3 pipelines/geo_benchmark.py --demo --study first
+      - name: Rebuild exports + sample DB
+        run: python3 pipelines/build_db.py --sample-db data/ipdb.sqlite.gz
+      - name: Build site
+        run: python3 pipelines/build_site.py
+      - name: Upload outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: enrich-outputs-${{ github.run_id }}
+          path: |
+            data/out/
+            site/
+          retention-days: 14
+      - name: Commit outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/out data/ipdb.sqlite.gz site 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "enrich: update feeds, benchmark and site data"
+            git push
+          fi

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+data/cache/
+data/ipdb.sqlite
+data/ipdb.sqlite-wal
+data/ipdb.sqlite-shm
+data/work/airports.csv
+data/work/countries.json
+site/
+*.tmp

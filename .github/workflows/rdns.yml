@@ -1,0 +1,231 @@
+name: IPv4 reverse DNS crawl
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: "Seconds each crawler shard runs (full sweep: 0 on a dedicated fleet)"
+        default: "420"
+      start:
+        description: "Optional first IPv4 address"
+        default: ""
+      end:
+        description: "Optional last IPv4 address"
+        default: ""
+      update_seconds:
+        description: "Seconds for the incremental update pass (5s timeout, 3 attempts)"
+        default: "120"
+  schedule:
+    # weekly on Sunday 02:11 UTC
+    - cron: "11 2 * * 0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rdns-crawl
+  cancel-in-progress: false
+
+env:
+  SHARDS: "20"
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install and configure local unbound resolver
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unbound dnsutils
+          sudo tee /etc/unbound/unbound.conf.d/crawler.conf >/dev/null <<'EOF'
+          server:
+            interface: 127.0.0.1
+            port: 53
+            num-threads: 4
+            msg-cache-size: 128m
+            rrset-cache-size: 128m
+            outgoing-range: 4096
+            num-queries-per-thread: 2048
+            so-reuseport: yes
+            do-ip6: no
+            verbosity: 0
+          EOF
+          sudo systemctl restart unbound || sudo unbound -c /etc/unbound/unbound.conf
+          sleep 2
+          dig +short +time=3 @127.0.0.1 -x 1.1.1.1 || true
+      - name: Build crawler
+        run: go build -o /tmp/rdnscrawl ./cmd/rdnscrawl
+      - name: Crawl shard ${{ matrix.shard }} (ip % 20 == ${{ matrix.shard }})
+        run: |
+          ARGS="-shard ${{ matrix.shard }} -shards $SHARDS -resolvers 127.0.0.1:53 -concurrency 800 -timeout 2s -retries 1 -max-seconds ${{ inputs.seconds || 420 }} -out shard_${{ matrix.shard }}.rdnsz -stats shard_${{ matrix.shard }}.stats.json"
+          if [ -n "${{ inputs.start }}" ]; then ARGS="$ARGS -start ${{ inputs.start }}"; fi
+          if [ -n "${{ inputs.end }}" ]; then ARGS="$ARGS -end ${{ inputs.end }}"; fi
+          /tmp/rdnscrawl $ARGS
+          cat shard_${{ matrix.shard }}.stats.json
+      - name: Upload shard artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rdns-shard-${{ matrix.shard }}
+          path: |
+            shard_${{ matrix.shard }}.rdnsz
+            shard_${{ matrix.shard }}.stats.json
+          retention-days: 30
+
+  zone-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install unbound
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq unbound
+          sudo systemctl restart unbound || sudo unbound -c /etc/unbound/unbound.conf
+          sleep 2
+      - name: Zone-aware /24 probing (SOA/NS, one query per 256 addresses)
+        run: |
+          go build -o /tmp/rdnscrawl ./cmd/rdnscrawl
+          /tmp/rdnscrawl -zone-probe -shard 0 -shards 2000 -resolvers 127.0.0.1:53 -concurrency 100 -timeout 2s -max-seconds 60 -out zones.jsonl -stats zones.stats.json
+          cat zones.stats.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rdns-zone-probe
+          path: |
+            zones.jsonl
+            zones.stats.json
+          retention-days: 14
+
+  update-and-merge:
+    needs: crawl
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install unbound
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq unbound
+          sudo systemctl restart unbound || sudo unbound -c /etc/unbound/unbound.conf
+          sleep 2
+      - name: Download baseline shard 0
+        uses: actions/download-artifact@v4
+        with:
+          name: rdns-shard-0
+          path: baseline
+      - name: Build crawler + merge tool
+        run: |
+          go build -o /tmp/rdnscrawl ./cmd/rdnscrawl
+          go build -o /tmp/rdnsmerge ./cmd/rdnsmerge
+      - name: Incremental update pass (5s timeout, 3 attempts, has_ptr+timeout+servfail only)
+        run: |
+          /tmp/rdnscrawl -shard 0 -shards $SHARDS -resolvers 127.0.0.1:53 -concurrency 800 \
+            -timeout 5s -retries 2 -max-seconds "${{ inputs.update_seconds || 120 }}" \
+            -targets baseline/shard_0.rdnsz -out update_0.rdnsz -stats update_0.stats.json
+          cat update_0.stats.json
+      - name: Merge with grace policy
+        run: |
+          /tmp/rdnsmerge -baseline baseline/shard_0.rdnsz -updates update_0.rdnsz \
+            -out merged_0.rdnsz -stats update_merge_stats.json
+          cat update_merge_stats.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rdns-merged-0
+          path: |
+            merged_0.rdnsz
+            update_0.rdnsz
+            update_0.stats.json
+            update_merge_stats.json
+          retention-days: 30
+
+  enrich:
+    needs: crawl
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install zstandard
+      - name: Download all crawl shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: rdns-shard-*
+          path: shards
+          merge-multiple: true
+      - name: Prepare database
+        run: |
+          if [ -f data/ipdb.sqlite.gz ]; then gzip -dc data/ipdb.sqlite.gz > data/ipdb.sqlite; fi
+          python3 pipelines/geo_meta.py
+      - name: Classify hostnames, aggregate /24s, self-audit against WHOIS hosting
+        run: python3 pipelines/rdns_classify.py shards/ --max-records 4000000
+      - name: VPN/Tor ground truth + rDNS purity learner
+        run: python3 pipelines/vpn_tor.py --mode all --shards shards/ --max-records 3000000
+      - name: Geolocation convention mining
+        run: python3 pipelines/geo_mine.py shards/ --max-records 1500000 --min-suffix-ips 5
+      - name: Enrich DB + exports
+        run: python3 pipelines/build_db.py --rdns-shards shards/ --sample-db data/ipdb.sqlite.gz
+      - name: Upload enrichment outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: rdns-outputs
+          path: |
+            data/out/rdns_classification.json
+            data/out/rdns_categories.tsv
+            data/out/rdns_hosting_ranges.tsv
+            data/out/rdns_tokens.tsv
+            data/out/rdns_purity.json
+            data/out/rdns_geo_networks.csv
+            data/out/rdns_geo_mining.json
+            data/out/stats.json
+            data/out/hosting_providers.tsv
+            data/out/hosting_providers.json
+            data/out/vpn_exit_nodes.json
+            data/out/tor_exits.json
+          retention-days: 30
+
+  commit:
+    needs: [update-and-merge, enrich]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download outputs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: rdns-{shard-0,merged-0,outputs}
+          path: artifacts
+          merge-multiple: false
+      - name: Collect committed outputs
+        run: |
+          mkdir -p data/out data/rdns
+          cp -r artifacts/rdns-outputs/* data/out/ 2>/dev/null || true
+          cp artifacts/rdns-shard-0/shard_0.stats.json data/out/rdns_shard_0_stats.json 2>/dev/null || true
+          cp artifacts/rdns-merged-0/update_merge_stats.json data/out/rdns_update_merge_stats.json 2>/dev/null || true
+          cp artifacts/rdns-merged-0/update_0.stats.json data/out/rdns_update_0_stats.json 2>/dev/null || true
+          # commit the shard 0 artifact as an auditable sample (full shards stay as Actions artifacts)
+          cp artifacts/rdns-shard-0/shard_0.rdnsz data/rdns/sample_shard_0.rdnsz 2>/dev/null || true
+          ls -la data/out data/rdns
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/out data/rdns data/ipdb.sqlite.gz
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "rdns: crawl update + enrichment outputs"
+            git push
+          fi

@@ -1,0 +1,83 @@
+name: Data build (WHOIS / BGP / cloud / abuser)
+
+on:
+  workflow_dispatch:
+    inputs:
+      scrape_budget:
+        description: "RDAP lookups in the WHOIS gap scraper"
+        default: "400"
+      skip_ripe:
+        description: "Skip the 224 MB RIPE inetnum dump (faster dev runs)"
+        default: "false"
+  schedule:
+    # daily at 03:17 UTC
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install zstandard
+
+      - name: Country metadata
+        run: python3 pipelines/geo_meta.py
+
+      - name: RIR WHOIS bulk dumps (RIPE, APNIC, AFRINIC, LACNIC, ARIN delegated, ASN names)
+        run: |
+          RIRS="apnic,afrinic,lacnic,arin-delegated,apnic-asnames"
+          if [ "${{ inputs.skip_ripe }}" != "true" ]; then RIRS="ripe,$RIRS"; fi
+          python3 pipelines/whois_bulk.py --rirs "$RIRS"
+
+      - name: BGP routing tables (APNIC thyme)
+        run: python3 pipelines/bgp.py
+
+      - name: Published cloud ranges
+        run: python3 pipelines/cloud_ranges.py
+
+      - name: Crawler ranges
+        run: python3 pipelines/crawlers.py
+
+      - name: WHOIS gap scraper (RDAP, uncovered address space)
+        run: python3 pipelines/whois_scraper.py --budget "${{ inputs.scrape_budget || 400 }}" --workers 4 --time-limit 1200
+
+      - name: Abuser score (FireHOL feeds) + proxy feeds
+        run: python3 pipelines/abuser_score.py --with-proxies
+
+      - name: VPN / Tor ground truth ingest
+        run: python3 pipelines/vpn_tor.py --mode ingest
+
+      - name: Enrich + export + sample DB
+        run: python3 pipelines/build_db.py --sample-db data/ipdb.sqlite.gz
+
+      - name: Upload full database artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipdb-full-${{ github.run_id }}
+          path: |
+            data/ipdb.sqlite
+            data/out/
+          retention-days: 30
+          compression-level: 0
+
+      - name: Commit generated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/country_meta.json data/out data/ipdb.sqlite.gz
+          if git diff --cached --quiet; then echo "no data changes"; else
+            git commit -m "data: rebuild WHOIS/BGP/cloud/abuser datasets"
+            git push
+          fi

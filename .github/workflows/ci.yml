@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Vet, build, test
+        run: |
+          go vet ./...
+          go build ./...
+          go test ./... -v
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install zstandard
+      - name: Unit tests
+        run: python3 -m unittest tests/test_pipelines.py -v
+      - name: Signup bot analysis (synthetic demo dataset)
+        run: python3 pipelines/signup_analysis.py --demo-attempts 2000
+      - name: Geolocation benchmark harness (synthetic demo samples)
+        run: |
+          python3 pipelines/geo_benchmark.py --demo --study benchmark
+          python3 pipelines/geo_benchmark.py --demo --study first
+      - name: Build static site
+        run: python3 pipelines/build_site.py
+      - name: JS syntax check
+        run: |
+          node --check web/botdetect.js
+          node --check web/proxy-tests.js
+          node --check web/geo-study.js
+          node --check examples/filter_malicious_traffic.js
+          node --check tools/rdnsz_query.js
+
+  api-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build a tiny database and start the API server
+        run: |
+          python3 pipelines/geo_meta.py
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0, 'pipelines')
+          from common import db_connect, ip_to_int
+          con = db_connect('data/ipdb.sqlite')
+          con.execute("INSERT OR REPLACE INTO whois_v4(start,end,rir,netname,name,domain,country,type,fetched_at,raw) VALUES(?,?,?,?,?,?,?,?,strftime('%s','now'),?)",
+                      (ip_to_int('8.8.8.0'), ip_to_int('8.8.8.255'), 'ARIN', 'GOOGLE', 'Google LLC', 'google.com', 'US', 'hosting', 'OrgName: Google LLC'))
+          con.execute("INSERT OR REPLACE INTO asn(asn,org,descr,country,rir,abuse,domain,type,active) VALUES(15169,'Google LLC','GOOGLE, US','us','ARIN','network-abuse@google.com','google.com','hosting',1)")
+          con.execute("INSERT OR REPLACE INTO bgp_v4(start,end,prefix,asn) VALUES(?,?,?,15169)", (ip_to_int('8.8.8.0'), ip_to_int('8.8.8.255'), '8.8.8.0/24'))
+          con.execute("INSERT OR REPLACE INTO cloud_ranges(start,end,provider,domain,region,service,extra,source) VALUES(?,?,?,?,?,?,?,?)",
+                      (ip_to_int('8.8.8.0'), ip_to_int('8.8.8.255'), 'Google', 'google.com', '', 'GOOGLE', '{}', 'gcp-goog'))
+          con.commit()
+          PY
+          go build -o /tmp/ipapi ./cmd/ipapi
+          /tmp/ipapi -db data/ipdb.sqlite -listen 127.0.0.1:3899 -keys testkey -country-meta data/country_meta.json &
+          sleep 2
+          curl -sf "http://127.0.0.1:3899/?q=8.8.8.8&key=testkey" | tee /tmp/resp.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/resp.json'))
+          assert d['ip'] == '8.8.8.8', d
+          assert d['is_datacenter'] is True, d
+          assert d['company']['name'] == 'Google LLC', d
+          assert d['asn']['asn'] == 15169, d
+          assert d['location']['country_code'] == 'US', d
+          print('API smoke OK')
+          PY
+          curl -sf "http://127.0.0.1:3899/?q=8.8.8.8" | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['company']=='Google LLC' and 'docs' in d; print('keyless OK')"
+          curl -sf "http://127.0.0.1:3899/?q=AS15169&key=testkey" | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['asn']==15169 and '8.8.8.0/24' in d['prefixes']; print('ASN OK')"
+          curl -sf -X POST "http://127.0.0.1:3899/" -H "Authorization: Bearer testkey" -H "Content-Type: application/json" -d '{"ips":["8.8.8.8"]}' | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['8.8.8.8']['ip']=='8.8.8.8' and 'total_elapsed_ms' in d; print('bulk OK')"

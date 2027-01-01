@@ -1,0 +1,82 @@
+name: Hosting detection algorithm
+
+on:
+  workflow_dispatch:
+    inputs:
+      domains:
+        description: "Domains to resolve in this run"
+        default: "20000"
+      whois_limit:
+        description: "Candidate IPs to query via WHOIS/RDAP"
+        default: "300"
+      crawl_limit:
+        description: "Organisations to crawl/classify"
+        default: "120"
+  schedule:
+    - cron: "41 5 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hosting-detection
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install zstandard
+      - name: Prepare working database
+        run: |
+          if [ -f data/ipdb.sqlite.gz ]; then gzip -dc data/ipdb.sqlite.gz > data/ipdb.sqlite; fi
+          python3 pipelines/geo_meta.py
+      - name: Step 1 - top 1M domain list
+        run: python3 pipelines/hosting_detect.py --step 1 --limit "${{ inputs.domains || 20000 }}"
+      - name: Step 2 - resolve domains to IPv4
+        run: python3 pipelines/hosting_detect.py --step 2 --limit "${{ inputs.domains || 20000 }}" --workers 64 --time-limit 2400
+      - name: Step 3 - remove already-known hosting IPs and dedupe
+        run: python3 pipelines/hosting_detect.py --step 3
+      - name: Step 4 - WHOIS/RDAP for candidate IPs
+        run: python3 pipelines/hosting_detect.py --step 4 --limit "${{ inputs.whois_limit || 300 }}" --workers 4 --time-limit 1800
+      - name: Step 5 - extract organisation names, domains and URL candidates
+        run: python3 pipelines/hosting_detect.py --step 5
+      - name: Step 6 - crawl websites and classify text
+        run: python3 pipelines/hosting_detect.py --step 6 --limit "${{ inputs.crawl_limit || 120 }}" --workers 8 --time-limit 1500
+      - name: Summarise
+        run: |
+          python3 - <<'PY'
+          import sys, json
+          sys.path.insert(0, 'pipelines')
+          from common import db_connect, meta_get
+          con = db_connect('data/ipdb.sqlite')
+          summary = {k: meta_get(con, k) for k in ('hosting_top1m_source', 'hosting_step3_stats', 'hosting_step6_stats')}
+          open('data/out/hosting_detection_summary.json', 'w').write(json.dumps(summary, indent=2))
+          print(json.dumps(summary, indent=2))
+          PY
+          wc -l data/out/classifiedHostingProviders.tsv data/out/hosting_review.tsv 2>/dev/null || true
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosting-detection-${{ github.run_id }}
+          path: |
+            data/out/classifiedHostingProviders.tsv
+            data/out/hosting_review.tsv
+            data/out/hosting_detection_summary.json
+            data/out/hosting_providers.tsv
+          retention-days: 30
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/out data/work 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "hosting-detection: update results"
+            git push
+          fi
