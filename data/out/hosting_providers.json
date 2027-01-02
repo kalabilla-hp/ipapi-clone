@@ -46,28 +46,10 @@
   ]
  },
  {
-  "provider": "Amazon Technologies Inc.",
-  "domain": "support.aws.com",
-  "ips": 16777216,
-  "ranges": 2,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
   "provider": "Alibaba Cloud (Singapore) Private Limited",
   "domain": "",
   "ips": 13831168,
   "ranges": 9,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Microsoft Corporation",
-  "domain": "microsoft.com",
-  "ips": 8389200,
-  "ranges": 16,
   "sources": [
    "whois-classified"
   ]
@@ -102,8 +84,8 @@
  {
   "provider": "OVH SAS",
   "domain": "ovh.net",
-  "ips": 4460508,
-  "ranges": 7420,
+  "ips": 4460432,
+  "ranges": 7415,
   "sources": [
    "whois-classified"
   ]
@@ -137,18 +119,9 @@
  },
  {
   "provider": "Amazon.com, Inc.",
-  "domain": "support.aws.com",
-  "ips": 2502696,
-  "ranges": 30,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Amazon Data Services Northern Virginia",
-  "domain": "support.aws.com",
-  "ips": 2097152,
-  "ranges": 2,
+  "domain": "",
+  "ips": 2367528,
+  "ranges": 27,
   "sources": [
    "whois-classified"
   ]
@@ -454,8 +427,8 @@
  {
   "provider": "OVH GmbH",
   "domain": "nic.telekom.de",
-  "ips": 188088,
-  "ranges": 1829,
+  "ips": 188120,
+  "ranges": 1830,
   "sources": [
    "whois-classified"
   ]
@@ -508,8 +481,8 @@
  {
   "provider": "OVH Ltd",
   "domain": "bonotour.com",
-  "ips": 140573,
-  "ranges": 1535,
+  "ips": 140545,
+  "ranges": 1529,
   "sources": [
    "whois-classified"
   ]
@@ -1073,6 +1046,15 @@
   ]
  },
  {
+  "provider": "play2go.cloud - Cheap and reliable hosting",
+  "domain": "play2go.cloud",
+  "ips": 50176,
+  "ranges": 187,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
   "provider": "Beijing Unlimited Cloud Technology Co., Ltd.",
   "domain": "",
   "ips": 50176,
@@ -1086,15 +1068,6 @@
   "domain": "bbtt.de",
   "ips": 49408,
   "ranges": 4,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "play2go.cloud - Cheap and reliable hosting",
-  "domain": "play2go.cloud",
-  "ips": 49152,
-  "ranges": 185,
   "sources": [
    "whois-classified"
   ]
@@ -1219,8 +1192,8 @@
  {
   "provider": "OVH Srl",
   "domain": "",
-  "ips": 37420,
-  "ranges": 755,
+  "ips": 37416,
+  "ranges": 754,
   "sources": [
    "whois-classified"
   ]
@@ -1293,6 +1266,15 @@
   "domain": "",
   "ips": 33792,
   "ranges": 2,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Ideal Hosting Teknoloji A.S.",
+  "domain": "idealhosting.net.tr",
+  "ips": 33116,
+  "ranges": 65,
   "sources": [
    "whois-classified"
   ]
@@ -1392,15 +1374,6 @@
   "domain": "",
   "ips": 30464,
   "ranges": 9,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Ideal Hosting Teknoloji A.S.",
-  "domain": "idealhosting.net.tr",
-  "ips": 30300,
-  "ranges": 54,
   "sources": [
    "whois-classified"
   ]
@@ -2983,8 +2956,8 @@
  {
   "provider": "OVH Hosting LDA",
   "domain": "",
-  "ips": 8972,
-  "ranges": 299,
+  "ips": 8968,
+  "ranges": 298,
   "sources": [
    "whois-classified"
   ]
@@ -18110,15 +18083,6 @@
   ]
  },
  {
-  "provider": "MyHosti Server",
-  "domain": "",
-  "ips": 668,
-  "ranges": 140,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
   "provider": "Equinix Customer - Equinix (Spain)",
   "domain": "eu.equinix.com",
   "ips": 668,
@@ -18389,10 +18353,28 @@
   ]
  },
  {
+  "provider": "MyHosti Server",
+  "domain": "",
+  "ips": 604,
+  "ranges": 124,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
   "provider": "IPv4 space for CommerceSystems Colo",
   "domain": "",
   "ips": 600,
   "ranges": 5,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Microsoft Corporation",
+  "domain": "",
+  "ips": 592,
+  "ranges": 8,
   "sources": [
    "whois-classified"
   ]
@@ -19084,15 +19066,6 @@
  {
   "provider": "myPrepaid-Server.com",
   "domain": "",
-  "ips": 512,
-  "ranges": 2,
-  "sources": [
-   "whois-classified"
-  ]
- },
- {
-  "provider": "Google LLC",
-  "domain": "google.com",
   "ips": 512,
   "ranges": 2,
   "sources": [
@@ -35525,6 +35498,15 @@
   ]
  },
  {
+  "provider": "Kat-net servers LLC",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
   "provider": "Tencent Cloud",
   "domain": "",
   "ips": 256,
@@ -40008,6 +39990,15 @@
  },
  {
   "provider": "Static business and server addresses (incl. mail servers)",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "PlasmaNodes Hosting",
   "domain": "",
   "ips": 256,
   "ranges": 1,
@@ -44994,6 +44985,15 @@
  },
  {
   "provider": "UoKashan-servers",
+  "domain": "",
+  "ips": 256,
+  "ranges": 1,
+  "sources": [
+   "whois-classified"
+  ]
+ },
+ {
+  "provider": "Buerodata Datacenter Network Stadtlohn",
   "domain": "",
   "ips": 256,
   "ranges": 1,
