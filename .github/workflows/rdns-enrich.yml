@@ -1,0 +1,74 @@
+name: rDNS enrichment from existing crawl artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: "Run ID of an IPv4 reverse DNS crawl whose rdns-shard-* artifacts to enrich"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: rdns-enrich
+  cancel-in-progress: false
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install zstandard
+      - name: Download crawl shards from source run
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: rdns-shard-*
+          path: shards
+          merge-multiple: true
+      - name: Prepare database
+        run: |
+          if [ -f data/ipdb.sqlite.gz ]; then gzip -dc data/ipdb.sqlite.gz > data/ipdb.sqlite; fi
+          python3 pipelines/geo_meta.py
+      - name: Classify hostnames, aggregate /24s, self-audit against WHOIS hosting
+        run: python3 pipelines/rdns_classify.py shards/ --max-records 100000000
+      - name: VPN/Tor ground truth + rDNS purity learner
+        run: python3 pipelines/vpn_tor.py --mode all --shards shards/ --max-records 100000000
+      - name: Geolocation convention mining
+        run: python3 pipelines/geo_mine.py shards/ --max-records 20000000 --min-suffix-ips 20
+      - name: Enrich DB + sample DB
+        run: python3 pipelines/build_db.py --rdns-shards shards/ --skip-exports --sample-db data/ipdb.sqlite.gz
+      - name: Upload enrichment outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: rdns-enrich-outputs
+          path: |
+            data/out/rdns_classification.json
+            data/out/rdns_categories.tsv
+            data/out/rdns_hosting_ranges.tsv
+            data/out/rdns_tokens.tsv
+            data/out/rdns_purity.json
+            data/out/rdns_geo_networks.csv
+            data/out/rdns_geo_mining.json
+            data/out/rdns_sample_hosts.json
+            data/ipdb.sqlite.gz
+          retention-days: 30
+      - name: Commit outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/out data/rdns
+          git add data/out data/ipdb.sqlite.gz
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "rdns: enrichment from crawl run ${{ inputs.source_run }}"
+            git pull --rebase -X theirs origin main || git rebase --abort || true
+            git push || (sleep 5; git pull --rebase -X theirs origin main && git push)
+          fi

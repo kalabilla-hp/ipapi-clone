@@ -449,11 +449,11 @@ def learn_purity(con, shards: list[str], min_purity: float = 0.9, min_confirmed:
     promoted.sort(key=lambda x: (-x["purity"], -x["confirmed"]))
     rejected.sort(key=lambda x: -x["purity"])
 
-    con.execute("DELETE FROM rdnz_rules WHERE kind='anonymizer'")
+    con.execute("DELETE FROM rdnz_rules WHERE kind LIKE 'anonymizer%'")
     for p in promoted:
         kind = "tor" if sum(1 for ip in pattern_gt[p["rule"]] if gt.get(ip) == "tor") >= p["confirmed"] / 2 else "vpn"
         con.execute(
-            """INSERT INTO rdnz_rules(rule,kind,suffix,target_country,target_region,target_city,lat,lon,
+            """INSERT OR REPLACE INTO rdnz_rules(rule,kind,suffix,target_country,target_region,target_city,lat,lon,
                ip_count,purity,promoted,created) VALUES(?,?,?,?,?,?,?,?,?,?,1,?)""",
             (p["rule"], f"anonymizer_{kind}", p["rule"], "", "", "", None, None, p["total"], p["purity"], now))
     con.commit()

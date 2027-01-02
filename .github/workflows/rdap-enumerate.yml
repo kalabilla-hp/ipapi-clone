@@ -5,7 +5,7 @@ on:
     inputs:
       workers:
         description: "Concurrent RDAP requests per shard"
-        default: "3"
+        default: "8"
   schedule:
     # refresh the RDAP WHOIS snapshot monthly
     - cron: "37 4 1 * *"
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   enumerate:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 340
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -34,7 +34,7 @@ jobs:
       - name: Enumerate shard ${{ matrix.shard }}
         run: |
           python3 pipelines/rdap_enumerate.py --shard ${{ matrix.shard }} --shards 20 \
-            --workers "${{ inputs.workers || 3 }}" --rirs ARIN,LACNIC,AFRINIC \
+            --workers "${{ inputs.workers || 8 }}" --rirs ARIN,LACNIC,AFRINIC \
             --out rdap_${{ matrix.shard }}.jsonl.gz
       - uses: actions/upload-artifact@v4
         with:

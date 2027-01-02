@@ -111,20 +111,27 @@ def record_from_rdap(rec, rir):
 def probe_network(args):
     rir, start, end, count, status = args
     out = []
-    rec, err = rdap_lookup(int_to_ip(start), timeout=12, retries=1)
+    try:
+        rec, err = rdap_lookup(int_to_ip(start), timeout=8, retries=1)
+    except Exception:  # noqa: BLE001
+        rec = None
     if rec and rec.get("start") and rec.get("end"):
         out.append(record_from_rdap(rec, rir))
-    # extra random IP probes inside larger networks discover ARIN customer
-    # delegations / sub-allocations (RDAP returns the most specific network)
+    # extra random IP probes inside larger networks discover ARIN/AFRINIC
+    # customer delegations / sub-allocations (RDAP returns the most specific
+    # network for an IP)
     if rir in ("ARIN", "AFRINIC") and count >= 256:
         rng = random.Random(start)
         for _ in range(3):
             ip = rng.randint(start, end)
             if ip == start:
                 continue
-            r2, _ = rdap_lookup(int_to_ip(ip), timeout=10, retries=1)
+            try:
+                r2, _ = rdap_lookup(int_to_ip(ip), timeout=8, retries=1)
+            except Exception:  # noqa: BLE001
+                r2 = None
             if r2 and r2.get("start") and r2.get("end"):
-                if r2.get("start") != rec.get("start") if rec else True:
+                if rec is None or r2.get("start") != rec.get("start"):
                     out.append(record_from_rdap(r2, rir))
     return out
 
@@ -185,7 +192,7 @@ def main():
     ap.add_argument("--shards", type=int, default=1)
     ap.add_argument("--out", default="rdap_enumerate.jsonl.gz")
     ap.add_argument("--rirs", default="ARIN,LACNIC,AFRINIC")
-    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--time-limit", type=int, default=0)
     ap.add_argument("--merge", nargs="*", default=None)
     args = ap.parse_args()

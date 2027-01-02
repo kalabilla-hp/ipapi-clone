@@ -195,7 +195,7 @@ def rdap_lookup(ip_str: str, timeout: int = 20, retries: int = 2):
             if exc.code in (400, 404):
                 return None, last
             if exc.code == 429:
-                time.sleep(2.0 * (attempt + 1))
+                time.sleep(1.0 * (attempt + 1) + (hash(ip_str) % 7) / 10.0)
                 continue
         except Exception as exc:  # noqa: BLE001
             last = type(exc).__name__
