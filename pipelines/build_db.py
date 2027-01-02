@@ -34,6 +34,41 @@ from ipdb import insert_hosting_range  # noqa: E402
 OUT = DATA / "out"
 
 
+def import_external_hosting(con):
+    """Import hosting ranges discovered by the hosting-detection algorithm and
+    the rDNS pipeline (committed under data/out/) so full-DB rebuilds keep them."""
+    added = 0
+    p = OUT / "classifiedHostingProviders.tsv"
+    if p.exists():
+        for line in p.read_text().splitlines():
+            parts = line.split("\t")
+            if len(parts) < 6:
+                continue
+            try:
+                start, end = int(parts[0]), int(parts[1])
+            except ValueError:
+                continue
+            provider = parts[3]
+            domain = parts[4]
+            insert_hosting_range(con, start, end, provider, domain, "hosting-detect", 0.9)
+            added += 1
+    p = OUT / "rdns_hosting_ranges.tsv"
+    if p.exists():
+        for line in p.read_text().splitlines()[1:]:
+            parts = line.split("\t")
+            if len(parts) < 3:
+                continue
+            try:
+                start, end = int(parts[0]), int(parts[1])
+            except ValueError:
+                continue
+            insert_hosting_range(con, start, end, parts[2] or "rDNS detected hosting", "", "rdns", 0.7)
+            added += 1
+    con.commit()
+    log(f"external hosting ranges imported: {added}")
+    return added
+
+
 def enrich_whois(con):
     """Classify organisation type + domain for every WHOIS network and ASN."""
     t0 = time.time()
@@ -394,6 +429,7 @@ def main():
     con = db_connect(args.db)
     if not args.skip_enrich:
         enrich_whois(con)
+        import_external_hosting(con)
     if args.rdns_shards:
         export_rdns_sample(con, args.rdns_shards)
     if not args.skip_exports:
