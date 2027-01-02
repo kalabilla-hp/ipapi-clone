@@ -473,6 +473,10 @@ def learn_purity(con, shards: list[str], min_purity: float = 0.9, min_confirmed:
                     discovered.append((ip, hit, "vpn" if "vpn" in hit.lower() or "mullvad" in hit.lower() or "nord" in hit.lower() else "tor", now))
         con.executemany("INSERT OR REPLACE INTO rdns_anonymizer_ips(ip,rule,kind,ts) VALUES(?,?,?,?)", discovered)
         con.commit()
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "rdns_anonymizer_ips.json").write_text(json.dumps(
+        [{"ip": r[0], "rule": r[1], "kind": r[2], "ts": r[3]}
+         for r in con.execute("SELECT ip,rule,kind,ts FROM rdns_anonymizer_ips")]))
 
     stats = {
         "ground_truth_ips": len(gt),

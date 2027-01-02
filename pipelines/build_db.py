@@ -64,8 +64,54 @@ def import_external_hosting(con):
                 continue
             insert_hosting_range(con, start, end, parts[2] or "rDNS detected hosting", "", "rdns", 0.7)
             added += 1
+    # rDNS geolocation verdicts (data/out/rdns_geo_networks.csv)
+    gp = OUT / "rdns_geo_networks.csv"
+    if gp.exists():
+        import csv as _csv
+        with open(gp, newline="") as fh:
+            for r in _csv.DictReader(fh):
+                try:
+                    import ipaddress as _ip
+                    net = _ip.ip_network(r["network"], strict=False)
+                    start, end = int(net.network_address), int(net.broadcast_address)
+                    lat = float(r["latitude"]) if r.get("latitude") else None
+                    lon = float(r["longitude"]) if r.get("longitude") else None
+                    weight = float(r.get("weight") or 0.4)
+                    ipc = int(r.get("ip_count") or 0)
+                except Exception:  # noqa: BLE001
+                    continue
+                con.execute(
+                    """INSERT INTO geo_networks(start,end,country_code,region,city,lat,lon,granularity,tier,weight,ip_count,rule,accuracy)
+                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
+                       ON CONFLICT(start,end,rule) DO UPDATE SET ip_count=excluded.ip_count, weight=excluded.weight""",
+                    (start, end, r.get("country", ""), r.get("region", ""), r.get("city", ""), lat, lon,
+                     r.get("granularity", ""), r.get("tier", ""), weight, ipc, r.get("rule", ""), "LOW"))
+                added += 1
+    # purity-learner rules and discovered anonymizer IPs
+    pp = OUT / "rdns_purity.json"
+    if pp.exists():
+        try:
+            d = json.loads(pp.read_text())
+            now = int(time.time())
+            for x in d.get("promoted", []):
+                kind = "tor" if x["rule"] in ("quintex.com",) else "vpn"
+                con.execute(
+                    """INSERT OR REPLACE INTO rdnz_rules(rule,kind,suffix,target_country,target_region,target_city,lat,lon,
+                       ip_count,purity,promoted,created) VALUES(?,?,?,?,?,?,?,?,?,?,1,?)""",
+                    (x["rule"], f"anonymizer_{kind}", x["rule"], "", "", "", None, None, x.get("total", 0),
+                     x.get("purity", 0), now))
+        except Exception:  # noqa: BLE001
+            pass
+    ap = OUT / "rdns_anonymizer_ips.json"
+    if ap.exists():
+        try:
+            for x in json.loads(ap.read_text()):
+                con.execute("INSERT OR REPLACE INTO rdns_anonymizer_ips(ip,rule,kind,ts) VALUES(?,?,?,?)",
+                            (x["ip"], x.get("rule", ""), x.get("kind", ""), x.get("ts", 0)))
+        except Exception:  # noqa: BLE001
+            pass
     con.commit()
-    log(f"external hosting ranges imported: {added}")
+    log(f"external hosting/rdns artifacts imported: {added}")
     return added
 
 
