@@ -38,7 +38,19 @@ jobs:
               print('account:', a.get('id'), a.get('name'), 'plan:', a.get('plan'))
               open('/tmp/acc_id', 'w').write(a.get('id', ''))
           PY
-          ACC=$(cat /tmp/acc_id 2>/dev/null)
+          echo "--- memberships ---"
+          curl -s --max-time 20 -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/memberships?per_page=10" -o /tmp/mem.json
+          python3 - <<'PY'
+          import json
+          try:
+              d = json.load(open('/tmp/mem.json'))
+              print('success:', d.get('success'), 'errors:', d.get('errors'))
+              for m in d.get('result') or []:
+                  print('membership account:', (m.get('account') or {}).get('id'), (m.get('account') or {}).get('name'))
+          except Exception as e:
+              print('parse error', e)
+          PY
+          ACC=$(cat /tmp/acc_id 2>/dev/null || true)
           if [ -z "$ACC" ]; then echo "no account id available from token"; exit 0; fi
           for ep in "accounts/$ACC" "accounts/$ACC/workers/scripts" "accounts/$ACC/workers/subdomain" "accounts/$ACC/d1/database" "accounts/$ACC/storage/kv/namespaces" "accounts/$ACC/workers/workers"; do
             printf "%-60s " "$ep"
