@@ -103,6 +103,6 @@ docs/AUDIT.md       post-by-post audit map
   server lists (Mullvad, NordVPN public APIs) and the Tor consensus as confirmed ground truth.
 - **Visitor GPS data** (geolocation studies, signup attack logs) is not available to this repository. The
   harnesses are fully implemented and tested; CI runs them on clearly-labelled synthetic demonstration data.
-- **Cloudflare Radar top domains** sits behind a bot challenge and its API needs a token; the pipeline merges
-  Tranco + Cisco Umbrella + Majestic Million (mean normalised rank) as the top-domain list, and uses Radar
-  instead when `RADAR_TOP_DOMAINS_URL` is configured. The source used is recorded in `meta.hosting_top1m_source`.
+- **Cloudflare Radar top domains** is fetched through the Radar API with the `CF_API_RADAR_TOKEN` secret
+  (Radar Read permission; dataset "Top 1000000 ranking domains"), and falls back to merging Tranco + Cisco
+  Umbrella + Majestic Million when the token is absent. The source used is recorded in `meta.hosting_top1m_source`.
