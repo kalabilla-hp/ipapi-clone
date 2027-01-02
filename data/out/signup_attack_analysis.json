@@ -65,92 +65,101 @@
       "attempts": 4000,
       "emails": 1052,
       "ips": 729,
-      "countries": 0,
-      "asns": 21,
+      "countries": 2,
+      "asns": 28,
       "accounts_created": 12,
       "days": 9
     }
   },
-  "top_countries": [],
+  "top_countries": [
+    [
+      "ID",
+      727
+    ],
+    [
+      "IN",
+      1
+    ]
+  ],
   "top_asns": [
     [
-      "AS7018 AT&T Enterprises, LLC",
-      24
-    ],
-    [
       "AS7922 Comcast Cable Communications, LLC",
-      22
+      18
     ],
     [
-      "AS16591 Google Fiber Inc.",
+      "AS396982 Google LLC",
+      17
+    ],
+    [
+      "AS7843 Charter Communications LLC",
       13
     ],
     [
       "AS16509 Amazon.com, Inc.",
-      5
+      7
     ],
     [
-      "AS72 Schlumberger Limited",
-      4
-    ],
-    [
-      "AS812 Rogers Communications Canada Inc.",
-      4
-    ],
-    [
-      "AS209 CenturyLink Communications, LLC",
-      3
-    ],
-    [
-      "AS749 United States Department of Defense (DoD)",
-      2
-    ],
-    [
-      "AS1563 United States Department of Defense (DoD)",
-      2
+      "AS7018 AT&T Enterprises, LLC",
+      6
     ],
     [
       "AS701 Verizon Business",
+      5
+    ],
+    [
+      "AS721 United States Department of Defense (DoD)",
+      3
+    ],
+    [
+      "AS20115 Charter Communications LLC",
+      3
+    ],
+    [
+      "AS812 Rogers Communications Canada Inc.",
       2
     ],
     [
-      "AS6128 Cablevision Systems Corp.",
-      1
-    ],
-    [
       "AS7029 Windstream Communications LLC",
-      1
+      2
     ],
     [
-      "AS22284 U.S. Department of the Interior",
-      1
+      "AS19108 Optimum",
+      2
     ],
     [
-      "AS13445 Cisco Webex LLC",
-      1
-    ],
-    [
-      "AS43375 European Parliament",
-      1
-    ],
-    [
-      "AS6327 Shaw Communications",
-      1
+      "AS209 CenturyLink Communications, LLC",
+      2
     ],
     [
       "AS19165 Webpass Inc.",
+      2
+    ],
+    [
+      "AS40676 Psychz Networks",
       1
     ],
     [
-      "AS396982 Google LLC",
+      "AS33363 Charter Communications LLC",
       1
     ],
     [
-      "AS5650 Verizon Business",
+      "AS4130 University of Pittsburgh",
       1
     ],
     [
-      "AS11404 Wave Broadband",
+      "AS10796 Charter Communications LLC",
+      1
+    ],
+    [
+      "AS16591 Google Fiber Inc.",
+      1
+    ],
+    [
+      "AS5769 Videotron Ltee",
+      1
+    ],
+    [
+      "AS26788 Rogers Communications Canada Inc.",
       1
     ]
   ],
