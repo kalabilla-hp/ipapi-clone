@@ -39,7 +39,7 @@ jobs:
           python3 pipelines/geo_meta.py
       - name: Step 1 - top 1M domain list
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_RADAR_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
         run: python3 pipelines/hosting_detect.py --step 1 --limit "${{ inputs.domains || 100000 }}"
       - name: Step 2 - resolve domains to IPv4
         run: python3 pipelines/hosting_detect.py --step 2 --limit "${{ inputs.domains || 20000 }}" --workers 64 --time-limit 3600
