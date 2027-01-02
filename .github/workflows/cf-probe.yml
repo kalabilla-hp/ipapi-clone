@@ -1,0 +1,58 @@
+name: Cloudflare token probe
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe Cloudflare API capabilities (never prints the token)
+        env:
+          CF_TOKEN: ${{ secrets.CF_API_RADAR_TOKEN }}
+        run: |
+          if [ -z "$CF_TOKEN" ]; then echo "CF_API_RADAR_TOKEN secret is empty/missing"; exit 1; fi
+          echo "token present: yes"
+          echo "--- verify ---"
+          curl -s --max-time 20 -H "Authorization: Bearer $CF_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify -o /tmp/verify.json
+          python3 - <<'PY'
+          import json
+          try:
+              d = json.load(open('/tmp/verify.json'))
+              print('success:', d.get('success'), 'result:', d.get('result'), 'errors:', d.get('errors'))
+          except Exception as e:
+              print('parse error', e)
+          PY
+          echo "--- accounts ---"
+          curl -s --max-time 20 -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/accounts?per_page=10" -o /tmp/acc.json
+          python3 - <<'PY'
+          import json
+          try:
+              d = json.load(open('/tmp/acc.json'))
+          except Exception as e:
+              print('parse error', e); raise SystemExit
+          print('success:', d.get('success'), 'errors:', d.get('errors'))
+          for a in d.get('result') or []:
+              print('account:', a.get('id'), a.get('name'), 'plan:', a.get('plan'))
+              open('/tmp/acc_id', 'w').write(a.get('id', ''))
+          PY
+          ACC=$(cat /tmp/acc_id 2>/dev/null)
+          if [ -z "$ACC" ]; then echo "no account id available from token"; exit 0; fi
+          for ep in "accounts/$ACC" "accounts/$ACC/workers/scripts" "accounts/$ACC/workers/subdomain" "accounts/$ACC/d1/database" "accounts/$ACC/storage/kv/namespaces" "accounts/$ACC/workers/workers"; do
+            printf "%-60s " "$ep"
+            curl -s --max-time 20 -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/$ep" -o /tmp/ep.json -w "http=%{http_code} "
+            python3 - <<'PY'
+          import json
+          try:
+              d = json.load(open('/tmp/ep.json'))
+              errs = [e.get('message') for e in d.get('errors', [])][:2]
+              res = d.get('result')
+              if isinstance(res, dict):
+                  res = {k: res[k] for k in list(res)[:8]}
+              print('success=', d.get('success'), 'errors=', errs, 'result=', str(res)[:300])
+          except Exception:
+              print('raw=', open('/tmp/ep.json').read()[:200])
+          PY
+          done
