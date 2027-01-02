@@ -1,17 +1,17 @@
 {
-  "hosting_top1m_source": null,
+  "hosting_top1m_source": "cloudflare-radar+tranco+umbrella+majestic+v2",
   "hosting_step3_stats": {
-    "resolved": 79243,
-    "unique_ips": 50240,
-    "already_hosting": 31710,
-    "candidates": 18530
+    "resolved": 168201,
+    "unique_ips": 106261,
+    "already_hosting": 69220,
+    "candidates": 37041
   },
   "hosting_step6_stats": {
-    "orgs": 530,
-    "hosting": 56,
-    "review": 28,
-    "not_hosting": 91,
-    "failed": 355,
-    "promoted_ranges": 87
+    "orgs": 641,
+    "hosting": 63,
+    "review": 25,
+    "not_hosting": 85,
+    "failed": 468,
+    "promoted_ranges": 83
   }
 }
