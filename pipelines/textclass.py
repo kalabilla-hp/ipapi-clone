@@ -139,7 +139,7 @@ def crawl_html(url: str, timeout: int = 12, max_bytes: int = 600_000) -> tuple[s
             return data.decode(charset, "replace"), ""
     except urllib.error.HTTPError as exc:
         return None, f"http_{exc.code}"
-    except (urllib.error.URLError, socket.timeout, ssl.SSLError, OSError) as exc:
+    except Exception as exc:  # noqa: BLE001 - URLError, timeout, SSL, IncompleteRead, ...
         return None, type(exc).__name__
 
 

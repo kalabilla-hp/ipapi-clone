@@ -63,7 +63,7 @@ TRANCO_URL = "https://tranco-list.eu/top-1m.csv.zip"
 
 # ---------------------------------------------------------------- step 1
 TOP1M_SRC = WORK / "top1m.source"
-SOURCE_TAG = "tranco+umbrella+majestic+v1"
+SOURCE_TAG = "tranco+umbrella+majestic+v2"
 UMBRELLA_URL = "http://s3-us-west-1.amazonaws.com/umbrella-static/top-1m.csv.zip"
 MAJESTIC_URL = "https://downloads.majestic.com/majestic_million.csv"
 
@@ -106,10 +106,13 @@ def step1_domains(limit: int = 0):
     """
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     target = limit or 1_000_000
-    if TOP1M.exists() and TOP1M_SRC.exists() and TOP1M_SRC.read_text().strip() == SOURCE_TAG:
+    cached_src = TOP1M_SRC.read_text().strip() if TOP1M_SRC.exists() else ""
+    have_cf = bool(os.environ.get("CLOUDFLARE_API_TOKEN", "").strip())
+    cache_ok = (cached_src.endswith("+v2") and (not have_cf or "cloudflare-radar" in cached_src))
+    if TOP1M.exists() and cache_ok:
         n = sum(1 for _ in open(TOP1M))
         if n >= target:
-            log(f"step1: using cached {TOP1M} ({n} domains, {SOURCE_TAG})")
+            log(f"step1: using cached {TOP1M} ({n} domains, {cached_src})")
             return n
     sources = {}
     source_desc = []
@@ -221,7 +224,7 @@ def step1_domains(limit: int = 0):
             seen.add(d)
             uniq.append(d)
     TOP1M.write_text("\n".join(uniq) + "\n")
-    src_tag = "+".join(source_desc) + "+v1"
+    src_tag = "+".join(source_desc) + "+v2"
     TOP1M_SRC.write_text(src_tag)
     meta_set(db_connect(), "hosting_top1m_source", src_tag)
     log(f"step1: wrote {len(uniq)} merged domains from {src_tag}")
