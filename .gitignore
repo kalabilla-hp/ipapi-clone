@@ -9,3 +9,6 @@ data/work/airports.csv
 data/work/countries.json
 site/
 *.tmp
+
+worker/data.sql
+worker/.wrangler/

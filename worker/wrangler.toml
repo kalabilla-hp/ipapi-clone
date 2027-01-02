@@ -1,0 +1,17 @@
+name = "ipapi-clone"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+account_id = "c1b0154664b5df91b50b816936ec36b8"
+workers_dev = true
+
+# Free plan only: one D1 database (free tier: 5M rows read/day, 100k rows
+# written/day, 500 MB per database). No R2, no KV, no routes, no paid features.
+[[d1_databases]]
+binding = "DB"
+database_name = "ipapi-clone"
+database_id = "5aa6929e-dfe0-48ba-9884-823306cf04f4"
+
+[vars]
+# Keys accepted for the full (keyed) response; "demo" is public for this
+# showcase deployment. Keyless requests get the short anonymous response.
+API_KEYS = "demo"
