@@ -101,8 +101,38 @@ def main():
     ap.add_argument("--db", default=str(ROOT / "data" / "ipdb.sqlite.gz"))
     ap.add_argument("--out", default=str(ROOT / "worker" / "data.sql"))
     ap.add_argument("--countries-js", default=str(ROOT / "worker" / "src" / "countries.js"))
+    ap.add_argument("--only-bgp", action="store_true", help="only export the per-/10 BGP route buckets (n:<b10>)")
     args = ap.parse_args()
     tmpdir = tempfile.mkdtemp(prefix="workerexport-")
+    if args.only_bgp:
+        # compact per-IP route lookup: one row per /10 (n:<b10>) with the
+        # prefixes overlapping that /10; small enough to import on its own
+        src = Path(args.db)
+        if str(src).endswith(".gz"):
+            db_path = Path(tmpdir) / "ipdb.sqlite"
+            with gzip.open(src, "rb") as fi, open(db_path, "wb") as fo:
+                shutil.copyfileobj(fi, fo)
+        else:
+            db_path = src
+        con = sqlite3.connect(str(db_path))
+        buckets = {}
+        for start, end, prefix, asn in con.execute("SELECT start,end,prefix,asn FROM bgp_v4"):
+            js = json.dumps([start, end, prefix, asn], separators=(",", ":"))
+            f10 = start >> 22
+            l10 = min(end >> 22, f10 + 1023)
+            for b in range(f10, l10 + 1):
+                buckets.setdefault(b, []).append(js)
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        w = SqlWriter(out)
+        w.f.write("CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT NOT NULL);\n")
+        for b, arr in buckets.items():
+            w.add(f"n:{b}", "[" + ",".join(arr) + "]")
+        w.close()
+        con.close()
+        shutil.rmtree(tmpdir, ignore_errors=True)
+        print(f"bgp rows: {w.rows}, SQL size: {out.stat().st_size/1e6:.2f} MB")
+        return
     src = Path(args.db)
     if str(src).endswith(".gz"):
         db_path = Path(tmpdir) / "ipdb.sqlite"

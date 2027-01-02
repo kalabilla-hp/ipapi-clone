@@ -12,3 +12,4 @@ site/
 
 worker/data.sql
 worker/.wrangler/
+worker/bgp.sql

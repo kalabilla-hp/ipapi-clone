@@ -151,7 +151,11 @@ async function gather(env, ip) {
       if (!Array.isArray(obj[tbl])) continue;
       const arr = out[tbl] || (out[tbl] = []);
       for (const r of obj[tbl]) {
-        if (Array.isArray(r) && inRange(tbl, r, ip)) arr.push(r);
+        let rec = r;
+        if (typeof rec === "string") {
+          try { rec = JSON.parse(rec); } catch (e) { continue; }
+        }
+        if (Array.isArray(rec) && inRange(tbl, rec, ip)) arr.push(rec);
       }
     }
   };
@@ -180,6 +184,18 @@ async function gather(env, ip) {
   const gval = await kvGet(env, "g:" + (ip >>> 18));
   if (gval) {
     try { add(JSON.parse(gval)); } catch (e) { /* ignore */ }
+  }
+  // compact BGP route table: one row per /10 (n:<b10>)
+  const nval = await kvGet(env, "n:" + (ip >>> 22));
+  if (nval) {
+    try {
+      const routes = JSON.parse(nval);
+      const bgp = [];
+      for (const r of routes) {
+        if (Array.isArray(r) && r[0] <= ip && ip <= r[1]) bgp.push(r);
+      }
+      if (bgp.length) out.bgp = bgp;
+    } catch (e) { /* ignore */ }
   }
   return out;
 }
@@ -239,9 +255,9 @@ async function lookupV4(env, ip, keyed, geolocMeta, allCompanies) {
   const egress = egressFromOrg(orgName) || (cloud ? egressFromOrg(cloud[2]) : null);
   const isSatellite = !!(egress && egress[0] === "satellite");
   const isMobile = !isSatellite && looksMobile(orgName);
-  let isAnycast = ANYCAST_DNS.has(ip) || (cloud && (cloud[2] === "Cloudflare" || cloud[5] === "CLOUDFRONT"));
+  let isAnycast = !!(ANYCAST_DNS.has(ip) || (cloud && (cloud[2] === "Cloudflare" || cloud[5] === "CLOUDFRONT")));
   if (cloud && cloud[5] === "CLOUDFRONT") isAnycast = true;
-  let isDatacenter = !!cloud || !!hostRec || (w && w[16] === "hosting") || (asnRec && asnRec[7] === "hosting");
+  let isDatacenter = !!(cloud || hostRec || (w && w[16] === "hosting") || (asnRec && asnRec[7] === "hosting"));
   if (egress && (egress[0] === "secure_web_gateway" || egress[0] === "satellite")) isDatacenter = false;
   if (egress && egress[0] === "private_relay") isDatacenter = true;
   const isTor = !!tor;

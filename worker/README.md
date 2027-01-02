@@ -49,6 +49,17 @@ npx wrangler deploy
 Authentication: `wrangler login` (OAuth) or `CLOUDFLARE_API_TOKEN` with
 Workers Scripts:Edit + D1:Edit.
 
+## Live deployment
+
+* Worker: https://ipapi-clone.kalabilla-hp-ipapi.workers.dev
+* D1: `ipapi-clone` (`5aa6929e-dfe0-48ba-9884-823306cf04f4`), ~322 MB, 49.6k rows
+* Demo key: `demo` (`API_KEYS` in wrangler.toml); keyless = short response
+
+```bash
+curl "https://ipapi-clone.kalabilla-hp-ipapi.workers.dev/?q=8.8.8.8"
+curl "https://ipapi-clone.kalabilla-hp-ipapi.workers.dev/?q=8.8.8.8&key=demo"
+```
+
 ## Usage
 
 ```bash
