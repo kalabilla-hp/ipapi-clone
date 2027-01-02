@@ -113,6 +113,37 @@ def step1_domains(limit: int = 0):
             return n
     sources = {}
     source_desc = []
+    # Cloudflare Radar API: requires an API token with the "Radar Read"
+    # permission (CLOUDFLARE_API_TOKEN). The RANKING_BUCKET dataset gives the
+    # top 20,000 domains; they are placed ahead of the merged public rankings.
+    cf_token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    radar_domains = []
+    if cf_token:
+        try:
+            req = urllib.request.Request(
+                "https://api.cloudflare.com/client/v4/radar/datasets?datasetType=RANKING_BUCKET",
+                headers={"Authorization": f"Bearer {cf_token}", "User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                d = json.loads(r.read())
+            datasets = ((d.get("result") or {}).get("datasets") or [])
+            datasets.sort(key=lambda x: len(x.get("title", "")), reverse=True)
+            if datasets:
+                ds = datasets[0]
+                req2 = urllib.request.Request(
+                    f"https://api.cloudflare.com/client/v4/radar/datasets/{ds['id']}?format=CSV",
+                    headers={"Authorization": f"Bearer {cf_token}", "User-Agent": UA, "Accept": "text/csv"})
+                with urllib.request.urlopen(req2, timeout=120) as r2:
+                    csv_text = r2.read().decode("utf-8", "replace")
+                for line in csv_text.splitlines():
+                    for cell in line.replace("\t", ",").split(","):
+                        c = cell.strip().strip('"').lower()
+                        if "." in c and " " not in c and not c.replace(".", "").isdigit():
+                            radar_domains.append(c)
+                            break
+                if radar_domains:
+                    log(f"step1: Cloudflare Radar dataset '{ds.get('title')}' -> {len(radar_domains)} domains")
+        except Exception as exc:  # noqa: BLE001
+            log(f"step1: Cloudflare Radar API failed: {exc}")
     radar_url = os.environ.get("RADAR_TOP_DOMAINS_URL", "").strip()
     if radar_url:
         try:
@@ -158,7 +189,22 @@ def step1_domains(limit: int = 0):
             else:
                 score[d] = (r, 1)
     ranked = sorted(score.items(), key=lambda kv: (kv[1][0] / kv[1][1], kv[0]))
-    uniq = [d for d, _ in ranked[:min(target, 1_000_000)]]
+    uniq = []
+    seen = set()
+    if radar_domains:
+        source_desc.insert(0, "cloudflare-radar")
+    for d in radar_domains:
+        if d not in seen:
+            seen.add(d)
+            uniq.append(d)
+            if len(uniq) >= min(target, 1_000_000):
+                break
+    for d, _ in ranked:
+        if len(uniq) >= min(target, 1_000_000):
+            break
+        if d not in seen:
+            seen.add(d)
+            uniq.append(d)
     TOP1M.write_text("\n".join(uniq) + "\n")
     src_tag = "+".join(source_desc) + "+v1"
     TOP1M_SRC.write_text(src_tag)

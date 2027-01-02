@@ -19,7 +19,7 @@ Generated from `pipelines/audit_map.py`. Each entry names the code that implemen
 **Workflow:** `.github/workflows/hosting-detection.yml`
 
 **Audit notes:**
-- Step 1 uses Cloudflare Radar when RADAR_TOP_DOMAINS_URL is configured; Radar's public CSV is behind a bot challenge and its API needs a token, so the default merges Tranco + Cisco Umbrella + Majestic Million by mean normalised rank and records the source in meta hosting_top1m_source.
+- Step 1 uses the Cloudflare Radar API when a CLOUDFLARE_API_TOKEN secret with the 'Radar Read' permission is configured (RANKING_BUCKET dataset = top 20,000 domains, placed first); otherwise it merges Tranco + Cisco Umbrella + Majestic Million by mean normalised rank. The source used is recorded in meta hosting_top1m_source.
 - Step 2 resolves in parallel (64 workers by default); step 4 uses RDAP with a configurable budget because WHOIS servers rate-limit (~20k/day per the post). Actions runs a bounded batch per scheduled run; state is appended to data/work/*.jsonl and resumed.
 - Step 5 falls back to org-name search only when a SEARCH_API key is configured; otherwise it aborts as the post's limitations section prescribes ('name cannot be found -> abort').
 - Step 6 auto-promotes only confident hosting scores; indecisive scores go to data/out/hosting_review.tsv for human verification, exactly as the post requires.
