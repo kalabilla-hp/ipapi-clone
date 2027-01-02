@@ -1,0 +1,10 @@
+{
+  "records": 102077,
+  "by_rir": {
+    "ARIN": 82428,
+    "LACNIC": 19024,
+    "AFRINIC": 625
+  },
+  "named": 102058,
+  "with_geofeed": 4737
+}
