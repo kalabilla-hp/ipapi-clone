@@ -12,13 +12,13 @@ one row per record would exceed the daily write limit. Instead
 
 | key | content |
 |---|---|
-| `b:<a.b>` | one row per /16 bucket: `<header json>\n<payload>`; header maps each /24 slice to `[offset,len]` in the payload; each slice is `{"whois":[...],"geo":[...],...}` |
-| `g:<b12>` | records spanning a /24, grouped per /12 |
+| `b:<a.b>` | one row per /16 bucket: `<header json>\n<payload>`; header maps each /24 slice to `[part,offset,len]`; slices larger than 45 KB are split into extra rows `b:<a.b>:<part>` |
+| `g:<b14>` | records spanning a /24, grouped per /14 |
 | `a:<asn>>8>` | ASN records, 256 per row |
 | `p:<asn>>8>` | ASN prefixes, 256 per row |
 
-Result: **38,399 rows written** (under the 100k/day limit), each lookup reads
-3–4 rows and parses a few KB of JSON (well under the 10 ms CPU limit).
+Result: **~48,000 rows written** (under the 100k/day limit), each lookup reads
+3–5 rows and parses a few KB of JSON (well under the 10 ms CPU limit).
 
 ## Free-plan / billing safety
 

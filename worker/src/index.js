@@ -3,7 +3,7 @@
 // Serves the ipapi.is-compatible response schema from a compact D1 bucket
 // layout produced by pipelines/export_worker_data.py:
 //   b:<a.b>  -> "<header json>\n<payload>"  (/16 bucket, /24 slices)
-//   g:<b12>  -> JSON of records spanning a /24, per /12
+//   g:<b14>  -> JSON of records spanning a /24, per /14
 //   a:<asn>>8>, p:<asn>>8> -> ASN records / ASN prefixes, 256 per row
 // Free-plan friendly: 3-4 D1 row reads per lookup, a few KB of JSON parsed,
 // no external fetches, no paid features.
@@ -164,11 +164,20 @@ async function gather(env, ip) {
         const header = JSON.parse(val.slice(0, nl));
         const sub = String((ip >>> 8) & 255);
         const ent = header.s && header.s[sub];
-        if (ent) add(JSON.parse(val.slice(nl + 1 + ent[0], nl + 1 + ent[0] + ent[1])));
+        if (ent) {
+          let payload, base = 0;
+          if (ent[0] === 0) {
+            payload = val.slice(nl + 1);
+          } else {
+            const partKey = "b:" + ((b16 >>> 8) & 255) + "." + (b16 & 255) + ":" + ent[0];
+            payload = (await kvGet(env, partKey)) || "";
+          }
+          if (payload) add(JSON.parse(payload.slice(base + ent[1], base + ent[1] + ent[2])));
+        }
       } catch (e) { /* ignore corrupt slice */ }
     }
   }
-  const gval = await kvGet(env, "g:" + (ip >>> 20));
+  const gval = await kvGet(env, "g:" + (ip >>> 18));
   if (gval) {
     try { add(JSON.parse(gval)); } catch (e) { /* ignore */ }
   }

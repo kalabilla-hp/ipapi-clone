@@ -42,7 +42,6 @@ TABLES = [
               "coalesce(abuse_name,''),coalesce(abuse_address,''),coalesce(abuse_phone,''),coalesce(created,''),"
               "coalesce(updated,''),coalesce(raw,''),coalesce(type,''),coalesce(abuser_score,0),coalesce(abuser_label,'') "
               "from whois_v4", True),
-    ("wc", "select start,end,coalesce(country,'') from whois_country", True),
     ("hosting", "select start,end,coalesce(provider,''),coalesce(domain,''),coalesce(source,''),coalesce(confidence,0) from hosting_ranges", True),
     ("geo", "select start,end,coalesce(country_code,''),coalesce(region,''),coalesce(city,''),lat,lon,"
             "coalesce(granularity,''),coalesce(tier,''),coalesce(weight,0),coalesce(ip_count,0),coalesce(rule,''),coalesce(accuracy,'LOW') "
@@ -76,16 +75,19 @@ class SqlWriter:
         self.rows = 0
 
     def add(self, key: str, value: str):
-        self.pending.append(f"({sql_quote(key)},{sql_quote(value)})")
-        self.pending_bytes += len(value) + len(key) + 8
+        entry = f"({sql_quote(key)},{sql_quote(value)})"
+        if self.pending and self.pending_bytes + len(entry) > 85_000:
+            self.flush()
+        self.pending.append(entry)
+        self.pending_bytes += len(entry) + 1
         self.rows += 1
-        if self.pending_bytes >= 60_000:
+        if self.pending_bytes >= 85_000:
             self.flush()
 
     def flush(self):
         if not self.pending:
             return
-        self.f.write("INSERT INTO kv(k,v) VALUES " + ",".join(self.pending) + ";\n")
+        self.f.write("INSERT OR REPLACE INTO kv(k,v) VALUES " + ",".join(self.pending) + ";\n")
         self.pending = []
         self.pending_bytes = 0
 
@@ -138,10 +140,10 @@ def main():
             if (start >> 8) == (end >> 8):
                 batch.append((0, start >> 16, (start >> 8) & 0xFF, name, js))
             else:
-                f12 = start >> 20
-                l12 = min(end >> 20, f12 + 4095)
-                for b12 in range(f12, l12 + 1):
-                    batch.append((1, b12, 0, name, js))
+                f14 = start >> 18
+                l14 = min(end >> 18, f14 + 16383)
+                for b14 in range(f14, l14 + 1):
+                    batch.append((1, b14, 0, name, js))
             n += 1
             total_records += 1
             if len(batch) >= 20000:
@@ -161,9 +163,10 @@ def main():
     w = SqlWriter(out)
     w.f.write("CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT NOT NULL);\n")
 
-    # ---- small records: one row per /16 bucket with /24 slices
+    # ---- small records: /16 bucket rows with /24 slices, split into <=45KB parts
     cur = work.execute("SELECT b, sub, tbl, js FROM entries WHERE kind=0 ORDER BY b, sub, tbl")
     rows_written = 0
+    part_rows = 0
     while True:
         chunk = cur.fetchmany(50000)
         if not chunk:
@@ -171,8 +174,7 @@ def main():
         i = 0
         while i < len(chunk):
             b16 = chunk[i][0]
-            slices = {}
-            order = []
+            slices = []
             while i < len(chunk) and chunk[i][0] == b16:
                 sub = chunk[i][1]
                 obj = {}
@@ -180,20 +182,31 @@ def main():
                     tbl = chunk[i][2]
                     obj.setdefault(tbl, []).append(chunk[i][3])
                     i += 1
-                slices[sub] = obj
-                order.append(sub)
-            header = {"s": {}}
-            payload_parts = []
-            off = 0
-            for sub in order:
-                s = json.dumps(slices[sub], separators=(",", ":"), ensure_ascii=False)
-                header["s"][str(sub)] = [off, len(s)]
-                payload_parts.append(s)
-                off += len(s)
-            value = json.dumps(header, separators=(",", ":")) + "\n" + "".join(payload_parts)
-            w.add(f"b:{(b16 >> 8) & 255}.{b16 & 255}", value)
+                slices.append((sub, json.dumps(obj, separators=(",", ":"), ensure_ascii=False)))
+            # pack slices into parts of at most 45,000 payload bytes
+            parts = []
+            cur_payload = []
+            cur_len = 0
+            header = {}
+            for sub, sjson in slices:
+                if cur_payload and cur_len + len(sjson) > 45000:
+                    parts.append("".join(cur_payload))
+                    cur_payload = []
+                    cur_len = 0
+                part_idx = len(parts)
+                header[str(sub)] = [part_idx, cur_len, len(sjson)]
+                cur_payload.append(sjson)
+                cur_len += len(sjson)
+            if cur_payload:
+                parts.append("".join(cur_payload))
+            base_key = f"b:{(b16 >> 8) & 255}.{b16 & 255}"
+            hjson = json.dumps({"s": header}, separators=(",", ":"))
+            w.add(base_key, hjson + "\n" + parts[0])
             rows_written += 1
-    print(f"small bucket rows: {rows_written}")
+            for pi in range(1, len(parts)):
+                w.add(f"{base_key}:{pi}", parts[pi])
+                part_rows += 1
+    print(f"small bucket rows: {rows_written} (+{part_rows} part rows)")
 
     # ---- big records: one row per /12 bucket
     cur = work.execute("SELECT b, tbl, js FROM entries WHERE kind=1 ORDER BY b, tbl")
