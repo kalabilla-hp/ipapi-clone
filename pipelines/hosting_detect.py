@@ -126,20 +126,35 @@ def step1_domains(limit: int = 0):
             with urllib.request.urlopen(req, timeout=30) as r:
                 d = json.loads(r.read())
             datasets = ((d.get("result") or {}).get("datasets") or [])
-            datasets.sort(key=lambda x: len(x.get("title", "")), reverse=True)
+            # pick the largest ranking dataset by the count in its title
+            def _ds_size(x):
+                m = re.search(r"(\d[\d,]*)", x.get("title", "") or x.get("description", ""))
+                return int(m.group(1).replace(",", "")) if m else 0
+            datasets.sort(key=_ds_size, reverse=True)
             if datasets:
                 ds = datasets[0]
                 req2 = urllib.request.Request(
                     f"https://api.cloudflare.com/client/v4/radar/datasets/{ds['id']}?format=CSV",
                     headers={"Authorization": f"Bearer {cf_token}", "User-Agent": UA, "Accept": "text/csv"})
-                with urllib.request.urlopen(req2, timeout=120) as r2:
+                with urllib.request.urlopen(req2, timeout=300) as r2:
                     csv_text = r2.read().decode("utf-8", "replace")
-                for line in csv_text.splitlines():
-                    for cell in line.replace("\t", ",").split(","):
-                        c = cell.strip().strip('"').lower()
-                        if "." in c and " " not in c and not c.replace(".", "").isdigit():
-                            radar_domains.append(c)
+                rows = []
+                for idx, line in enumerate(csv_text.splitlines()):
+                    parts = [c.strip().strip('"') for c in line.replace("\t", ",").split(",")]
+                    dom = ""
+                    for c in parts:
+                        cl = c.lower()
+                        if "." in cl and " " not in cl and not cl.replace(".", "").isdigit():
+                            dom = cl
                             break
+                    if not dom:
+                        continue
+                    rank = None
+                    if parts and parts[0].isdigit():
+                        rank = int(parts[0])
+                    rows.append((rank if rank is not None else idx, dom))
+                rows.sort(key=lambda x: x[0])
+                radar_domains = [d for _, d in rows]
                 if radar_domains:
                     log(f"step1: Cloudflare Radar dataset '{ds.get('title')}' -> {len(radar_domains)} domains")
         except Exception as exc:  # noqa: BLE001
