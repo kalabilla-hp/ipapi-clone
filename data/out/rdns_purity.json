@@ -1,69 +1,69 @@
 {
-  "ground_truth_ips": 14599,
-  "ground_truth_tor": 7402,
-  "ground_truth_vpn": 7197,
-  "crawl_records": 2427494,
-  "crawl_ptr_records": 317597,
-  "gt_with_ptr": 6412,
-  "gt_ptr_coverage_pct": 43.92,
-  "vpn_gt_ptr_pct": 26.39,
-  "tor_gt_ptr_pct": 60.97,
-  "candidate_patterns": 5689,
+  "ground_truth_ips": 18639,
+  "ground_truth_tor": 7625,
+  "ground_truth_vpn": 11014,
+  "crawl_records": 74045092,
+  "crawl_ptr_records": 4305870,
+  "gt_with_ptr": 7273,
+  "gt_ptr_coverage_pct": 39.02,
+  "vpn_gt_ptr_pct": 24.87,
+  "tor_gt_ptr_pct": 59.46,
+  "candidate_patterns": 6340,
   "top_candidate_patterns": [
     {
       "pattern": "datapacket.com",
-      "confirmed": 1273,
-      "crawl_total": 23
+      "confirmed": 1738,
+      "crawl_total": 213
     },
     {
       "pattern": "zare.com",
-      "confirmed": 290,
-      "crawl_total": 11
+      "confirmed": 306,
+      "crawl_total": 110
     },
     {
       "pattern": "baremetal.zare.com",
-      "confirmed": 290,
-      "crawl_total": 11
+      "confirmed": 306,
+      "crawl_total": 103
     },
     {
       "pattern": "your-server.de",
-      "confirmed": 226,
-      "crawl_total": 1040
+      "confirmed": 227,
+      "crawl_total": 12660
     },
     {
       "pattern": "clients.your-server.de",
-      "confirmed": 226,
-      "crawl_total": 1021
+      "confirmed": 227,
+      "crawl_total": 12632
     },
     {
       "pattern": "tzulo.com",
-      "confirmed": 129,
-      "crawl_total": 15
+      "confirmed": 218,
+      "crawl_total": 353
     },
     {
       "pattern": "cust.tzulo.com",
-      "confirmed": 129,
-      "crawl_total": 15
+      "confirmed": 218,
+      "crawl_total": 353
+    },
+    {
+      "pattern": "cdn77.com",
+      "confirmed": 143,
+      "crawl_total": 38
     },
     {
       "pattern": "colocrossing.com",
-      "confirmed": 103,
-      "crawl_total": 90
+      "confirmed": 110,
+      "crawl_total": 1189
     },
     {
       "pattern": "quintex.com",
       "confirmed": 100,
-      "crawl_total": 0
-    },
-    {
-      "pattern": "cdn77.com",
-      "confirmed": 100,
-      "crawl_total": 2
+      "crawl_total": 3
     },
     {
       "pattern": "pbiaas.com",
-      "confirmed": 98,
-      "crawl_total": 70
+      "confirmed": 96,
+      "crawl_total": 1168
     },
     {
       "pattern": "emeraldonion.net",
@@ -73,22 +73,22 @@
     {
       "pattern": "ovh.net",
       "confirmed": 94,
-      "crawl_total": 94
+      "crawl_total": 892
     },
     {
       "pattern": "vps.ovh.net",
       "confirmed": 94,
-      "crawl_total": 72
+      "crawl_total": 764
     },
     {
       "pattern": "vultrusercontent.com",
       "confirmed": 82,
-      "crawl_total": 95
+      "crawl_total": 942
     },
     {
       "pattern": "infomaniak.ch",
       "confirmed": 77,
-      "crawl_total": 7
+      "crawl_total": 86
     },
     {
       "pattern": "for-privacy.net",
@@ -96,492 +96,296 @@
       "crawl_total": 0
     },
     {
-      "pattern": "linodeusercontent.com",
-      "confirmed": 64,
-      "crawl_total": 86
-    },
-    {
-      "pattern": "ip.linodeusercontent.com",
-      "confirmed": 64,
-      "crawl_total": 86
-    },
-    {
       "pattern": "relayon.org",
       "confirmed": 63,
       "crawl_total": 0
+    },
+    {
+      "pattern": "linodeusercontent.com",
+      "confirmed": 61,
+      "crawl_total": 2701
+    },
+    {
+      "pattern": "ip.linodeusercontent.com",
+      "confirmed": 61,
+      "crawl_total": 2701
     }
   ],
-  "promoted_rules": 78,
-  "rejected_rules": 621,
-  "discovered_anonymizer_ips": 477,
+  "promoted_rules": 52,
+  "rejected_rules": 981,
+  "discovered_anonymizer_ips": 537,
   "promoted": [
     {
       "rule": "datapacket.com",
-      "confirmed": 1273,
-      "total": 1273,
-      "crawl_total": 23,
+      "confirmed": 1738,
+      "total": 1738,
+      "crawl_total": 213,
       "purity": 1.0
     },
     {
       "rule": "zare.com",
-      "confirmed": 290,
-      "total": 290,
-      "crawl_total": 11,
+      "confirmed": 306,
+      "total": 306,
+      "crawl_total": 110,
       "purity": 1.0
     },
     {
       "rule": "baremetal.zare.com",
-      "confirmed": 290,
-      "total": 290,
-      "crawl_total": 11,
-      "purity": 1.0
-    },
-    {
-      "rule": "tzulo.com",
-      "confirmed": 129,
-      "total": 129,
-      "crawl_total": 15,
-      "purity": 1.0
-    },
-    {
-      "rule": "cust.tzulo.com",
-      "confirmed": 129,
-      "total": 129,
-      "crawl_total": 15,
-      "purity": 1.0
-    },
-    {
-      "rule": "colocrossing.com",
-      "confirmed": 103,
-      "total": 103,
-      "crawl_total": 90,
+      "confirmed": 306,
+      "total": 306,
+      "crawl_total": 103,
       "purity": 1.0
     },
     {
       "rule": "cdn77.com",
+      "confirmed": 143,
+      "total": 143,
+      "crawl_total": 38,
+      "purity": 1.0
+    },
+    {
+      "rule": "quintex.com",
       "confirmed": 100,
       "total": 100,
+      "crawl_total": 3,
+      "purity": 1.0
+    },
+    {
+      "rule": "ipxon.net",
+      "confirmed": 50,
+      "total": 50,
+      "crawl_total": 20,
+      "purity": 1.0
+    },
+    {
+      "rule": "aluy.net",
+      "confirmed": 47,
+      "total": 47,
+      "crawl_total": 9,
+      "purity": 1.0
+    },
+    {
+      "rule": "maxko-hosting.net",
+      "confirmed": 43,
+      "total": 43,
       "crawl_total": 2,
       "purity": 1.0
     },
     {
-      "rule": "pbiaas.com",
-      "confirmed": 98,
-      "total": 98,
-      "crawl_total": 70,
-      "purity": 1.0
-    },
-    {
-      "rule": "ovh.net",
-      "confirmed": 94,
-      "total": 94,
-      "crawl_total": 94,
-      "purity": 1.0
-    },
-    {
-      "rule": "vps.ovh.net",
-      "confirmed": 94,
-      "total": 94,
-      "crawl_total": 72,
-      "purity": 1.0
-    },
-    {
-      "rule": "infomaniak.ch",
-      "confirmed": 77,
-      "total": 77,
-      "crawl_total": 7,
-      "purity": 1.0
-    },
-    {
-      "rule": "m247.com",
+      "rule": "no-mans-land.m247.com",
       "confirmed": 32,
       "total": 32,
-      "crawl_total": 1,
+      "crawl_total": 32,
       "purity": 1.0
     },
     {
-      "rule": "privatelayer.com",
-      "confirmed": 26,
-      "total": 26,
+      "rule": "finalhosting.cz",
+      "confirmed": 19,
+      "total": 19,
       "crawl_total": 2,
       "purity": 1.0
     },
     {
-      "rule": "hostedby.privatelayer.com",
-      "confirmed": 26,
-      "total": 26,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "poneytelecom.eu",
-      "confirmed": 24,
-      "total": 24,
-      "crawl_total": 16,
-      "purity": 1.0
-    },
-    {
-      "rule": "rev.poneytelecom.eu",
-      "confirmed": 24,
-      "total": 24,
-      "crawl_total": 16,
-      "purity": 1.0
-    },
-    {
-      "rule": "ovh.ca",
-      "confirmed": 22,
-      "total": 22,
-      "crawl_total": 15,
-      "purity": 1.0
-    },
-    {
-      "rule": "vps.ovh.ca",
-      "confirmed": 22,
-      "total": 22,
-      "crawl_total": 15,
-      "purity": 1.0
-    },
-    {
-      "rule": "ovh.us",
-      "confirmed": 21,
-      "total": 21,
-      "crawl_total": 18,
-      "purity": 1.0
-    },
-    {
-      "rule": "vps.ovh.us",
-      "confirmed": 21,
-      "total": 21,
-      "crawl_total": 18,
-      "purity": 1.0
-    },
-    {
-      "rule": "quicksrv.de",
-      "confirmed": 21,
-      "total": 21,
-      "crawl_total": 4,
-      "purity": 1.0
-    },
-    {
-      "rule": "edisglobal.com",
-      "confirmed": 19,
-      "total": 19,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "static.edisglobal.com",
-      "confirmed": 19,
-      "total": 19,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "hotsrv.de",
-      "confirmed": 17,
-      "total": 17,
-      "crawl_total": 4,
-      "purity": 1.0
-    },
-    {
-      "rule": "luckysrv.de",
+      "rule": "servers.guru",
       "confirmed": 15,
       "total": 15,
-      "crawl_total": 1,
+      "crawl_total": 11,
       "purity": 1.0
     },
     {
-      "rule": "init7.net",
-      "confirmed": 15,
-      "total": 15,
-      "crawl_total": 7,
-      "purity": 1.0
-    },
-    {
-      "rule": "ultrasrv.de",
+      "rule": "brokenbotnet.com",
       "confirmed": 14,
       "total": 14,
       "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "nicesrv.de",
-      "confirmed": 14,
-      "total": 14,
-      "crawl_total": 5,
-      "purity": 1.0
-    },
-    {
-      "rule": "megasrv.de",
-      "confirmed": 13,
-      "total": 13,
-      "crawl_total": 4,
-      "purity": 1.0
-    },
-    {
-      "rule": "hosted-by-worldstream.net",
-      "confirmed": 12,
-      "total": 12,
-      "crawl_total": 6,
-      "purity": 1.0
-    },
-    {
-      "rule": "bestsrv.de",
-      "confirmed": 12,
-      "total": 12,
-      "crawl_total": 5,
       "purity": 1.0
     },
     {
       "rule": "deluxhost.net",
       "confirmed": 12,
       "total": 12,
-      "crawl_total": 1,
+      "crawl_total": 6,
       "purity": 1.0
     },
     {
-      "rule": "vpshouse.xyz",
+      "rule": "ryamer.net",
       "confirmed": 12,
       "total": 12,
-      "crawl_total": 2,
+      "crawl_total": 3,
       "purity": 1.0
     },
     {
-      "rule": "powersrv.de",
+      "rule": "static.ryamer.net",
+      "confirmed": 12,
+      "total": 12,
+      "crawl_total": 3,
+      "purity": 1.0
+    },
+    {
+      "rule": "rockhoster.net",
       "confirmed": 11,
       "total": 11,
-      "crawl_total": 3,
-      "purity": 1.0
-    },
-    {
-      "rule": "yourvserver.net",
-      "confirmed": 10,
-      "total": 10,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "cherryservers.net",
-      "confirmed": 10,
-      "total": 10,
-      "crawl_total": 8,
-      "purity": 1.0
-    },
-    {
-      "rule": "ptr.cherryservers.net",
-      "confirmed": 10,
-      "total": 10,
-      "crawl_total": 8,
-      "purity": 1.0
-    },
-    {
-      "rule": "goodsrv.de",
-      "confirmed": 10,
-      "total": 10,
       "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "supersrv.de",
-      "confirmed": 10,
-      "total": 10,
-      "crawl_total": 3,
-      "purity": 1.0
-    },
-    {
-      "rule": "griffin.net.uk",
-      "confirmed": 10,
-      "total": 10,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "nobody.yourvserver.net",
-      "confirmed": 9,
-      "total": 9,
-      "crawl_total": 2,
       "purity": 1.0
     },
     {
       "rule": "threatoff.eu",
       "confirmed": 9,
       "total": 9,
-      "crawl_total": 2,
+      "crawl_total": 5,
       "purity": 1.0
     },
     {
-      "rule": "njalla.net",
+      "rule": "as215248.net",
       "confirmed": 9,
       "total": 9,
-      "crawl_total": 3,
+      "crawl_total": 6,
       "purity": 1.0
     },
     {
-      "rule": "masterinter.net",
+      "rule": "93.finalhosting.cz",
+      "confirmed": 9,
+      "total": 9,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "no-rdns.m247.com",
+      "confirmed": 9,
+      "total": 9,
+      "crawl_total": 6,
+      "purity": 1.0
+    },
+    {
+      "rule": "162.vpshouse.xyz",
       "confirmed": 8,
       "total": 8,
-      "crawl_total": 2,
+      "crawl_total": 1,
       "purity": 1.0
     },
     {
-      "rule": "static.masterinter.net",
+      "rule": "pfcloud.network",
       "confirmed": 8,
       "total": 8,
-      "crawl_total": 2,
+      "crawl_total": 4,
       "purity": 1.0
     },
     {
-      "rule": "fiber7.init7.net",
+      "rule": "ptr.pfcloud.network",
       "confirmed": 8,
       "total": 8,
-      "crawl_total": 2,
+      "crawl_total": 4,
       "purity": 1.0
     },
     {
-      "rule": "fhsu.edu",
+      "rule": "reliablehosting.com",
       "confirmed": 8,
       "total": 8,
-      "crawl_total": 2,
+      "crawl_total": 8,
       "purity": 1.0
     },
     {
-      "rule": "happysrv.de",
+      "rule": "hosterapi.de",
       "confirmed": 7,
       "total": 7,
-      "crawl_total": 2,
+      "crawl_total": 1,
       "purity": 1.0
     },
     {
-      "rule": "freedominter.net",
+      "rule": "lowhosting.org",
       "confirmed": 7,
       "total": 7,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "by.freedominter.net",
-      "confirmed": 7,
-      "total": 7,
-      "crawl_total": 2,
+      "crawl_total": 5,
       "purity": 1.0
     },
     {
       "rule": "serverastra.com",
       "confirmed": 7,
       "total": 7,
-      "crawl_total": 4,
+      "crawl_total": 1,
       "purity": 1.0
     },
     {
-      "rule": "gthost.com",
+      "rule": "ec.ipxon.net",
       "confirmed": 6,
       "total": 6,
-      "crawl_total": 2,
+      "crawl_total": 3,
       "purity": 1.0
     },
     {
-      "rule": "clients.gthost.com",
+      "rule": "angani.co",
       "confirmed": 6,
       "total": 6,
-      "crawl_total": 2,
+      "crawl_total": 3,
       "purity": 1.0
     },
     {
-      "rule": "stratoserver.net",
+      "rule": "ips.angani.co",
+      "confirmed": 6,
+      "total": 6,
+      "crawl_total": 3,
+      "purity": 1.0
+    },
+    {
+      "rule": "datalogistics.lt",
       "confirmed": 6,
       "total": 6,
       "crawl_total": 1,
       "purity": 1.0
     },
     {
-      "rule": "coolhousing.net",
-      "confirmed": 6,
-      "total": 6,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "1blu.de",
+      "rule": "madcom.al",
       "confirmed": 6,
       "total": 6,
       "crawl_total": 1,
       "purity": 1.0
     },
     {
-      "rule": "m247.ro",
+      "rule": "pa.ipxon.net",
       "confirmed": 6,
       "total": 6,
-      "crawl_total": 5,
+      "crawl_total": 1,
       "purity": 1.0
     },
     {
-      "rule": "cloudzy.com",
+      "rule": "82.vultrusercontent.com",
       "confirmed": 5,
       "total": 5,
-      "crawl_total": 4,
+      "crawl_total": 1,
       "purity": 1.0
     },
     {
-      "rule": "static.cloudzy.com",
+      "rule": "46.finalhosting.cz",
       "confirmed": 5,
       "total": 5,
-      "crawl_total": 4,
+      "crawl_total": 1,
       "purity": 1.0
     },
     {
-      "rule": "keymachine.de",
+      "rule": "ip-51-81-56.us",
       "confirmed": 5,
       "total": 5,
-      "crawl_total": 2,
+      "crawl_total": 3,
       "purity": 1.0
     },
     {
-      "rule": "37.in-addr.arpa",
+      "rule": "duckdns.org",
       "confirmed": 4,
       "total": 4,
-      "crawl_total": 1,
+      "crawl_total": 2,
       "purity": 1.0
     },
     {
       "rule": "74.vpshouse.xyz",
       "confirmed": 4,
       "total": 4,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "host.njalla.net",
-      "confirmed": 4,
-      "total": 4,
-      "crawl_total": 3,
-      "purity": 1.0
-    },
-    {
-      "rule": "free.fr",
-      "confirmed": 4,
-      "total": 4,
       "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "hd.free.fr",
-      "confirmed": 4,
-      "total": 4,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "aixit.com",
-      "confirmed": 4,
-      "total": 4,
-      "crawl_total": 2,
       "purity": 1.0
     },
     {
       "rule": "static.aixit.com",
       "confirmed": 4,
       "total": 4,
-      "crawl_total": 2,
+      "crawl_total": 3,
       "purity": 1.0
     },
     {
@@ -599,93 +403,268 @@
       "purity": 1.0
     },
     {
-      "rule": "csail.mit.edu",
-      "confirmed": 4,
-      "total": 4,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "ramnode.com",
-      "confirmed": 4,
-      "total": 4,
-      "crawl_total": 3,
-      "purity": 1.0
-    },
-    {
-      "rule": "cloud.ramnode.com",
-      "confirmed": 4,
-      "total": 4,
-      "crawl_total": 3,
-      "purity": 1.0
-    },
-    {
-      "rule": "ikexpress.com",
-      "confirmed": 4,
-      "total": 4,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "as1101.net",
-      "confirmed": 4,
-      "total": 4,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "fastwebserver.de",
-      "confirmed": 3,
-      "total": 3,
-      "crawl_total": 3,
-      "purity": 1.0
-    },
-    {
-      "rule": "startdedicated.com",
+      "rule": "io.vn",
       "confirmed": 3,
       "total": 3,
       "crawl_total": 1,
       "purity": 1.0
     },
     {
-      "rule": "obe.net",
+      "rule": "mtl2.servers.guru",
+      "confirmed": 3,
+      "total": 3,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "trafficplex.cloud",
       "confirmed": 3,
       "total": 3,
       "crawl_total": 2,
       "purity": 1.0
     },
     {
-      "rule": "ip.obe.net",
+      "rule": "vpsone.xyz",
       "confirmed": 3,
       "total": 3,
-      "crawl_total": 2,
+      "crawl_total": 3,
       "purity": 1.0
+    },
+    {
+      "rule": "mdfnet.se",
+      "confirmed": 3,
+      "total": 3,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "op-net.com",
+      "confirmed": 3,
+      "total": 3,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "ar.ipxon.net",
+      "confirmed": 3,
+      "total": 3,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "xcelx.net",
+      "confirmed": 3,
+      "total": 3,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "m247.com",
+      "confirmed": 44,
+      "total": 46,
+      "crawl_total": 46,
+      "purity": 0.9565
+    },
+    {
+      "rule": "vpshouse.xyz",
+      "confirmed": 12,
+      "total": 13,
+      "crawl_total": 13,
+      "purity": 0.9231
+    },
+    {
+      "rule": "1984.is",
+      "confirmed": 12,
+      "total": 13,
+      "crawl_total": 13,
+      "purity": 0.9231
     }
   ],
   "rejected_top": [
     {
-      "rule": "ptr.default",
+      "rule": "200.pbiaas.com",
       "confirmed": 1,
       "total": 1,
       "crawl_total": 1,
       "purity": 1.0
     },
     {
-      "rule": "serveur-vps.net",
+      "rule": "tor29.quintex.com",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "tor30.quintex.com",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "unn-79-127-147-247.datapacket.com",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "a89-182-36-23.net-htp.de",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "id-relay.brokenbotnet.com",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "unn-149-88-104-39.datapacket.com",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "unn-169-150-203-143.datapacket.com",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "tor38.quintex.com",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "unn-138-199-33-98.datapacket.com",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "sbcglobal.ne",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "isp.llc",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "tor-exit.isp.llc",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "as207590.net",
+      "confirmed": 2,
+      "total": 2,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "public-cloud.as207590.net",
+      "confirmed": 2,
+      "total": 2,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "as215599.net",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "rscomputers-ks.com",
       "confirmed": 2,
       "total": 2,
       "crawl_total": 2,
       "purity": 1.0
     },
     {
-      "rule": "mrsn.at",
+      "rule": "prn.rscomputers-ks.com",
       "confirmed": 2,
       "total": 2,
       "crawl_total": 2,
       "purity": 1.0
     },
     {
-      "rule": "230.vultrusercontent.com",
+      "rule": "unassigned.hosterapi.de",
+      "confirmed": 2,
+      "total": 2,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "165.vultrusercontent.com",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "hostname.com",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "17.vultrusercontent.com",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "58.vultrusercontent.com",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "186.vultrusercontent.com",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "nip.io",
+      "confirmed": 2,
+      "total": 2,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "karabro.net",
+      "confirmed": 1,
+      "total": 1,
+      "crawl_total": 1,
+      "purity": 1.0
+    },
+    {
+      "rule": "ipv4.karabro.net",
       "confirmed": 1,
       "total": 1,
       "crawl_total": 1,
@@ -695,184 +674,23 @@
       "rule": "ifog.es",
       "confirmed": 2,
       "total": 2,
-      "crawl_total": 2,
+      "crawl_total": 1,
       "purity": 1.0
     },
     {
       "rule": "bcn.ifog.es",
       "confirmed": 2,
       "total": 2,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "hostmyservers.me",
-      "confirmed": 2,
-      "total": 2,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "openbsd.amsterdam",
-      "confirmed": 1,
-      "total": 1,
       "crawl_total": 1,
       "purity": 1.0
     },
     {
-      "rule": "powered-by.openbsd.amsterdam",
-      "confirmed": 1,
-      "total": 1,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "5.vultrusercontent.com",
-      "confirmed": 1,
-      "total": 1,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "toldoh.sbcglobal.net",
-      "confirmed": 1,
-      "total": 1,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "197.get.no",
-      "confirmed": 1,
-      "total": 1,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "86.in-addr.arpa",
-      "confirmed": 1,
-      "total": 1,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "as40244.net",
+      "rule": "nl200.servers.guru",
       "confirmed": 2,
       "total": 2,
       "crawl_total": 1,
       "purity": 1.0
-    },
-    {
-      "rule": "static.as40244.net",
-      "confirmed": 2,
-      "total": 2,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "uni-erlangen.de",
-      "confirmed": 2,
-      "total": 2,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "sollutium.com",
-      "confirmed": 1,
-      "total": 1,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "dedicated.sollutium.com",
-      "confirmed": 1,
-      "total": 1,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "servdiscount-customer.com",
-      "confirmed": 1,
-      "total": 1,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "vutbr.cz",
-      "confirmed": 1,
-      "total": 1,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "xvps.ne.jp",
-      "confirmed": 1,
-      "total": 1,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "xmission.com",
-      "confirmed": 2,
-      "total": 2,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "vsm.sh",
-      "confirmed": 2,
-      "total": 2,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "customer.vsm.sh",
-      "confirmed": 2,
-      "total": 2,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "server4you.de",
-      "confirmed": 1,
-      "total": 1,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "hosted-by-itldc.com",
-      "confirmed": 2,
-      "total": 2,
-      "crawl_total": 2,
-      "purity": 1.0
-    },
-    {
-      "rule": "bigv.io",
-      "confirmed": 1,
-      "total": 1,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "uk0.bigv.io",
-      "confirmed": 1,
-      "total": 1,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "us.m247.ro",
-      "confirmed": 2,
-      "total": 2,
-      "crawl_total": 1,
-      "purity": 1.0
-    },
-    {
-      "rule": "vultrusercontent.com",
-      "confirmed": 82,
-      "total": 95,
-      "crawl_total": 95,
-      "purity": 0.8632
     }
   ],
-  "seconds": 33.1
+  "seconds": 142.9
 }

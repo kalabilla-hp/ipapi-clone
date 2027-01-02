@@ -1,1 +1,1202 @@
-{}
+{
+ "1.2.244.248": {
+  "hostname": "node-n3s.pool-1-2.dynamic.nt-isp.net",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "1.72.133.144": {
+  "hostname": "mo1-72-133-144.air.mopera.net",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "1.76.246.72": {
+  "hostname": "mo1-76-246-72.air.mopera.net",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "1.94.185.40": {
+  "hostname": "ecs-1-94-185-40.compute.hwclouds-dns.com",
+  "category": "cloud",
+  "provider": "",
+  "rule": "keyword:hosting-strong"
+ },
+ "1.112.124.8": {
+  "hostname": "softbank001112124008.bbtec.net",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "1.121.93.120": {
+  "hostname": "cpe-1-121-93-120.bpw3-r-036.woo.qld.bigpond.net.au",
+  "category": "residential",
+  "provider": "Telstra",
+  "rule": "suffix:bigpond.net.au"
+ },
+ "1.122.216.96": {
+  "hostname": "cpe-1-122-216-96.bp1w-r-961.wel.wa.bigpond.net.au",
+  "category": "residential",
+  "provider": "Telstra",
+  "rule": "suffix:bigpond.net.au"
+ },
+ "1.159.217.8": {
+  "hostname": "cpe-1-159-217-8.wb05.wa.asp.telstra.net",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "1.168.186.120": {
+  "hostname": "1-168-186-120.dynamic-ip.hinet.net",
+  "category": "residential",
+  "provider": "HiNet",
+  "rule": "suffix:hinet.net"
+ },
+ "1.173.43.48": {
+  "hostname": "1-173-43-48.dynamic-ip.hinet.net",
+  "category": "residential",
+  "provider": "HiNet",
+  "rule": "suffix:hinet.net"
+ },
+ "2.10.106.72": {
+  "hostname": "lfbn-ren-1-266-72.w2-10.abo.wanadoo.fr",
+  "category": "residential",
+  "provider": "Orange",
+  "rule": "suffix:wanadoo.fr"
+ },
+ "2.13.96.24": {
+  "hostname": "arennes-654-1-113-24.w2-13.abo.wanadoo.fr",
+  "category": "residential",
+  "provider": "Orange",
+  "rule": "suffix:wanadoo.fr"
+ },
+ "2.16.85.232": {
+  "hostname": "a2-16-85-232.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ },
+ "2.17.208.208": {
+  "hostname": "a2-17-208-208.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ },
+ "2.19.75.184": {
+  "hostname": "a2-19-75-184.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ },
+ "2.20.198.160": {
+  "hostname": "a2-20-198-160.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ },
+ "2.23.188.112": {
+  "hostname": "a2-23-188-112.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ },
+ "2.28.45.40": {
+  "hostname": "static.40.45.28.2.clients.your-server.de",
+  "category": "hosting",
+  "provider": "Hetzner",
+  "rule": "suffix:your-server.de"
+ },
+ "2.77.5.16": {
+  "hostname": "2-77-5-16.kcell.kz",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "2.78.127.248": {
+  "hostname": "2-78-127-248.kcell.kz",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "2.81.117.200": {
+  "hostname": "bl20-117-200.dsl.telepac.pt",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "2.87.97.104": {
+  "hostname": "ppp-2-87-97-104.home.otenet.gr",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "2.96.66.216": {
+  "hostname": "host-2-96-66-216.as13285.net",
+  "category": "hosting",
+  "provider": "",
+  "rule": "keyword:hosting-weak"
+ },
+ "2.97.189.192": {
+  "hostname": "host-2-97-189-192.as13285.net",
+  "category": "hosting",
+  "provider": "",
+  "rule": "keyword:hosting-weak"
+ },
+ "2.99.56.168": {
+  "hostname": "host-2-99-56-168.as13285.net",
+  "category": "hosting",
+  "provider": "",
+  "rule": "keyword:hosting-weak"
+ },
+ "2.100.179.144": {
+  "hostname": "host-2-100-179-144.as13285.net",
+  "category": "hosting",
+  "provider": "",
+  "rule": "keyword:hosting-weak"
+ },
+ "2.115.128.160": {
+  "hostname": "host-2-115-128-160.business.telecomitalia.it",
+  "category": "residential",
+  "provider": "Telecom Italia",
+  "rule": "suffix:telecomitalia.it"
+ },
+ "2.119.241.88": {
+  "hostname": "host-2-119-241-88.business.telecomitalia.it",
+  "category": "residential",
+  "provider": "Telecom Italia",
+  "rule": "suffix:telecomitalia.it"
+ },
+ "2.136.57.80": {
+  "hostname": "80.red-2-136-57.staticip.rima-tde.net",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "2.137.180.56": {
+  "hostname": "56.red-2-137-180.dynamicip.rima-tde.net",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "2.142.36.240": {
+  "hostname": "240.red-2-142-36.dynamicip.rima-tde.net",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "2.143.159.216": {
+  "hostname": "216.red-2-143-159.dynamicip.rima-tde.net",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "2.149.139.120": {
+  "hostname": "2.149.139.120.tmi.telenormobil.no",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "2.151.6.96": {
+  "hostname": "2.151.6.96.tmi.telenormobil.no",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "2.155.119.24": {
+  "hostname": "2.155.119.24.dyn.user.ono.com",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "2.201.89.48": {
+  "hostname": "dslb-002-201-089-048.002.201.pools.vodafone-ip.de",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "2.202.212.24": {
+  "hostname": "dslb-002-202-212-024.002.202.pools.vodafone-ip.de",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "2.204.79.0": {
+  "hostname": "dslb-002-204-079-000.002.204.pools.vodafone-ip.de",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "2.207.68.208": {
+  "hostname": "dslb-002-207-068-208.002.207.pools.vodafone-ip.de",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "2.210.58.160": {
+  "hostname": "dynamic-002-210-058-160.2.210.pool.telefonica.de",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "2.214.171.88": {
+  "hostname": "dynamic-002-214-171-088.2.214.pool.telefonica.de",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "2.235.100.8": {
+  "hostname": "2-235-100-8.ip227.fastwebnet.it",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "2.238.89.216": {
+  "hostname": "2-238-89-216.ip243.fastwebnet.it",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "2.241.79.168": {
+  "hostname": "dynamic-002-241-079-168.2.241.pool.telefonica.de",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "2.244.69.120": {
+  "hostname": "dynamic-002-244-069-120.2.244.pool.telefonica.de",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "2.245.192.96": {
+  "hostname": "dynamic-002-245-192-096.2.245.pool.telefonica.de",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "3.17.223.152": {
+  "hostname": "ec2-3-17-223-152.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.20.213.104": {
+  "hostname": "ec2-3-20-213-104.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.25.70.32": {
+  "hostname": "ec2-3-25-70-32.ap-southeast-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.31.49.192": {
+  "hostname": "ec2-3-31-49-192.us-gov-west-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.32.172.168": {
+  "hostname": "ec2-3-32-172-168.us-gov-west-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.34.39.144": {
+  "hostname": "ec2-3-34-39-144.ap-northeast-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.41.142.24": {
+  "hostname": "ec2-3-41-142-24.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "3.82.255.120": {
+  "hostname": "ec2-3-82-255-120.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "3.84.122.96": {
+  "hostname": "ec2-3-84-122-96.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "3.102.61.64": {
+  "hostname": "ec2-3-102-61-64.ap-southeast-6.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.103.184.40": {
+  "hostname": "ec2-3-103-184-40.ap-southeast-6.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.105.51.16": {
+  "hostname": "ec2-3-105-51-16.ap-southeast-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.109.163.200": {
+  "hostname": "ec2-3-109-163-200.ap-south-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.115.143.104": {
+  "hostname": "ec2-3-115-143-104.ap-northeast-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.121.123.8": {
+  "hostname": "ec2-3-121-123-8.eu-central-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.130.92.120": {
+  "hostname": "ec2-3-130-92-120.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.133.82.72": {
+  "hostname": "ec2-3-133-82-72.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.136.72.24": {
+  "hostname": "ec2-3-136-72-24.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.137.195.0": {
+  "hostname": "ec2-3-137-195-0.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.146.164.112": {
+  "hostname": "ec2-3-146-164-112.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.161.113.128": {
+  "hostname": "server-3-161-113-128.mct50.r.cloudfront.net",
+  "category": "cloud",
+  "provider": "AWS CloudFront",
+  "rule": "suffix:cloudfront.net"
+ },
+ "3.162.236.104": {
+  "hostname": "server-3-162-236-104.scl51.r.cloudfront.net",
+  "category": "cloud",
+  "provider": "AWS CloudFront",
+  "rule": "suffix:cloudfront.net"
+ },
+ "3.164.103.80": {
+  "hostname": "server-3-164-103-80.yto53.r.cloudfront.net",
+  "category": "cloud",
+  "provider": "AWS CloudFront",
+  "rule": "suffix:cloudfront.net"
+ },
+ "3.165.226.56": {
+  "hostname": "server-3-165-226-56.dub56.r.cloudfront.net",
+  "category": "cloud",
+  "provider": "AWS CloudFront",
+  "rule": "suffix:cloudfront.net"
+ },
+ "3.167.93.32": {
+  "hostname": "server-3-167-93-32.iad55.r.cloudfront.net",
+  "category": "cloud",
+  "provider": "AWS CloudFront",
+  "rule": "suffix:cloudfront.net"
+ },
+ "3.170.82.240": {
+  "hostname": "server-3-170-82-240.atl59.r.cloudfront.net",
+  "category": "cloud",
+  "provider": "AWS CloudFront",
+  "rule": "suffix:cloudfront.net"
+ },
+ "3.208.206.128": {
+  "hostname": "ec2-3-208-206-128.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "3.217.175.240": {
+  "hostname": "ec2-3-217-175-240.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "3.220.165.192": {
+  "hostname": "ec2-3-220-165-192.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "3.226.145.96": {
+  "hostname": "ec2-3-226-145-96.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "3.229.135.48": {
+  "hostname": "ec2-3-229-135-48.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "3.231.2.24": {
+  "hostname": "ec2-3-231-2-24.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "3.233.247.232": {
+  "hostname": "ec2-3-233-247-232.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "3.235.114.208": {
+  "hostname": "ec2-3-235-114-208.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "3.236.237.184": {
+  "hostname": "ec2-3-236-237-184.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "3.248.196.248": {
+  "hostname": "ec2-3-248-196-248.eu-west-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "3.250.63.224": {
+  "hostname": "ec2-3-250-63-224.eu-west-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "4.16.115.120": {
+  "hostname": "preventice.com",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "4.17.238.96": {
+  "hostname": "Americas.US.10174.IP1.regusnet.com",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "4.35.177.64": {
+  "hostname": "gateway.bcenters.com",
+  "category": "infrastructure",
+  "provider": "",
+  "rule": "keyword:infra"
+ },
+ "4.60.218.168": {
+  "hostname": "chcgil2-ar3-4-60-218-168.cv.dsl.gtei.net",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "4.84.137.40": {
+  "hostname": "dialup-4.84.137.40.Dial1.Atlanta1.Level3.net",
+  "category": "infrastructure",
+  "provider": "Lumen/Level3",
+  "rule": "suffix:level3.net"
+ },
+ "4.87.126.248": {
+  "hostname": "dialup-4.87.126.248.Dial1.Orlando1.Level3.net",
+  "category": "infrastructure",
+  "provider": "Lumen/Level3",
+  "rule": "suffix:level3.net"
+ },
+ "5.4.171.0": {
+  "hostname": "dynamic-005-004-171-000.5.4.pool.telefonica.de",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "5.6.37.232": {
+  "hostname": "dynamic-005-006-037-232.5.6.pool.telefonica.de",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "5.9.27.184": {
+  "hostname": "static.184.27.9.5.clients.your-server.de",
+  "category": "hosting",
+  "provider": "Hetzner",
+  "rule": "suffix:your-server.de"
+ },
+ "5.28.89.128": {
+  "hostname": "5.28.89.128.dyn.pyur.net",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "5.54.253.208": {
+  "hostname": "ppp005054253208.access.hol.gr",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "5.63.223.64": {
+  "hostname": "apn-5-63-223-64.vodafone.hu",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "5.65.90.40": {
+  "hostname": "05415A28.skybroadband.com",
+  "category": "residential",
+  "provider": "Sky",
+  "rule": "suffix:skybroadband.com"
+ },
+ "5.66.213.16": {
+  "hostname": "0542D510.skybroadband.com",
+  "category": "residential",
+  "provider": "Sky",
+  "rule": "suffix:skybroadband.com"
+ },
+ "5.71.69.200": {
+  "hostname": "054745C8.skybroadband.com",
+  "category": "residential",
+  "provider": "Sky",
+  "rule": "suffix:skybroadband.com"
+ },
+ "5.91.254.120": {
+  "hostname": "mob-5-91-254-120.net.vodafone.it",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "5.96.111.48": {
+  "hostname": "host-5-96-111-48.business.telecomitalia.it",
+  "category": "residential",
+  "provider": "Telecom Italia",
+  "rule": "suffix:telecomitalia.it"
+ },
+ "5.97.234.24": {
+  "hostname": "host-5-97-234-24.business.telecomitalia.it",
+  "category": "residential",
+  "provider": "Telecom Italia",
+  "rule": "suffix:telecomitalia.it"
+ },
+ "5.148.60.232": {
+  "hostname": "5-148-60-232.cust-5.exponential-e.net",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "5.161.143.16": {
+  "hostname": "static.16.143.161.5.clients.your-server.de",
+  "category": "hosting",
+  "provider": "Hetzner",
+  "rule": "suffix:your-server.de"
+ },
+ "5.173.102.80": {
+  "hostname": "user-5-173-102-80.play-internet.pl",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "5.205.246.64": {
+  "hostname": "64.red-5-205-246.dynamicip.rima-tde.net",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "5.241.124.0": {
+  "hostname": "m5-241-124-0.cust.tele2.lv",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "8.3.92.112": {
+  "hostname": "8-3-92-112.starry-inc.net",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "8.228.86.48": {
+  "hostname": "48.86.228.8.bc.googleusercontent.com",
+  "category": "cloud",
+  "provider": "Google Cloud",
+  "rule": "suffix:googleusercontent.com"
+ },
+ "8.229.209.24": {
+  "hostname": "24.209.229.8.bc.googleusercontent.com",
+  "category": "cloud",
+  "provider": "Google Cloud",
+  "rule": "suffix:googleusercontent.com"
+ },
+ "8.231.76.0": {
+  "hostname": "0.76.231.8.bc.googleusercontent.com",
+  "category": "cloud",
+  "provider": "Google Cloud",
+  "rule": "suffix:googleusercontent.com"
+ },
+ "8.232.198.232": {
+  "hostname": "232.198.232.8.bc.googleusercontent.com",
+  "category": "cloud",
+  "provider": "Google Cloud",
+  "rule": "suffix:googleusercontent.com"
+ },
+ "8.234.65.208": {
+  "hostname": "208.65.234.8.bc.googleusercontent.com",
+  "category": "cloud",
+  "provider": "Google Cloud",
+  "rule": "suffix:googleusercontent.com"
+ },
+ "8.235.188.184": {
+  "hostname": "184.188.235.8.bc.googleusercontent.com",
+  "category": "cloud",
+  "provider": "Google Cloud",
+  "rule": "suffix:googleusercontent.com"
+ },
+ "8.237.55.160": {
+  "hostname": "160.55.237.8.bc.googleusercontent.com",
+  "category": "cloud",
+  "provider": "Google Cloud",
+  "rule": "suffix:googleusercontent.com"
+ },
+ "9.161.202.48": {
+  "hostname": "customer.isp.starlink.com",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "9.246.39.216": {
+  "hostname": "customer.nrbiken1.isp.starlink.com",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "9.252.19.120": {
+  "hostname": "customer.isp.starlink.com",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "13.33.48.216": {
+  "hostname": "server-13-33-48-216.fra56.r.cloudfront.net",
+  "category": "cloud",
+  "provider": "AWS CloudFront",
+  "rule": "suffix:cloudfront.net"
+ },
+ "13.40.151.96": {
+  "hostname": "ec2-13-40-151-96.eu-west-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "13.43.141.48": {
+  "hostname": "ec2-13-43-141-48.eu-west-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "13.59.213.40": {
+  "hostname": "ec2-13-59-213-40.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "13.120.132.80": {
+  "hostname": "50.84.780d.ip4.static.sl-reverse.com",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp-weak"
+ },
+ "13.124.245.8": {
+  "hostname": "ec2-13-124-245-8.ap-northeast-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "13.154.143.40": {
+  "hostname": "ec2-13-154-143-40.eu-north-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "13.167.225.80": {
+  "hostname": "ec2-13-167-225-80.us-gov-west-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "13.169.92.56": {
+  "hostname": "38.5c.a90d.ip4.static.sl-reverse.com",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp-weak"
+ },
+ "13.172.82.8": {
+  "hostname": "8.52.ac0d.ip4.static.sl-reverse.com",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp-weak"
+ },
+ "13.175.71.216": {
+  "hostname": "d8.47.af0d.ip4.static.sl-reverse.com",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp-weak"
+ },
+ "13.176.194.192": {
+  "hostname": "c0.c2.b00d.ip4.static.sl-reverse.com",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp-weak"
+ },
+ "13.179.184.144": {
+  "hostname": "90.b8.b30d.ip4.static.sl-reverse.com",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp-weak"
+ },
+ "13.182.174.96": {
+  "hostname": "60.ae.b60d.ip4.static.sl-reverse.com",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp-weak"
+ },
+ "13.184.41.72": {
+  "hostname": "ec2-13-184-41-72.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "13.203.103.16": {
+  "hostname": "ec2-13-203-103-16.ap-south-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "13.222.164.216": {
+  "hostname": "ec2-13-222-164-216.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "13.225.154.168": {
+  "hostname": "server-13-225-154-168.nrt20.r.cloudfront.net",
+  "category": "cloud",
+  "provider": "AWS CloudFront",
+  "rule": "suffix:cloudfront.net"
+ },
+ "13.238.236.208": {
+  "hostname": "ec2-13-238-236-208.ap-southeast-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "13.250.196.16": {
+  "hostname": "ec2-13-250-196-16.ap-southeast-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "14.0.175.176": {
+  "hostname": "14-0-175-176.static.pccw-hkt.com",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp-weak"
+ },
+ "14.101.85.80": {
+  "hostname": "KD014101085080.ppp-bb.dion.ne.jp",
+  "category": "residential",
+  "provider": "",
+  "rule": "keyword:isp"
+ },
+ "14.130.239.112": {
+  "hostname": "ecs-14-130-239-112.compute.hwclouds-dns.com",
+  "category": "cloud",
+  "provider": "",
+  "rule": "keyword:hosting-strong"
+ },
+ "14.199.5.32": {
+  "hostname": "014199005032.ctinets.com",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "15.135.110.240": {
+  "hostname": "ec2-15-135-110-240.ap-southeast-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "15.165.9.16": {
+  "hostname": "ec2-15-165-9-16.ap-northeast-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "15.188.183.144": {
+  "hostname": "ec2-15-188-183-144.eu-west-3.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "15.197.153.0": {
+  "hostname": "a1da1510cdb25523d.awsglobalaccelerator.com",
+  "category": "unclassified",
+  "provider": "",
+  "rule": ""
+ },
+ "15.200.142.208": {
+  "hostname": "ec2-15-200-142-208.us-gov-west-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "15.216.214.200": {
+  "hostname": "ec2-15-216-214-200.eu-south-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "15.224.61.80": {
+  "hostname": "ec2-15-224-61-80.eu-west-3.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "16.25.246.168": {
+  "hostname": "ec2-16-25-246-168.me-south-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "16.28.236.120": {
+  "hostname": "ec2-16-28-236-120.af-south-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "16.55.144.200": {
+  "hostname": "ec2-16-55-144-200.ca-central-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "16.58.134.152": {
+  "hostname": "ec2-16-58-134-152.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "16.65.237.32": {
+  "hostname": "ec2-16-65-237-32.us-gov-east-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "16.148.207.224": {
+  "hostname": "ec2-16-148-207-224.us-west-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "16.171.3.120": {
+  "hostname": "ec2-16-171-3-120.eu-north-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "16.178.106.0": {
+  "hostname": "ec2-16-178-106-0.ap-southeast-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "16.203.147.104": {
+  "hostname": "syn-016-203-147-104.res.spectrum.com",
+  "category": "residential",
+  "provider": "Charter/Spectrum",
+  "rule": "suffix:spectrum.com"
+ },
+ "18.67.133.152": {
+  "hostname": "server-18-67-133-152.gru1.r.cloudfront.net",
+  "category": "cloud",
+  "provider": "AWS CloudFront",
+  "rule": "suffix:cloudfront.net"
+ },
+ "18.89.185.48": {
+  "hostname": "ec2-18-89-185-48.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "18.116.93.128": {
+  "hostname": "ec2-18-116-93-128.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.117.216.104": {
+  "hostname": "ec2-18-117-216-104.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.132.165.120": {
+  "hostname": "ec2-18-132-165-120.eu-west-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.135.155.72": {
+  "hostname": "ec2-18-135-155-72.eu-west-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.138.145.24": {
+  "hostname": "ec2-18-138-145-24.ap-southeast-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.140.12.0": {
+  "hostname": "ec2-18-140-12-0.ap-southeast-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.141.134.232": {
+  "hostname": "ec2-18-141-134-232.ap-southeast-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.143.1.208": {
+  "hostname": "ec2-18-143-1-208.ap-southeast-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.154.217.16": {
+  "hostname": "server-18-154-217-16.dfw56.r.cloudfront.net",
+  "category": "cloud",
+  "provider": "AWS CloudFront",
+  "rule": "suffix:cloudfront.net"
+ },
+ "18.160.196.176": {
+  "hostname": "server-18-160-196-176.ord56.r.cloudfront.net",
+  "category": "cloud",
+  "provider": "AWS CloudFront",
+  "rule": "suffix:cloudfront.net"
+ },
+ "18.162.63.152": {
+  "hostname": "ec2-18-162-63-152.ap-east-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.166.176.80": {
+  "hostname": "ec2-18-166-176-80.ap-east-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.169.166.32": {
+  "hostname": "ec2-18-169-166-32.eu-west-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.171.33.8": {
+  "hostname": "ec2-18-171-33-8.eu-west-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.172.155.240": {
+  "hostname": "server-18-172-155-240.lhr50.r.cloudfront.net",
+  "category": "cloud",
+  "provider": "AWS CloudFront",
+  "rule": "suffix:cloudfront.net"
+ },
+ "18.180.2.120": {
+  "hostname": "ec2-18-180-2-120.ap-northeast-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.182.248.72": {
+  "hostname": "ec2-18-182-248-72.ap-northeast-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.188.227.232": {
+  "hostname": "ec2-18-188-227-232.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.196.74.112": {
+  "hostname": "ec2-18-196-74-112.eu-central-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.206.166.200": {
+  "hostname": "ec2-18-206-166-200.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "18.208.33.176": {
+  "hostname": "ec2-18-208-33-176.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "18.211.23.128": {
+  "hostname": "ec2-18-211-23-128.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "18.212.146.104": {
+  "hostname": "ec2-18-212-146-104.compute-1.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute-1.amazonaws.com"
+ },
+ "18.217.3.32": {
+  "hostname": "ec2-18-217-3-32.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.224.105.168": {
+  "hostname": "ec2-18-224-105-168.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.225.228.144": {
+  "hostname": "ec2-18-225-228-144.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.227.95.120": {
+  "hostname": "ec2-18-227-95-120.us-east-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.230.85.72": {
+  "hostname": "ec2-18-230-85-72.sa-east-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.231.208.48": {
+  "hostname": "ec2-18-231-208-48.sa-east-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.246.157.64": {
+  "hostname": "ec2-18-246-157-64.us-west-2.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "18.252.136.224": {
+  "hostname": "ec2-18-252-136-224.us-gov-east-1.compute.amazonaws.com",
+  "category": "cloud",
+  "provider": "AWS EC2",
+  "rule": "suffix:compute.amazonaws.com"
+ },
+ "23.1.52.184": {
+  "hostname": "a23-1-52-184.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ },
+ "23.5.165.112": {
+  "hostname": "a23-5-165-112.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ },
+ "23.7.32.88": {
+  "hostname": "a23-7-32-88.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ },
+ "23.8.155.64": {
+  "hostname": "a23-8-155-64.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ },
+ "23.10.22.40": {
+  "hostname": "a23-10-22-40.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ },
+ "23.11.145.16": {
+  "hostname": "a23-11-145-16.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ },
+ "23.13.11.248": {
+  "hostname": "a23-13-11-248.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ },
+ "23.14.134.224": {
+  "hostname": "a23-14-134-224.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ },
+ "23.35.63.144": {
+  "hostname": "a23-35-63-144.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ },
+ "23.39.176.72": {
+  "hostname": "a23-39-176-72.deploy.static.akamaitechnologies.com",
+  "category": "cloud",
+  "provider": "Akamai",
+  "rule": "suffix:akamaitechnologies.com"
+ }
+}
