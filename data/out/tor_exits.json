@@ -126,12 +126,6 @@
   "is_exit": false
  },
  {
-  "ip": "2.241.67.253",
-  "nickname": "epsylonhost",
-  "country": "de",
-  "is_exit": false
- },
- {
   "ip": "2.243.115.221",
   "nickname": "simpletorrelay",
   "country": "de",
@@ -240,14 +234,14 @@
   "is_exit": false
  },
  {
-  "ip": "5.9.83.108",
-  "nickname": "AgustinCarstens21",
+  "ip": "5.9.59.78",
+  "nickname": "torrrrr",
   "country": "de",
   "is_exit": false
  },
  {
-  "ip": "5.9.122.185",
-  "nickname": "alfavetix",
+  "ip": "5.9.83.108",
+  "nickname": "AgustinCarstens21",
   "country": "de",
   "is_exit": false
  },
@@ -990,12 +984,6 @@
   "is_exit": true
  },
  {
-  "ip": "5.255.172.176",
-  "nickname": "SnarkRelay",
-  "country": "ua",
-  "is_exit": false
- },
- {
   "ip": "8.5.2.30",
   "nickname": "SunnyValley",
   "country": "us",
@@ -1446,12 +1434,6 @@
   "is_exit": false
  },
  {
-  "ip": "23.92.26.76",
-  "nickname": "Oceanmtts98",
-  "country": "us",
-  "is_exit": false
- },
- {
   "ip": "23.92.26.90",
   "nickname": "nanotor4",
   "country": "us",
@@ -1504,12 +1486,6 @@
   "nickname": "",
   "country": "",
   "is_exit": true
- },
- {
-  "ip": "23.94.99.58",
-  "nickname": "oxyquazl2",
-  "country": "us",
-  "is_exit": false
  },
  {
   "ip": "23.94.148.22",
@@ -3444,6 +3420,12 @@
   "is_exit": false
  },
  {
+  "ip": "24.191.62.109",
+  "nickname": "toraway",
+  "country": "us",
+  "is_exit": false
+ },
+ {
   "ip": "24.217.229.36",
   "nickname": "targedtornode",
   "country": "us",
@@ -3484,6 +3466,12 @@
   "nickname": "BussinesMiddleMan",
   "country": "nl",
   "is_exit": false
+ },
+ {
+  "ip": "31.22.91.57",
+  "nickname": "",
+  "country": "",
+  "is_exit": true
  },
  {
   "ip": "31.24.227.39",
@@ -3804,6 +3792,12 @@
   "is_exit": false
  },
  {
+  "ip": "37.46.199.71",
+  "nickname": "NightRelay",
+  "country": "de",
+  "is_exit": false
+ },
+ {
   "ip": "37.46.199.86",
   "nickname": "Kn0wy0urEnemy",
   "country": "de",
@@ -4113,12 +4107,6 @@
   "ip": "37.128.207.172",
   "nickname": "LVM",
   "country": "lv",
-  "is_exit": false
- },
- {
-  "ip": "37.138.224.62",
-  "nickname": "torbogen2",
-  "country": "de",
   "is_exit": false
  },
  {
@@ -4830,6 +4818,12 @@
   "is_exit": false
  },
  {
+  "ip": "44.32.77.11",
+  "nickname": "ZECESrelay03",
+  "country": "ro",
+  "is_exit": false
+ },
+ {
   "ip": "44.32.133.11",
   "nickname": "ZECESrelay04",
   "country": "ro",
@@ -5491,7 +5485,7 @@
  },
  {
   "ip": "45.76.42.60",
-  "nickname": "ahven",
+  "nickname": "gatto",
   "country": "nl",
   "is_exit": false
  },
@@ -5900,6 +5894,12 @@
  {
   "ip": "45.129.182.225",
   "nickname": "b0rken",
+  "country": "de",
+  "is_exit": false
+ },
+ {
+  "ip": "45.129.242.160",
+  "nickname": "tunnel",
   "country": "de",
   "is_exit": false
  },
@@ -6685,8 +6685,8 @@
  },
  {
   "ip": "46.165.194.73",
-  "nickname": "0pt1mUsN3t",
-  "country": "de",
+  "nickname": "",
+  "country": "",
   "is_exit": true
  },
  {
@@ -6786,8 +6786,20 @@
   "is_exit": false
  },
  {
+  "ip": "46.225.23.46",
+  "nickname": "Wuselnet",
+  "country": "de",
+  "is_exit": false
+ },
+ {
   "ip": "46.225.92.145",
   "nickname": "XE1A",
+  "country": "de",
+  "is_exit": false
+ },
+ {
+  "ip": "46.225.227.130",
+  "nickname": "Femboy0Love",
   "country": "de",
   "is_exit": false
  },
@@ -7359,12 +7371,6 @@
   "ip": "51.75.18.118",
   "nickname": "WhySoSerious",
   "country": "fr",
-  "is_exit": false
- },
- {
-  "ip": "51.75.32.31",
-  "nickname": "Dunkelzahn",
-  "country": "pl",
   "is_exit": false
  },
  {
@@ -7956,6 +7962,12 @@
   "is_exit": false
  },
  {
+  "ip": "51.210.103.252",
+  "nickname": "TorMeuTeuBeu",
+  "country": "fr",
+  "is_exit": false
+ },
+ {
   "ip": "51.210.177.4",
   "nickname": "prsv",
   "country": "fr",
@@ -8414,6 +8426,12 @@
  {
   "ip": "62.27.240.151",
   "nickname": "Unnamed",
+  "country": "de",
+  "is_exit": false
+ },
+ {
+  "ip": "62.27.247.80",
+  "nickname": "nobodly",
   "country": "de",
   "is_exit": false
  },
@@ -14748,6 +14766,12 @@
   "is_exit": false
  },
  {
+  "ip": "64.176.6.80",
+  "nickname": "ShinobiKondoru",
+  "country": "cl",
+  "is_exit": false
+ },
+ {
   "ip": "64.176.12.138",
   "nickname": "BobDobbs",
   "country": "cl",
@@ -15570,12 +15594,6 @@
   "is_exit": false
  },
  {
-  "ip": "68.183.241.156",
-  "nickname": "wrewditor",
-  "country": "de",
-  "is_exit": false
- },
- {
   "ip": "68.209.194.158",
   "nickname": "E12TorRelay",
   "country": "us",
@@ -16296,12 +16314,6 @@
   "is_exit": false
  },
  {
-  "ip": "76.191.162.104",
-  "nickname": "ARFExit2",
-  "country": "us",
-  "is_exit": false
- },
- {
   "ip": "76.191.176.53",
   "nickname": "waffle",
   "country": "us",
@@ -16317,6 +16329,12 @@
   "ip": "76.248.243.50",
   "nickname": "NebulaNode",
   "country": "us",
+  "is_exit": false
+ },
+ {
+  "ip": "77.7.240.156",
+  "nickname": "FutroS740Relay",
+  "country": "de",
   "is_exit": false
  },
  {
@@ -16428,6 +16446,12 @@
   "is_exit": false
  },
  {
+  "ip": "77.73.67.21",
+  "nickname": "marshrutizator0x46",
+  "country": "ru",
+  "is_exit": false
+ },
+ {
   "ip": "77.73.71.241",
   "nickname": "FlashBear",
   "country": "lv",
@@ -16530,6 +16554,12 @@
   "is_exit": false
  },
  {
+  "ip": "77.183.211.178",
+  "nickname": "xangaen8",
+  "country": "de",
+  "is_exit": false
+ },
+ {
   "ip": "77.195.139.55",
   "nickname": "Unnamed",
   "country": "fr",
@@ -16608,6 +16638,12 @@
   "is_exit": false
  },
  {
+  "ip": "78.31.64.182",
+  "nickname": "0b11111000000",
+  "country": "de",
+  "is_exit": false
+ },
+ {
   "ip": "78.31.250.8",
   "nickname": "AsamiShimodaDaybrk",
   "country": "nl",
@@ -16664,12 +16700,6 @@
  {
   "ip": "78.47.14.99",
   "nickname": "whatnick2",
-  "country": "de",
-  "is_exit": false
- },
- {
-  "ip": "78.54.126.206",
-  "nickname": "xangaen8",
   "country": "de",
   "is_exit": false
  },
@@ -16742,6 +16772,12 @@
  {
   "ip": "79.51.217.224",
   "nickname": "mr0x0r",
+  "country": "it",
+  "is_exit": false
+ },
+ {
+  "ip": "79.54.105.101",
+  "nickname": "FreeZion",
   "country": "it",
   "is_exit": false
  },
@@ -16872,12 +16908,6 @@
   "is_exit": false
  },
  {
-  "ip": "79.183.184.11",
-  "nickname": "ZECESrelay03",
-  "country": "ro",
-  "is_exit": false
- },
- {
   "ip": "79.189.125.171",
   "nickname": "Spychacz21",
   "country": "pl",
@@ -16908,6 +16938,12 @@
   "is_exit": false
  },
  {
+  "ip": "79.219.246.16",
+  "nickname": "Philippppp",
+  "country": "de",
+  "is_exit": false
+ },
+ {
   "ip": "79.224.35.141",
   "nickname": "BienwaldKA01",
   "country": "de",
@@ -16928,12 +16964,6 @@
  {
   "ip": "79.250.75.254",
   "nickname": "zitronentee",
-  "country": "de",
-  "is_exit": false
- },
- {
-  "ip": "79.250.226.44",
-  "nickname": "altenfurt",
   "country": "de",
   "is_exit": false
  },
@@ -17082,13 +17112,7 @@
   "is_exit": false
  },
  {
-  "ip": "80.144.222.102",
-  "nickname": "Philippppp",
-  "country": "de",
-  "is_exit": false
- },
- {
-  "ip": "80.145.215.248",
+  "ip": "80.145.214.81",
   "nickname": "sweetums",
   "country": "de",
   "is_exit": false
@@ -17514,6 +17538,12 @@
   "is_exit": false
  },
  {
+  "ip": "82.64.65.126",
+  "nickname": "neubeu",
+  "country": "fr",
+  "is_exit": false
+ },
+ {
   "ip": "82.64.135.138",
   "nickname": "Unnamed",
   "country": "fr",
@@ -17640,7 +17670,7 @@
   "is_exit": true
  },
  {
-  "ip": "82.135.67.145",
+  "ip": "82.135.72.147",
   "nickname": "maschinenraumA",
   "country": "de",
   "is_exit": false
@@ -17985,6 +18015,12 @@
   "ip": "83.134.6.33",
   "nickname": "yourPrivacyMatter",
   "country": "be",
+  "is_exit": false
+ },
+ {
+  "ip": "83.135.166.10",
+  "nickname": "acid74middleguard1",
+  "country": "de",
   "is_exit": false
  },
  {
@@ -18432,6 +18468,12 @@
   "is_exit": false
  },
  {
+  "ip": "84.158.31.133",
+  "nickname": "ariolcnode",
+  "country": "de",
+  "is_exit": false
+ },
+ {
   "ip": "84.168.220.45",
   "nickname": "Zwiebelmann",
   "country": "de",
@@ -18450,6 +18492,12 @@
   "is_exit": false
  },
  {
+  "ip": "84.173.153.165",
+  "nickname": "altenfurt",
+  "country": "de",
+  "is_exit": false
+ },
+ {
   "ip": "84.185.236.131",
   "nickname": "ganymede",
   "country": "de",
@@ -18458,6 +18506,12 @@
  {
   "ip": "84.190.133.32",
   "nickname": "dresdenitsoeppoert",
+  "country": "de",
+  "is_exit": false
+ },
+ {
+  "ip": "84.191.173.226",
+  "nickname": "Unnamed",
   "country": "de",
   "is_exit": false
  },
@@ -18506,24 +18560,6 @@
  {
   "ip": "84.234.20.119",
   "nickname": "bifrostHighMoutain",
-  "country": "ch",
-  "is_exit": false
- },
- {
-  "ip": "84.234.21.32",
-  "nickname": "StarAppsTrenton",
-  "country": "ch",
-  "is_exit": false
- },
- {
-  "ip": "84.234.21.59",
-  "nickname": "StarAppsRomero",
-  "country": "ch",
-  "is_exit": false
- },
- {
-  "ip": "84.234.21.98",
-  "nickname": "StarAppsMobley",
   "country": "ch",
   "is_exit": false
  },
@@ -18606,6 +18642,12 @@
   "is_exit": false
  },
  {
+  "ip": "85.8.201.246",
+  "nickname": "idideditheconfig",
+  "country": "ru",
+  "is_exit": false
+ },
+ {
   "ip": "85.10.210.197",
   "nickname": "Unnamed",
   "country": "de",
@@ -18616,6 +18658,12 @@
   "nickname": "",
   "country": "",
   "is_exit": true
+ },
+ {
+  "ip": "85.16.188.188",
+  "nickname": "torbogen2",
+  "country": "de",
+  "is_exit": false
  },
  {
   "ip": "85.17.55.33",
@@ -18642,12 +18690,6 @@
   "is_exit": false
  },
  {
-  "ip": "85.17.140.73",
-  "nickname": "superuserone",
-  "country": "nl",
-  "is_exit": false
- },
- {
   "ip": "85.23.8.178",
   "nickname": "Unnamed",
   "country": "fi",
@@ -18669,6 +18711,12 @@
   "ip": "85.30.131.60",
   "nickname": "SqueakySquid48",
   "country": "se",
+  "is_exit": false
+ },
+ {
+  "ip": "85.50.0.250",
+  "nickname": "GranumSinapis",
+  "country": "es",
   "is_exit": false
  },
  {
@@ -19242,6 +19290,12 @@
   "is_exit": false
  },
  {
+  "ip": "85.197.59.197",
+  "nickname": "tor01",
+  "country": "de",
+  "is_exit": false
+ },
+ {
   "ip": "85.201.110.63",
   "nickname": "SomeNonExitRelay",
   "country": "be",
@@ -19746,12 +19800,6 @@
   "is_exit": false
  },
  {
-  "ip": "87.2.236.101",
-  "nickname": "FreeZion",
-  "country": "it",
-  "is_exit": false
- },
- {
   "ip": "87.8.156.247",
   "nickname": "LYFE",
   "country": "it",
@@ -19779,12 +19827,6 @@
   "ip": "87.76.160.102",
   "nickname": "forest50",
   "country": "my",
-  "is_exit": false
- },
- {
-  "ip": "87.78.59.7",
-  "nickname": "tor01",
-  "country": "de",
   "is_exit": false
  },
  {
@@ -20100,7 +20142,7 @@
   "is_exit": false
  },
  {
-  "ip": "87.122.37.170",
+  "ip": "87.122.37.28",
   "nickname": "fatamorgana",
   "country": "de",
   "is_exit": false
@@ -20124,20 +20166,8 @@
   "is_exit": false
  },
  {
-  "ip": "87.162.236.156",
+  "ip": "87.144.225.210",
   "nickname": "s3riousRelay",
-  "country": "de",
-  "is_exit": false
- },
- {
-  "ip": "87.170.176.103",
-  "nickname": "mariella",
-  "country": "de",
-  "is_exit": false
- },
- {
-  "ip": "87.180.104.28",
-  "nickname": "ElbeNode01",
   "country": "de",
   "is_exit": false
  },
@@ -21006,7 +21036,7 @@
   "is_exit": false
  },
  {
-  "ip": "89.182.147.242",
+  "ip": "89.182.36.23",
   "nickname": "cryShell02",
   "country": "de",
   "is_exit": false
@@ -21096,14 +21126,8 @@
   "is_exit": true
  },
  {
-  "ip": "89.246.48.244",
+  "ip": "89.246.49.63",
   "nickname": "SqX8sPvR4yrRsEF",
-  "country": "de",
-  "is_exit": false
- },
- {
-  "ip": "89.246.103.226",
-  "nickname": "acid74middleguard1",
   "country": "de",
   "is_exit": false
  },
@@ -21114,7 +21138,7 @@
   "is_exit": false
  },
  {
-  "ip": "89.247.27.181",
+  "ip": "89.247.26.140",
   "nickname": "Unnamed",
   "country": "de",
   "is_exit": false
@@ -21246,8 +21270,8 @@
   "is_exit": false
  },
  {
-  "ip": "91.12.184.46",
-  "nickname": "ariolcnode",
+  "ip": "91.11.163.218",
+  "nickname": "ElbeNode01",
   "country": "de",
   "is_exit": false
  },
@@ -21465,6 +21489,12 @@
   "ip": "91.193.18.143",
   "nickname": "FrostShark",
   "country": "pl",
+  "is_exit": false
+ },
+ {
+  "ip": "91.196.82.247",
+  "nickname": "MoscoviaMustBurn",
+  "country": "ua",
   "is_exit": false
  },
  {
@@ -21936,19 +21966,19 @@
   "is_exit": false
  },
  {
-  "ip": "92.116.232.170",
+  "ip": "92.116.235.142",
   "nickname": "s3sam",
   "country": "de",
   "is_exit": false
  },
  {
-  "ip": "92.116.234.245",
+  "ip": "92.116.235.226",
   "nickname": "yeeehaawww",
   "country": "de",
   "is_exit": false
  },
  {
-  "ip": "92.117.20.50",
+  "ip": "92.117.21.20",
   "nickname": "myPiFly",
   "country": "de",
   "is_exit": false
@@ -21960,7 +21990,7 @@
   "is_exit": false
  },
  {
-  "ip": "92.117.141.22",
+  "ip": "92.117.143.151",
   "nickname": "gepg",
   "country": "de",
   "is_exit": false
@@ -22092,12 +22122,6 @@
   "is_exit": false
  },
  {
-  "ip": "93.31.68.14",
-  "nickname": "parlementempoisonne",
-  "country": "fr",
-  "is_exit": false
- },
- {
   "ip": "93.44.138.85",
   "nickname": "0x576f77",
   "country": "it",
@@ -22107,12 +22131,6 @@
   "ip": "93.55.235.232",
   "nickname": "zighimilan",
   "country": "it",
-  "is_exit": false
- },
- {
-  "ip": "93.82.53.126",
-  "nickname": "r7k2m9q4",
-  "country": "at",
   "is_exit": false
  },
  {
@@ -22350,7 +22368,7 @@
   "is_exit": false
  },
  {
-  "ip": "93.198.241.146",
+  "ip": "93.198.244.125",
   "nickname": "0hmT0r",
   "country": "de",
   "is_exit": false
@@ -22368,7 +22386,13 @@
   "is_exit": false
  },
  {
-  "ip": "93.207.44.150",
+  "ip": "93.206.226.11",
+  "nickname": "mariella",
+  "country": "de",
+  "is_exit": false
+ },
+ {
+  "ip": "93.207.44.77",
   "nickname": "rasptor1080",
   "country": "de",
   "is_exit": false
@@ -22382,12 +22406,6 @@
  {
   "ip": "93.220.100.135",
   "nickname": "ProxmoxTorHS",
-  "country": "de",
-  "is_exit": false
- },
- {
-  "ip": "93.220.102.19",
-  "nickname": "Unnamed",
   "country": "de",
   "is_exit": false
  },
@@ -22914,12 +22932,6 @@
   "is_exit": false
  },
  {
-  "ip": "94.158.81.70",
-  "nickname": "CICERO5",
-  "country": "ua",
-  "is_exit": false
- },
- {
   "ip": "94.176.2.52",
   "nickname": "eupherious",
   "country": "ro",
@@ -23058,8 +23070,8 @@
   "is_exit": false
  },
  {
-  "ip": "95.114.153.221",
-  "nickname": "FutroS740Relay",
+  "ip": "95.113.42.101",
+  "nickname": "epsylonhost",
   "country": "de",
   "is_exit": false
  },
@@ -23174,6 +23186,12 @@
  {
   "ip": "95.211.130.240",
   "nickname": "hoopoelinuxtorexit",
+  "country": "nl",
+  "is_exit": false
+ },
+ {
+  "ip": "95.211.138.7",
+  "nickname": "polizeierziehung",
   "country": "nl",
   "is_exit": false
  },
@@ -24936,6 +24954,12 @@
   "is_exit": false
  },
  {
+  "ip": "99.125.87.67",
+  "nickname": "Razor",
+  "country": "us",
+  "is_exit": false
+ },
+ {
   "ip": "99.183.197.154",
   "nickname": "lolaiur",
   "country": "us",
@@ -24960,7 +24984,7 @@
   "is_exit": false
  },
  {
-  "ip": "100.8.53.175",
+  "ip": "100.8.53.36",
   "nickname": "Sobit",
   "country": "us",
   "is_exit": false
@@ -26214,6 +26238,12 @@
   "is_exit": false
  },
  {
+  "ip": "105.109.40.71",
+  "nickname": "PcServerServices",
+  "country": "dz",
+  "is_exit": false
+ },
+ {
   "ip": "107.139.200.10",
   "nickname": "frogmorton",
   "country": "us",
@@ -27006,12 +27036,6 @@
   "is_exit": false
  },
  {
-  "ip": "109.87.25.148",
-  "nickname": "Unnamed",
-  "country": "ua",
-  "is_exit": false
- },
- {
   "ip": "109.90.31.112",
   "nickname": "FuckTheNSA",
   "country": "de",
@@ -27228,7 +27252,7 @@
   "is_exit": false
  },
  {
-  "ip": "109.250.188.125",
+  "ip": "109.250.191.61",
   "nickname": "DETL0002",
   "country": "de",
   "is_exit": false
@@ -27237,6 +27261,12 @@
   "ip": "109.255.184.38",
   "nickname": "Sadie",
   "country": "ie",
+  "is_exit": false
+ },
+ {
+  "ip": "110.174.86.239",
+  "nickname": "6025",
+  "country": "au",
   "is_exit": false
  },
  {
@@ -27354,12 +27384,6 @@
   "is_exit": false
  },
  {
-  "ip": "116.203.70.107",
-  "nickname": "tormeansgate",
-  "country": "de",
-  "is_exit": false
- },
- {
   "ip": "116.203.135.195",
   "nickname": "Eigentor",
   "country": "de",
@@ -27381,12 +27405,6 @@
   "ip": "117.53.155.113",
   "nickname": "transilvanianrealm",
   "country": "my",
-  "is_exit": false
- },
- {
-  "ip": "118.27.12.40",
-  "nickname": "SaruTorHebi",
-  "country": "jp",
   "is_exit": false
  },
  {
@@ -27423,6 +27441,12 @@
   "ip": "119.40.107.239",
   "nickname": "jumppointalpha",
   "country": "au",
+  "is_exit": false
+ },
+ {
+  "ip": "119.106.119.210",
+  "nickname": "MintMiddleRelay",
+  "country": "jp",
   "is_exit": false
  },
  {
@@ -27492,6 +27516,12 @@
   "is_exit": false
  },
  {
+  "ip": "124.217.248.240",
+  "nickname": "ShinobiBusouge",
+  "country": "my",
+  "is_exit": false
+ },
+ {
   "ip": "125.50.4.185",
   "nickname": "dashcloudly",
   "country": "jp",
@@ -27501,6 +27531,12 @@
   "ip": "125.148.122.166",
   "nickname": "gjaninfo",
   "country": "kr",
+  "is_exit": false
+ },
+ {
+  "ip": "125.212.218.53",
+  "nickname": "myrelay01",
+  "country": "vn",
   "is_exit": false
  },
  {
@@ -27980,12 +28016,6 @@
  {
   "ip": "134.101.204.55",
   "nickname": "flachmon",
-  "country": "de",
-  "is_exit": false
- },
- {
-  "ip": "134.101.209.104",
-  "nickname": "h4xx",
   "country": "de",
   "is_exit": false
  },
@@ -28962,12 +28992,6 @@
   "is_exit": true
  },
  {
-  "ip": "141.78.132.20",
-  "nickname": "kricklen",
-  "country": "de",
-  "is_exit": false
- },
- {
   "ip": "141.94.36.111",
   "nickname": "calrelay",
   "country": "fr",
@@ -29802,12 +29826,6 @@
   "is_exit": false
  },
  {
-  "ip": "146.19.173.215",
-  "nickname": "Unnamed",
-  "country": "nl",
-  "is_exit": false
- },
- {
   "ip": "146.19.198.230",
   "nickname": "",
   "country": "",
@@ -29976,6 +29994,12 @@
   "is_exit": false
  },
  {
+  "ip": "146.185.253.53",
+  "nickname": "Dirtyhippy",
+  "country": "nl",
+  "is_exit": false
+ },
+ {
   "ip": "146.185.253.130",
   "nickname": "SparadiseSpa",
   "country": "nl",
@@ -29985,6 +30009,12 @@
   "ip": "146.190.224.96",
   "nickname": "slarty2",
   "country": "nl",
+  "is_exit": false
+ },
+ {
+  "ip": "146.196.64.85",
+  "nickname": "myrelay00",
+  "country": "vn",
   "is_exit": false
  },
  {
@@ -30480,12 +30510,6 @@
   "is_exit": false
  },
  {
-  "ip": "149.50.54.178",
-  "nickname": "zzbrick",
-  "country": "de",
-  "is_exit": false
- },
- {
   "ip": "149.56.45.200",
   "nickname": "PyotrTorpotkinOne",
   "country": "ca",
@@ -30570,9 +30594,9 @@
   "is_exit": false
  },
  {
-  "ip": "149.210.164.228",
-  "nickname": "Nobby",
-  "country": "nl",
+  "ip": "149.233.155.234",
+  "nickname": "h4xx",
+  "country": "de",
   "is_exit": false
  },
  {
@@ -30822,6 +30846,12 @@
   "is_exit": false
  },
  {
+  "ip": "151.40.255.78",
+  "nickname": "CyberPanda",
+  "country": "it",
+  "is_exit": false
+ },
+ {
   "ip": "151.51.155.121",
   "nickname": "TORvajanica01",
   "country": "it",
@@ -30842,12 +30872,6 @@
  {
   "ip": "151.71.81.162",
   "nickname": "AestetiumRelay",
-  "country": "it",
-  "is_exit": false
- },
- {
-  "ip": "151.83.98.168",
-  "nickname": "CyberPanda",
   "country": "it",
   "is_exit": false
  },
@@ -31392,12 +31416,6 @@
   "is_exit": false
  },
  {
-  "ip": "153.120.42.137",
-  "nickname": "frolix8",
-  "country": "jp",
-  "is_exit": false
- },
- {
   "ip": "153.121.50.171",
   "nickname": "AsukaWATARAI",
   "country": "jp",
@@ -31552,6 +31570,12 @@
   "nickname": "DreamSpiritRangers",
   "country": "us",
   "is_exit": false
+ },
+ {
+  "ip": "156.240.236.1",
+  "nickname": "TestMiddle99",
+  "country": "ap",
+  "is_exit": true
  },
  {
   "ip": "157.90.92.107",
@@ -32193,6 +32217,12 @@
   "ip": "160.251.172.208",
   "nickname": "toratako",
   "country": "jp",
+  "is_exit": false
+ },
+ {
+  "ip": "161.51.213.24",
+  "nickname": "NorthLondonRelay",
+  "country": "gb",
   "is_exit": false
  },
  {
@@ -35148,6 +35178,12 @@
   "is_exit": false
  },
  {
+  "ip": "178.200.106.68",
+  "nickname": "milkywayz",
+  "country": "de",
+  "is_exit": false
+ },
+ {
   "ip": "178.200.168.70",
   "nickname": "bumbum",
   "country": "de",
@@ -35169,6 +35205,12 @@
   "ip": "178.208.87.122",
   "nickname": "profi",
   "country": "nl",
+  "is_exit": false
+ },
+ {
+  "ip": "178.208.122.217",
+  "nickname": "zzbrick",
+  "country": "de",
   "is_exit": false
  },
  {
@@ -35409,6 +35451,12 @@
   "ip": "179.49.117.201",
   "nickname": "MundoSinImpunidad",
   "country": "hn",
+  "is_exit": false
+ },
+ {
+  "ip": "179.175.143.145",
+  "nickname": "Gabriel0GGR",
+  "country": "br",
   "is_exit": false
  },
  {
@@ -35781,6 +35829,12 @@
   "ip": "185.46.70.52",
   "nickname": "dansletunnel2",
   "country": "nl",
+  "is_exit": false
+ },
+ {
+  "ip": "185.47.64.158",
+  "nickname": "QuasiBakedCup",
+  "country": "pl",
   "is_exit": false
  },
  {
@@ -36510,12 +36564,6 @@
   "is_exit": false
  },
  {
-  "ip": "185.141.216.116",
-  "nickname": "Name",
-  "country": "ca",
-  "is_exit": false
- },
- {
   "ip": "185.141.216.154",
   "nickname": "forest05",
   "country": "ca",
@@ -36876,6 +36924,12 @@
   "is_exit": false
  },
  {
+  "ip": "185.202.236.205",
+  "nickname": "ferdiFR51167",
+  "country": "de",
+  "is_exit": false
+ },
+ {
   "ip": "185.204.1.83",
   "nickname": "smallting22",
   "country": "fi",
@@ -36903,6 +36957,12 @@
   "ip": "185.212.149.16",
   "nickname": "mariana",
   "country": "fi",
+  "is_exit": false
+ },
+ {
+  "ip": "185.213.175.43",
+  "nickname": "Unnamed",
+  "country": "nl",
   "is_exit": false
  },
  {
@@ -38322,6 +38382,12 @@
   "is_exit": false
  },
  {
+  "ip": "185.234.32.3",
+  "nickname": "kricklen",
+  "country": "de",
+  "is_exit": false
+ },
+ {
   "ip": "185.235.146.29",
   "nickname": "",
   "country": "",
@@ -38508,9 +38574,9 @@
   "is_exit": true
  },
  {
-  "ip": "185.247.224.79",
-  "nickname": "lwp",
-  "country": "ro",
+  "ip": "185.246.241.31",
+  "nickname": "EbpfLabRelay",
+  "country": "lt",
   "is_exit": false
  },
  {
@@ -38586,6 +38652,12 @@
   "is_exit": false
  },
  {
+  "ip": "186.104.120.120",
+  "nickname": "okade",
+  "country": "cl",
+  "is_exit": false
+ },
+ {
   "ip": "186.233.185.59",
   "nickname": "lasinurme",
   "country": "br",
@@ -38631,6 +38703,12 @@
   "ip": "188.6.214.132",
   "nickname": "rotfront",
   "country": "hu",
+  "is_exit": false
+ },
+ {
+  "ip": "188.22.216.218",
+  "nickname": "r7k2m9q4",
+  "country": "at",
   "is_exit": false
  },
  {
@@ -39120,12 +39198,6 @@
   "is_exit": false
  },
  {
-  "ip": "190.22.55.99",
-  "nickname": "okade",
-  "country": "cl",
-  "is_exit": false
- },
- {
   "ip": "190.103.179.5",
   "nickname": "",
   "country": "",
@@ -39249,18 +39321,6 @@
   "ip": "190.226.195.95",
   "nickname": "TorHelper01",
   "country": "ar",
-  "is_exit": false
- },
- {
-  "ip": "191.17.236.44",
-  "nickname": "Gabriel0GGR",
-  "country": "br",
-  "is_exit": false
- },
- {
-  "ip": "191.55.154.169",
-  "nickname": "slxrd2",
-  "country": "br",
   "is_exit": false
  },
  {
@@ -41748,6 +41808,12 @@
   "is_exit": false
  },
  {
+  "ip": "194.164.203.65",
+  "nickname": "Bernhard",
+  "country": "de",
+  "is_exit": false
+ },
+ {
   "ip": "194.164.207.75",
   "nickname": "PommespanzerDE1",
   "country": "de",
@@ -42492,6 +42558,12 @@
   "is_exit": false
  },
  {
+  "ip": "199.180.255.9",
+  "nickname": "myrelay02",
+  "country": "us",
+  "is_exit": false
+ },
+ {
   "ip": "199.184.215.11",
   "nickname": "ATLurmyivna",
   "country": "us",
@@ -42537,12 +42609,6 @@
   "ip": "200.122.181.78",
   "nickname": "Splinter",
   "country": "cr",
-  "is_exit": false
- },
- {
-  "ip": "201.7.16.156",
-  "nickname": "OnionSisterAyleen",
-  "country": "in",
   "is_exit": false
  },
  {
@@ -43674,6 +43740,12 @@
   "is_exit": false
  },
  {
+  "ip": "208.84.101.105",
+  "nickname": "zgato",
+  "country": "us",
+  "is_exit": false
+ },
+ {
   "ip": "208.87.134.31",
   "nickname": "SSDNodesNYC",
   "country": "us",
@@ -43760,6 +43832,12 @@
  {
   "ip": "209.59.168.216",
   "nickname": "robynmixer",
+  "country": "us",
+  "is_exit": false
+ },
+ {
+  "ip": "209.90.224.5",
+  "nickname": "casaholiday",
   "country": "us",
   "is_exit": false
  },
@@ -44430,6 +44508,12 @@
   "is_exit": false
  },
  {
+  "ip": "213.66.16.204",
+  "nickname": "tracerwall",
+  "country": "se",
+  "is_exit": false
+ },
+ {
   "ip": "213.66.52.80",
   "nickname": "0000000000000000003",
   "country": "se",
@@ -44592,7 +44676,7 @@
   "is_exit": false
  },
  {
-  "ip": "213.162.144.218",
+  "ip": "213.162.144.108",
   "nickname": "ScheunenTor",
   "country": "de",
   "is_exit": false
@@ -44796,16 +44880,16 @@
   "is_exit": false
  },
  {
-  "ip": "216.203.20.50",
-  "nickname": "",
-  "country": "",
-  "is_exit": true
- },
- {
   "ip": "216.218.219.41",
   "nickname": "faravahar",
   "country": "us",
   "is_exit": false
+ },
+ {
+  "ip": "216.234.209.66",
+  "nickname": "",
+  "country": "",
+  "is_exit": true
  },
  {
   "ip": "216.237.252.149",
@@ -44960,6 +45044,12 @@
  {
   "ip": "217.94.129.29",
   "nickname": "yodjpy",
+  "country": "de",
+  "is_exit": false
+ },
+ {
+  "ip": "217.94.149.244",
+  "nickname": "M4D4v3",
   "country": "de",
   "is_exit": false
  },

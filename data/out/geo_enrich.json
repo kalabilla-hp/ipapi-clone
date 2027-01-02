@@ -1,13 +1,13 @@
 {
   "geofeeds": {
-    "urls": 677,
-    "reachable": 487,
-    "rows": 128931
+    "urls": 1694,
+    "reachable": 1332,
+    "rows": 669840
   },
   "whois_cities": {
-    "rows": 6469261,
-    "matched": 484157,
-    "skipped": 5985104
+    "rows": 6555534,
+    "matched": 478585,
+    "skipped": 6076949
   },
-  "geo_networks_total": 610025
+  "geo_networks_total": 1115904
 }

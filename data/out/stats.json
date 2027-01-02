@@ -1,36 +1,38 @@
 {
-  "generated_at": "2027-01-02T04:49:05Z",
-  "whois_v4": 6469263,
-  "whois_v4_named": 5617916,
+  "generated_at": "2027-01-02T14:50:46Z",
+  "whois_v4": 6555537,
+  "whois_v4_named": 5719899,
   "whois_v6": 1775708,
   "asn": 103822,
   "asn_active": 79536,
   "bgp_v4_prefixes": 1091213,
   "bgp_v6_prefixes": 258121,
-  "cloud_ranges": 58220,
-  "hosting_ranges": 184399,
-  "abuse_intervals": 261476,
-  "tor_exits": 7561,
-  "vpn_exits": 10159,
-  "geo_networks": 610025,
-  "rdnz_rules": 0,
+  "cloud_ranges": 58221,
+  "hosting_ranges": 259346,
+  "abuse_intervals": 259540,
+  "tor_exits": 7576,
+  "vpn_exits": 10137,
+  "geo_networks": 1325092,
+  "rdnz_rules": 52,
   "org_types": 0,
   "whois_by_rir": {
+    "AFRINIC": 625,
     "APNIC": 1254895,
-    "JPNIC": 528441,
+    "ARIN": 82428,
+    "JPNIC": 528401,
     "KRNIC": 4787,
-    "LACNIC": 422272,
-    "RIPE": 4157964,
-    "TWNIC": 100904
+    "LACNIC": 425568,
+    "RIPE": 4157931,
+    "TWNIC": 100902
   },
   "org_type_counts": {
-    "null": 2,
-    "banking": 47009,
-    "business": 4980222,
-    "education": 52772,
-    "government": 78653,
-    "hosting": 126261,
-    "isp": 332997
+    "null": 3,
+    "banking": 48862,
+    "business": 5056273,
+    "education": 58246,
+    "government": 81980,
+    "hosting": 130796,
+    "isp": 343739
   },
   "asn_type_counts": {
     "banking": 3259,
@@ -42,23 +44,23 @@
   },
   "meta": {
     "whois_bulk_stats": {
-      "whois_v4": 6469229,
+      "whois_v4": 6555536,
       "whois_v6": 1775708,
       "asn": 103813,
-      "seconds": 1702.2
+      "seconds": 4.9
     },
     "whois_scrape_stats": {
-      "lookups": 103,
-      "ok": 47,
-      "fail": 56,
-      "uncovered_before": 1929004384,
-      "uncovered_after": 1929001312,
-      "seconds": 482.4,
-      "coverage_pct": 47.8966
+      "lookups": 128,
+      "ok": 57,
+      "fail": 71,
+      "uncovered_before": 421249316,
+      "uncovered_after": 421248742,
+      "seconds": 484.5,
+      "coverage_pct": 88.6218
     },
     "cloud_ranges_stats": {
       "aws": [
-        10913,
+        10915,
         7124
       ],
       "gcp": [
@@ -79,15 +81,15 @@
       ]
     },
     "abuser_stats": {
-      "company_networks": 6469261,
+      "company_networks": 6555534,
       "asns": 79536,
-      "abuse_intervals": 261476,
+      "abuse_intervals": 259540,
       "total_sources": 25,
-      "seconds": 266.7
+      "seconds": 248.2
     },
     "tor_ingest_stats": {
-      "ips": 7561,
-      "at": 1798865173
+      "ips": 7576,
+      "at": 1798901268
     }
   }
 }
